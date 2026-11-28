@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<!-- X-post summary card for DeepSeek-V4.1-Flash on 8x unlocked RTX 4090 D 48 GB (SM89 TP8).
+     House Turquoise Bay AI dark-obsidian theme: 1600x900, rendered at 2x DPR (3200x1800 PNG) by headless Chrome.
+     Compares 3 real-world full-TDP systems only (no artificial baseline, no slash options).
+     Every number matches report/index.html DATA block verbatim (29 Nov 2026 AEDT). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>8× Unlocked RTX 4090 D 48 GB — DeepSeek-V4.1-Flash Summary Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0b1016; --card:#131b25; --card2:#111821; --line:#243142;
+    --ink:#eef2f7; --ink2:#b9c4d2; --muted:#8392a6;
+    --s1:#3d8bff; --s2:#f06a35; --s3:#1fb57f; --g1:#7d8795;
+    --good:#58d68d; --accent:#3fc1d2;
+  }
+  * { box-sizing:border-box; margin:0; }
+  html, body { width:1600px; height:900px; background:var(--bg); }
+  body {
+    font-family:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink); -webkit-font-smoothing:antialiased;
+    padding:38px 54px 0; position:relative; overflow:hidden;
+  }
+  body::before {
+    content:""; position:absolute; inset:-220px -160px auto auto; width:920px; height:720px;
+    background:radial-gradient(closest-side, rgba(61,139,255,0.21), transparent 70%); pointer-events:none;
+  }
+  body::after {
+    content:""; position:absolute; inset:auto auto -300px -220px; width:920px; height:640px;
+    background:radial-gradient(closest-side, rgba(31,181,127,0.11), transparent 70%); pointer-events:none;
+  }
+
+  /* Header */
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; position:relative; }
+  .kick { font-size:13.5px; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  h1 { font-size:37px; line-height:1.10; font-weight:850; letter-spacing:-0.022em; margin-top:8px; white-space:nowrap; }
+  h1 span { color:var(--s1); }
+  .sub { font-size:17px; color:var(--ink2); margin-top:9px; font-weight:500; }
+  .sub b { color:var(--ink); font-weight:700; }
+  .legend { display:flex; flex-direction:column; gap:8px; font-size:14.5px; color:var(--ink2); padding-top:4px; white-space:nowrap; flex:none; }
+  .legend span { display:flex; align-items:center; gap:9px; }
+  .legend i { width:13px; height:13px; border-radius:3.5px; display:inline-block; flex:none; }
+
+  /* Two Hero Panels (3 chunky bars each, matching house tweet-chart.png rhythm) */
+  .hero { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:26px; position:relative; }
+  .hp { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px 30px 28px; }
+  .hh { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+  .ht { font-size:29px; font-weight:800; letter-spacing:-0.015em; line-height:1.15; }
+  .hs { font-size:15.5px; color:var(--muted); margin-top:4px; }
+  .hx { text-align:right; }
+  .hx .m { font-size:64px; font-weight:900; color:var(--good); letter-spacing:-0.03em; line-height:1; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .hx .vs { font-size:13.5px; color:var(--muted); margin-top:6px; white-space:nowrap; }
+  .hrows { margin-top:26px; display:flex; flex-direction:column; gap:19px; }
+  .hr { display:grid; grid-template-columns:190px 1fr; align-items:center; gap:12px; }
+  .hl { font-size:18px; color:var(--ink2); line-height:1.15; font-weight:600; white-space:nowrap; }
+  .hl.ours-lab { color:var(--ink); font-weight:750; }
+  .hl em { display:block; font-style:normal; font-size:12.5px; color:var(--muted); margin-top:2px; font-weight:500; }
+  .ht2 { display:flex; align-items:center; height:52px; }
+  .bar { border-radius:0 8px 8px 0; }
+  .hb { height:38px; }
+  .hb.ours { height:52px; box-shadow:0 0 28px rgba(61,139,255,0.44); }
+  .hv { font-size:33px; font-weight:850; margin-left:14px; white-space:nowrap; font-variant-numeric:tabular-nums; letter-spacing:-0.01em; color:var(--ink); }
+  .hv.m2 { font-size:24px; font-weight:650; color:var(--ink2); }
+
+  /* Four Mini Benchmark Cards */
+  .minis { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-top:18px; position:relative; }
+  .mp { background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:14px 16px 15px; display:flex; flex-direction:column; }
+  .mh { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .mt { font-size:15px; font-weight:750; color:var(--ink); white-space:nowrap; }
+  .mx { font-size:19px; font-weight:850; color:var(--good); white-space:nowrap; letter-spacing:-0.01em; font-variant-numeric:tabular-nums; }
+  .mx small { font-size:11.5px; color:var(--muted); font-weight:600; margin-left:4px; }
+  .msub { font-size:12px; color:var(--muted); margin-top:2px; }
+  .mrows { margin-top:10px; display:flex; flex-direction:column; gap:6px; }
+  .mr { display:flex; align-items:center; height:17px; }
+  .mb { height:12px; border-radius:0 4px 4px 0; }
+  .mb.ours { height:15px; box-shadow:0 0 12px rgba(61,139,255,0.34); }
+  .mv { font-size:13px; font-weight:650; margin-left:8px; color:var(--ink2); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .mv.o { color:var(--ink); font-weight:800; }
+
+  /* Four Fact Pills */
+  .facts { display:flex; gap:10px; margin-top:18px; position:relative; flex-wrap:nowrap; }
+  .f {
+    flex:1; font-size:13.4px; color:var(--ink2); border:1px solid var(--line);
+    border-radius:999px; padding:8px 14px; white-space:nowrap; text-align:center;
+    background:rgba(19,27,37,0.75);
+  }
+  .f b { color:var(--ink); font-weight:800; margin-right:3px; }
+
+  /* Footer */
+  .foot {
+    position:absolute; left:54px; right:54px; bottom:22px;
+    display:flex; justify-content:space-between; align-items:flex-end; gap:28px;
+    font-size:12.2px; color:var(--muted); line-height:1.45;
+  }
+  .foot b { color:var(--ink2); font-weight:600; }
+  .brand { text-align:right; white-space:nowrap; color:var(--ink2); font-size:14.5px; }
+  .brand b { color:var(--ink); font-weight:800; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="kick">Flare SM89 TP8 · DeepSeek-V4.1-Flash (552B MoE · MoonViT Vision ON)</div>
+      <h1>8× unlocked RTX 4090 D 48 GB: <span>near-Blackwell, ~half the price</span></h1>
+      <div class="sub"><code>gpu-unlock-ada</code> + SM89 CuTe-DSL kernels + dual-socket PCIe Gen4 collectives. <b>~Half the price of a 4× PRO 6000 Max-Q build.</b></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--s1)"></i>8× 4090 D 48 GB (SM89 TP8)</span>
+      <span><i style="background:var(--s3)"></i>Our 4× PRO 6000 Max-Q (300 W)</span>
+      <span><i style="background:var(--s2)"></i>LIL 4× PRO 6000 WkStn (600 W)</span>
+    </div>
+  </div>
+
+  <div class="hero" id="hero"></div>
+  <div class="minis" id="minis"></div>
+
+  <div class="facts">
+    <div class="f"><b>~Half the price</b> of 4× PRO 6000 Max-Q (384 GB VRAM)</div>
+    <div class="f"><b>2.50M</b> live KV tokens · MoonViT Vision ON</div>
+    <div class="f"><b>18.1×</b> faster CUDA graph capture (37.9 s) · 0 errors</div>
+    <div class="f"><b>~258 W</b> active avg / GPU at full 425 W TDP · 71–75 °C</div>
+  </div>
+
+  <div class="foot">
+    <div>
+      <b>Measured:</b> official <code>deepseek-ai/DeepSeek-V4.1-Flash-1017</code> (DSpark MTP-7, RAM Engram, Vision ON). Both local servers ran at full stock VBIOS TDP using the same benchmark script.<br>
+      <b>Tradeoffs:</b> ~2× aggregate GPU watts (~2.04 vs ~1.03 kW), smaller GPU KV pool (2.50M vs ~18.3M), 8-GPU Gen4 chassis, no OEM warranty. Built on LIL Flare, NVIDIA Hyperflare &amp; <code>gpu-unlock-ada</code>.
+    </div>
+    <div class="brand"><b>Turquoise Bay AI</b><br>github.com/hughmadden/flare-ds41-sm89</div>
+  </div>
+
+<script>
+const COL = ['var(--s1)', 'var(--s3)', 'var(--s2)'];
+
+const HERO = [
+  {
+    t: 'Single-stream decode · C1',
+    s: 'tokens per second, DSpark MTP-7',
+    badge: '1.10×',
+    vs: 'vs 300 W Max-Q · 96.5% of LIL WkStn',
+    rows: [
+      { n: '8× 4090 D 48 GB',   em: 'SM89 TP8 · full 425 W TDP', v: 443.9, ours: true },
+      { n: '4× PRO 6000 Max-Q', em: '300 W · latest Flare',      v: 404.0 },
+      { n: 'LIL 4× PRO 6000',   em: '600 W WkStn · Gen5 ref',    v: 460.1 }
+    ]
+  },
+  {
+    t: 'Batch decode · C16',
+    s: '16 concurrent streams, aggregate tok/s',
+    badge: '92.3%',
+    vs: 'of 300 W Max-Q · 100.0% of LIL WkStn',
+    rows: [
+      { n: '8× 4090 D 48 GB',   em: 'SM89 TP8 · full 425 W TDP', v: 1384.6, ours: true },
+      { n: '4× PRO 6000 Max-Q', em: '300 W · latest Flare',      v: 1500.2 },
+      { n: 'LIL 4× PRO 6000',   em: '600 W WkStn · Gen5 ref',    v: 1384.3 }
+    ]
+  }
+];
+
+const MINI = [
+  {
+    t: 'Coding C1 · 2k',
+    sub: 'HTML5 Tetris · 97.1% WkStn',
+    badge: '1.06×',
+    bsub: 'Max-Q',
+    vals: [594.8, 559.8, 612.4],
+    labels: ['594.8', '559.8', '612.4']
+  },
+  {
+    t: 'Batch decode · C8',
+    sub: '8 streams · 97.0% WkStn',
+    badge: '96.9%',
+    bsub: 'Max-Q',
+    vals: [1086.4, 1120.9, 1120.5],
+    labels: ['1,086.4', '1,120.9', '1,120.5']
+  },
+  {
+    t: 'Batch decode · C32',
+    sub: '32 streams · 96.5% WkStn',
+    badge: '91.7%',
+    bsub: 'Max-Q',
+    vals: [1683.1, 1834.8, 1743.4],
+    labels: ['1,683.1', '1,834.8', '1,743.4']
+  },
+  {
+    t: 'Cold prefill · 128k',
+    sub: '3.91 s vs 3.11 s TTFT',
+    badge: '79.6%',
+    bsub: 'Max-Q',
+    vals: [31589, 39707, 57900],
+    labels: ['31.6k', '39.7k', '57.9k']
+  }
+];
+
+const fmt = v => v >= 1000
+  ? v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+  : v.toFixed(1);
+
+document.getElementById('hero').innerHTML = HERO.map(p => {
+  const max = Math.max(...p.rows.map(r => r.v));
+  const rowsHtml = p.rows.map((r, i) => {
+    const w = (r.v / max * 68).toFixed(2);
+    return `<div class="hr">` +
+      `<div class="hl${r.ours ? ' ours-lab' : ''}">${r.n}<em>${r.em}</em></div>` +
+      `<div class="ht2">` +
+      `<div class="bar hb${r.ours ? ' ours' : ''}" style="width:${w}%;background:${COL[i]}"></div>` +
+      `<span class="hv${r.ours ? '' : ' m2'}">${fmt(r.v)}</span>` +
+      `</div></div>`;
+  }).join('');
+  return `<div class="hp">` +
+    `<div class="hh"><div><div class="ht">${p.t}</div><div class="hs">${p.s}</div></div>` +
+    `<div class="hx"><div class="m">${p.badge}</div><div class="vs">${p.vs}</div></div></div>` +
+    `<div class="hrows">${rowsHtml}</div>` +
+    `</div>`;
+}).join('');
+
+document.getElementById('minis').innerHTML = MINI.map(p => {
+  const max = Math.max(...p.vals);
+  const rowsHtml = p.vals.map((v, i) => {
+    const w = (v / max * 68).toFixed(2);
+    const ours = i === 0;
+    return `<div class="mr">` +
+      `<div class="bar mb${ours ? ' ours' : ''}" style="width:${w}%;background:${COL[i]}"></div>` +
+      `<span class="mv${ours ? ' o' : ''}">${p.labels[i]}</span>` +
+      `</div>`;
+  }).join('');
+  return `<div class="mp">` +
+    `<div class="mh"><div class="mt">${p.t}</div><div class="mx">${p.badge}<small>${p.bsub}</small></div></div>` +
+    `<div class="msub">${p.sub}</div>` +
+    `<div class="mrows">${rowsHtml}</div>` +
+    `</div>`;
+}).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Flare configuration template for 8x RTX 4090 D 48 GB (SM89 / AD102)
+#
+# Place all caches on fast local NVMe storage so exported runtime cores and
+# immutable weight payload blobs can hardlink cleanly without cross-filesystem
+# copies.
+#
+# The helper scripts in scripts/ substitute ${FLARE_CACHE_DIR} automatically
+# into a resolved config file at runtime. If calling `ignition` or `flare`
+# directly, replace ${FLARE_CACHE_DIR} with an absolute directory path
+# (for example /data/flare-cache).
+
+[paths]
+core_cache = "${FLARE_CACHE_DIR}/cores"
+kernel_cache = "${FLARE_CACHE_DIR}/kernels"
+export_staging = "${FLARE_CACHE_DIR}/staging"
+
+[server]
+host = "127.0.0.1"
+port = 8000
+
+[preparation]
+compile_workers = 16
+autotune_effort = "off"
