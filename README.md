@@ -58,6 +58,26 @@ cards vs ~1.03 kW across 4; each 4090 D averages ~255 W, well under its 425 W li
 smaller live KV cache (2.50M vs ~18.3M tokens; TP8 copies the dense layers to every card), an 8-GPU
 dual-socket PCIe Gen4 chassis, and no OEM warranty on 48 GB boards.
 
+### LIL standard benchmark
+
+Local Inference Lab's own standard run ([`lil-bench`](https://github.com/local-inference-lab/llm-inference-bench)
+1.7.1, matrix `standard/1`, commit `52216d70`) on the shipped build with SAM off, 29 November 2026.
+Use these figures to compare with other lil-bench results; they are not comparable with our script's
+numbers above (different prompts and timing). Output: [`benchmarks/lil-bench-standard.txt`](benchmarks/lil-bench-standard.txt).
+
+```
+decode tok/s          C1        C8       C16
+ctx        0       316.9   1,146.2   1,583.3
+ctx      64k       296.8   1,102.1   1,489.9
+ctx     128k       296.2   1,026.6   1,444.2
+prefill   32k: 28,607 tok/s, TTFT 1.128 s
+prefill  128k: 30,065 tok/s, TTFT 4.275 s
+```
+
+The tool flagged `power_capped` on both prefill phases (NVML software power-cap reason in 28–48% of
+samples). Power peaked at 360 W, 85% of the 425 W limit, and SM clocks stayed within 0.6% of their
+median, so we read it as no measurable throttling.
+
 ---
 
 ## Build Options

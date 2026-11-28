@@ -67,7 +67,7 @@ table{border-collapse:collapse;width:100%;font-size:14.5px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 thead th{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid var(--line)}
 tbody th{font-weight:600}
-td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td.s{font-weight:700;color:var(--ada)}
 td.p{color:var(--ink2)}
 td.m{color:var(--muted)}
@@ -122,6 +122,11 @@ footer{margin-top:60px;font-size:13px;color:var(--muted)}
 <tr><th>Cold prefill, 32k</th><td class='n s'>31.0k <span class='run'>1.00 s</span></td><td class='n'>36.0k <span class='run'>0.86 s</span></td><td class='n'>57.0k</td><td class='n p'>86%</td><td class='n p'>54%</td><td class='n m'>33.4k <span class='run'>4-bit opt-in</span></td></tr>
 <tr><th>Cold prefill, 128k</th><td class='n s'>31.5k <span class='run'>3.92 s</span></td><td class='n'>39.7k <span class='run'>3.11 s</span></td><td class='n'>57.9k</td><td class='n p'>79%</td><td class='n p'>54%</td><td class='n m'>33.5k <span class='run'>4-bit opt-in</span></td></tr></tbody></table></div>
 <p class="note">Decode in aggregate tok/s. Prefill in tok/s with time to first token underneath. Run files in <a href="https://github.com/hughmadden/flare-ds41-sm89/blob/main/benchmarks">benchmarks/</a>.</p>
+
+<h3 id="lil-standard">LIL standard benchmark</h3>
+<p>Local Inference Lab's own standard run (<a href="https://github.com/local-inference-lab/llm-inference-bench">lil-bench</a> 1.7.1, matrix <code>standard/1</code>, commit <code>52216d70</code>), on the shipped build with SAM off, 29 November. It uses LIL's prompts and timing, so it is the figure to compare with other lil-bench results. It is not comparable with our script's numbers above: its single-stream workload is a long free-form article, and draft acceptance is lower.</p>
+<div class='tw'><table><thead><tr><th>Decode, aggregate tok/s</th><th class='n'>C1</th><th class='n'>C8</th><th class='n'>C16</th></tr></thead><tbody><tr><th>context 0</th><td class='n'>316.9</td><td class='n'>1,146.2</td><td class='n'>1,583.3</td></tr><tr><th>context 64k</th><td class='n'>296.8</td><td class='n'>1,102.1</td><td class='n'>1,489.9</td></tr><tr><th>context 128k</th><td class='n'>296.2</td><td class='n'>1,026.6</td><td class='n'>1,444.2</td></tr></tbody></table></div><p class='note'>Prefill 32k: <b>28,607 tok/s</b> (1.13 s to first token) · 128k: <b>30,065 tok/s</b> (4.28 s to first token). Draft acceptance 2.13–2.32 tokens per round. All 11 measurements completed; PCIe links showed no replays, errors or retraining.</p>
+<p class="note">The tool flagged "power_capped" on both prefill phases: NVML reported its software power-cap reason in 28–48% of samples. Power peaked at 360 W (85% of the 425 W limit) and SM clocks stayed within 0.6% of their median, so we read it as no measurable throttling. Not uploaded to LIL's site.</p>
 
 <h2 id="machine">The machine</h2>
 <p class="sub">The test server: one 4U dual-socket server, no NVLink. Every GPU-to-GPU byte crosses PCIe Gen4.</p>
