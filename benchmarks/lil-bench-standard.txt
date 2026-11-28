@@ -1,6 +1,6 @@
 # lil-bench 1.7.1 standard/1 output, 29 Nov 2026 (AEDT), shipped build, SAM off.
 # Unedited except two local paths, replaced with <redacted path> (package file and result save location).
-# Tool: local-inference-lab/llm-inference-bench @ 52216d70, llm_decode_bench.py sha256 d15646fc...a8cf1f90; run with --no-upload --no-p2pmark.
+# Tool: local-inference-lab/llm-inference-bench @ 52216d70, llm_decode_bench.py sha256 d15646fcf09993597b75887c134d812721f4ccad6cdc846bea299cceae1f8a90; run with --no-upload --no-p2pmark.
 lil-bench 1.7.1 · standard/1 (standard)
 ▶ Serving process
   ✓ Flare process 644825 · http://127.0.0.1:8000
