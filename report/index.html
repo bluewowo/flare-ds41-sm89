@@ -1,1492 +1,259 @@
-<!DOCTYPE html>
-<!--
-  The RTX 4090 Unlock Changes the Value Proposition: DeepSeek-V4.1-Flash on 8x RTX 4090 D 48 GB (SM89) vs 4x RTX PRO 6000 Blackwell 96 GB.
-  Turquoise Bay AI, 29 November 2026 (Australia/Sydney).
-  Every chart, KPI tile, comparison card, donut slice, and table reads verbatim from the DATA block at the bottom of this file
-  (28 live 8-GPU benchmark runs plus continuous 1 Hz nvidia-smi telemetry).
--->
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta property="og:title" content="The RTX 4090 Unlock Changes the Value Proposition: DeepSeek-V4.1-Flash on 8× RTX 4090 D 48 GB">
-<meta property="og:image" content="./hero.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="./hero.png">
-<title>The RTX 4090 Unlock Changes the Value Proposition: DeepSeek-V4.1-Flash on 8× RTX 4090 D 48 GB</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek V4.1 Flash on 8× RTX 4090 D</title>
 <style>
-  :root { --bg:#f4f6f9; --card:#ffffff; --ink:#131c26; --ink2:#3d4a5a; --muted:#5b6878;
-          --accent:#0d7a8a; --accent2:#b3541e; --line:#dfe5ec; --chip:#e8f4f6;
-          --good:#1a7a3a; --bad:#a83232; --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
-          --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s1l:#b5d4f4; --s1m:#7aaae6; --s1w:rgba(42,120,214,0.10);
-          --g1:#8a8f98; --g2:#b7bcc4; --g3:#d3d7dd; --grid:#e6eaf0; --axis:#c3c9d1;
-          --coord:#e8f4f6; --spark:#fbeee6; --host:#eef1f5; --warn:#fff3e0; --zone:rgba(179,84,30,0.07); }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg:#0e1319; --card:#161d27; --ink:#e6ebf1; --ink2:#c2ccd8; --muted:#95a3b5;
-            --accent:#3fb6c9; --accent2:#e08a4e; --line:#28323f; --chip:#14343a;
-            --good:#4dbb72; --bad:#e06c6c; --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s1l:#2a4d75; --s1m:#5b84bb; --s1w:rgba(57,135,229,0.16);
-            --g1:#7d8795; --g2:#5a6472; --g3:#3a4350; --grid:#232d3a; --axis:#3a4555;
-            --coord:#14343a; --spark:#3a2618; --host:#1f2733; --warn:#3a2a14; --zone:rgba(224,138,78,0.10); } }
-  :root[data-theme="dark"] { --bg:#0e1319; --card:#161d27; --ink:#e6ebf1; --ink2:#c2ccd8; --muted:#95a3b5;
-            --accent:#3fb6c9; --accent2:#e08a4e; --line:#28323f; --chip:#14343a;
-            --good:#4dbb72; --bad:#e06c6c; --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s1l:#2a4d75; --s1m:#5b84bb; --s1w:rgba(57,135,229,0.16);
-            --g1:#7d8795; --g2:#5a6472; --g3:#3a4350; --grid:#232d3a; --axis:#3a4555;
-            --coord:#14343a; --spark:#3a2618; --host:#1f2733; --warn:#3a2a14; --zone:rgba(224,138,78,0.10); }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font:16px/1.6 "Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-         font-feature-settings:"cv11","ss01"; -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:1060px; margin:0 auto; padding:0 20px 64px; }
-  .hero { padding:30px 0 8px; }
-  .hero .wrap { padding-bottom:0; }
-  .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; flex-wrap:wrap; }
-  .kicker { font-size:0.78rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--muted); font-weight:600; }
-  .theme-btn { background:var(--card); color:var(--muted); border:1px solid var(--line); border-radius:999px;
-               padding:4px 11px; font:600 0.74rem/1.2 inherit; cursor:pointer; }
-  .theme-btn:hover { color:var(--accent); border-color:var(--accent); }
-  .hero h1 { font-size:2.02rem; line-height:1.16; letter-spacing:-0.02em; margin:0 0 6px; font-weight:800; }
-  .hero h1 .line2 { display:block; font-size:1.15rem; font-weight:700; color:var(--accent); margin-top:10px; letter-spacing:-0.005em; line-height:1.4; }
-  .hero .sub { color:var(--ink2); font-size:1.01rem; line-height:1.62; margin:14px 0 8px; }
-  .hero .sub b { color:var(--ink); font-weight:600; }
-  .hero .qual { font-size:0.87rem; color:var(--muted); font-style:italic; margin:10px 0 0; }
-  .top-actions { display:flex; align-items:center; gap:8px; }
-  .card-link { background:var(--card); color:var(--accent); border:1px solid var(--line); border-radius:999px;
-               padding:4px 11px; font:600 0.74rem/1.2 inherit; text-decoration:none; }
-  .card-link:hover { border-color:var(--accent); }
-  .chips { margin:14px 0 14px; }
-  .chip { display:inline-block; background:var(--chip); color:var(--accent); border:1px solid var(--line); border-radius:999px;
-          padding:2px 12px; font-size:0.8rem; margin:2px 4px 2px 0; white-space:nowrap; }
-  .pillars { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr)); gap:12px; margin:14px 0 6px; }
-  .pillar { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px 12px; position:relative; }
-  .pillar .n { position:absolute; top:12px; right:14px; font-size:2.1rem; font-weight:800; color:var(--line); line-height:1; }
-  .pillar h3 { margin:0 0 4px; font-size:0.98rem; padding-right:34px; }
-  .pillar p { margin:0; color:var(--ink2); font-size:0.89rem; line-height:1.5; }
-  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr)); gap:12px; margin:14px 0 8px; }
-  .tile { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; border-top:3px solid var(--s1); }
-  .tile.t-teal { border-top-color:var(--accent); }
-  .tile.t-green { border-top-color:var(--s3); }
-  .tile.t-amber { border-top-color:var(--accent2); }
-  .tile .k { font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); font-weight:600; }
-  .tile .v { font-size:1.72rem; font-weight:750; margin-top:2px; line-height:1.15; letter-spacing:-0.01em; font-variant-numeric:tabular-nums; }
-  .tile .v small { font-size:0.92rem; font-weight:600; color:var(--muted); margin-left:2px; }
-  .tile .v .d { color:var(--good); font-size:0.96rem; font-weight:800; margin-left:8px; }
-  .tile .l { color:var(--muted); font-size:0.83rem; margin-top:5px; line-height:1.45; }
-  nav.toc { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
-  nav.toc .wrap { padding:0 20px; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
-  nav.toc .wrap::-webkit-scrollbar { display:none; }
-  nav.toc a { color:var(--muted); text-decoration:none; font-size:0.82rem; font-weight:600; padding:12px 10px; white-space:nowrap; border-bottom:2px solid transparent; }
-  nav.toc a:hover { color:var(--accent); border-bottom-color:var(--accent); }
-  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-top:24px; box-shadow:0 1px 2px rgba(16,24,40,0.04); }
-  section:target, h3[id]:target { scroll-margin-top:56px; }
-  h2 { font-size:1.38rem; margin:0 0 14px; letter-spacing:-0.01em; display:flex; align-items:center; gap:12px; font-weight:800; }
-  h2 .sn { display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:30px; padding:0 8px; border-radius:8px;
-           background:var(--accent); color:#fff; font-size:0.85rem; font-weight:800; flex:none; }
-  h3 { font-size:1.06rem; margin:24px 0 8px; font-weight:700; }
-  h3 .hn { color:var(--muted); font-weight:600; margin-right:6px; }
-  h4 { margin:0 0 6px; font-size:0.95rem; font-weight:700; }
-  p { margin:9px 0; }
-  .pull { border-left:4px solid var(--accent); background:linear-gradient(90deg,var(--chip),transparent); padding:12px 18px; margin:6px 0 16px;
-          font-size:1.03rem; font-weight:600; border-radius:0 10px 10px 0; line-height:1.52; }
-  .tablewrap { overflow-x:auto; }
-  table { border-collapse:separate; border-spacing:0; width:100%; font-size:0.86rem; margin:10px 0; }
-  table.compact-tbl { font-size:0.77rem; }
-  table.compact-tbl th, table.compact-tbl td { padding:6px 5px; }
-  table.compact-tbl th { font-size:0.71rem; }
-  table.compact-tbl td:first-child { max-width:240px; }
-  th,td { border-bottom:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; }
-  th { background:var(--chip); font-weight:700; font-size:0.76rem; letter-spacing:0.02em; }
-  tr:nth-child(even) td { background:color-mix(in srgb, var(--chip) 35%, transparent); }
-  td.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  th.num { text-align:right; font-variant-numeric:tabular-nums; }
-  td.good { color:var(--good); font-weight:700; }
-  td.warn-c { color:var(--accent2); font-weight:700; }
-  td.lvl { color:var(--muted); font-weight:600; }
-  code,pre { font-family:var(--mono); font-size:0.82em; }
-  code { background:var(--chip); border-radius:4px; padding:1px 5px; }
-  pre { background:var(--chip); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; line-height:1.5; margin:10px 0; }
-  ul,ol { margin:8px 0; padding-left:22px; }
-  li { margin:5px 0; }
-  .muted { color:var(--muted); font-size:0.85rem; }
-  .note { border-left:3px solid var(--accent2); background:var(--chip); padding:10px 16px; margin:14px 0; border-radius:0 8px 8px 0; font-size:0.93rem; }
-  .note.q { border-left-color:var(--s1); }
-  a { color:var(--accent); }
-  footer { color:var(--muted); font-size:0.82rem; margin-top:28px; text-align:center; }
-  figure { margin:18px 0; }
-  figcaption { color:var(--muted); font-size:0.83rem; margin-top:8px; line-height:1.5; }
-  details { margin:14px 0; border:1px solid var(--line); border-radius:10px; padding:10px 14px; background:color-mix(in srgb, var(--chip) 24%, var(--card)); }
-  details > summary { cursor:pointer; color:var(--accent); font-weight:600; font-size:0.88rem; list-style:none; }
-  details > summary::-webkit-details-marker { display:none; }
-  details > summary::before { content:"▸"; display:inline-block; width:1.1em; transition:transform .15s; }
-  details[open] > summary::before { transform:rotate(90deg); }
-  details[open] > summary { margin-bottom:8px; }
-  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:18px; }
-  .two > * { min-width:0; }
-  /* legends */
-  .legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:0.8rem; color:var(--ink2); margin:6px 0 4px; }
-  .legend span { display:inline-flex; align-items:center; gap:6px; }
-  .sw { display:inline-block; width:11px; height:11px; border-radius:3px; flex:none; }
-  .sw.line { height:3px; width:16px; border-radius:2px; }
-  /* comparison cards */
-  .heroc { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:12px 0 0; }
-  .card { border:1px solid var(--line); border-radius:12px; padding:13px 15px 12px; background:var(--card); min-width:0; }
-  .heroc .card { padding:18px 20px 16px; border-radius:14px; }
-  .card .ch { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .card .ct { font-size:0.9rem; font-weight:700; line-height:1.3; }
-  .heroc .ct { font-size:1.08rem; font-weight:800; letter-spacing:-0.01em; }
-  .card .cs { font-size:0.76rem; color:var(--muted); margin-top:2px; }
-  .heroc .cs { font-size:0.79rem; }
-  .heroc .cxw { text-align:right; }
-  .card .cx { font-size:1.3rem; font-weight:800; white-space:nowrap; letter-spacing:-0.01em; color:var(--good); }
-  .heroc .cx { font-size:2.05rem; font-weight:850; letter-spacing:-0.02em; line-height:1; }
-  .heroc .cvs { font-size:0.72rem; color:var(--muted); margin-top:4px; white-space:nowrap; }
-  .minic { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:12px 0 4px; }
-  .minic .card { padding:11px 12px 10px; display:flex; flex-direction:column; }
-  .minic .ct { font-size:0.82rem; }
-  .minic .cs { font-size:0.7rem; }
-  .minic .cx { font-size:1.0rem; }
-  .minic .hb { margin-top:auto; padding-top:8px; }
-  .minic .hb-row { grid-template-columns:minmax(72px,38%) 1fr; gap:6px; margin:3px 0; }
-  .minic .hb-lab { font-size:0.7rem; }
-  .minic .hb-track { height:15px; }
-  .minic .hb-bar { height:10px; }
-  .minic .hb-bar.ours { height:13px; }
-  .minic .hb-val { font-size:0.72rem; margin-left:5px; }
-  .hb { margin-top:10px; }
-  .heroc .hb { margin-top:14px; }
-  .hb-row { display:grid; grid-template-columns:minmax(108px,36%) 1fr; align-items:center; gap:10px; margin:6px 0; }
-  .hb-lab { font-size:0.8rem; color:var(--ink2); line-height:1.25; }
-  .hb-track { position:relative; height:22px; display:flex; align-items:center; }
-  .heroc .hb-track { height:26px; }
-  .hb-bar { height:16px; border-radius:0 4px 4px 0; min-width:2px; transition:filter .12s; }
-  .hb-bar.ours { height:22px; border-radius:0 5px 5px 0; }
-  .heroc .hb-bar { height:19px; }
-  .heroc .hb-bar.ours { height:26px; }
-  .hb-val { font-size:0.82rem; font-weight:750; margin-left:7px; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--ink); }
-  .heroc .hb-val { font-size:0.96rem; font-weight:800; }
-  .hb-val.m { color:var(--muted); font-weight:600; }
-  .hb-row:hover .hb-bar, .hb-row:focus-within .hb-bar { filter:brightness(1.12) saturate(1.06); }
-  .hb-na { font-size:0.74rem; color:var(--muted); font-style:italic; }
-  /* tabs */
-  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px; }
-  .tab { background:var(--chip); color:var(--ink2); border:1px solid var(--line); border-radius:8px; padding:4px 11px;
-         font:600 0.78rem/1.25 inherit; cursor:pointer; }
-  .tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
-  /* donut attribution cards */
-  .donut-card { border:1px solid var(--line); border-radius:12px; padding:16px 18px 14px; background:var(--card); display:flex; flex-direction:column; }
-  .donut-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; }
-  .donut-head h3 { margin:0; font-size:1.0rem; }
-  .donut-sub { font-size:0.8rem; color:var(--muted); margin:2px 0 6px; }
-  .donut-body { display:grid; grid-template-columns:196px 1fr; gap:14px; align-items:center; margin-top:4px; }
-  .donut-svg-wrap svg { display:block; width:100%; height:auto; overflow:visible; font-family:inherit; }
-  .donut-arc { cursor:pointer; transition:opacity .12s, filter .12s; }
-  .donut-arc:hover, .donut-arc:focus { opacity:0.9; filter:brightness(1.09) saturate(1.08); outline:none; }
-  .donut-c-big { fill:var(--ink); font-size:24px; font-weight:800; font-variant-numeric:tabular-nums; }
-  .donut-c-mid { fill:var(--good); font-size:11.5px; font-weight:700; font-variant-numeric:tabular-nums; }
-  .donut-c-sub { fill:var(--muted); font-size:10px; font-variant-numeric:tabular-nums; }
-  .donut-leg { display:flex; flex-direction:column; gap:6px; }
-  .dleg-row { display:grid; grid-template-columns:12px 1fr auto; gap:7px; align-items:start; padding:5px 7px; border-radius:7px;
-              font-size:0.79rem; line-height:1.32; cursor:pointer; border:1px solid transparent; }
-  .dleg-row:hover, .dleg-row:focus { background:color-mix(in srgb, var(--chip) 55%, transparent); border-color:var(--line); outline:none; }
-  .dleg-row .sw { margin-top:3px; }
-  .dleg-name { color:var(--ink2); }
-  .dleg-name b { color:var(--ink); font-weight:600; }
-  .dleg-val { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .dleg-pct { display:block; font-weight:800; color:var(--ink); font-size:0.83rem; }
-  .dleg-abs { display:block; color:var(--muted); font-size:0.72rem; }
-  .donut-note { font-size:0.77rem; color:var(--muted); margin-top:10px; padding-top:8px; border-top:1px solid var(--line); line-height:1.45; }
-  /* inline architectural SVGs */
-  .diag svg { display:block; width:100%; height:auto; font-family:inherit; }
-  .diag text { fill:var(--ink); font-size:12px; }
-  .diag .dt { font-weight:750; font-size:13px; fill:var(--ink); }
-  .diag .ds { font-size:11px; fill:var(--ink2); }
-  .diag .dm { font-size:10.5px; fill:var(--muted); }
-  .diag .dmono { font-family:var(--mono); font-size:10.5px; fill:var(--ink2); }
-  .diag .dbox { fill:var(--card); stroke:var(--line); stroke-width:1.3; rx:10; }
-  .diag .dcoord { fill:var(--coord); stroke:var(--accent); stroke-width:1.3; rx:10; }
-  .diag .dspark { fill:var(--spark); stroke:var(--accent2); stroke-width:1.3; rx:10; }
-  .diag .dhost { fill:var(--host); stroke:var(--line); stroke-width:1.3; rx:10; }
-  .diag .dgood { fill:color-mix(in srgb, var(--s3) 12%, var(--card)); stroke:var(--s3); stroke-width:1.3; rx:10; }
-  .diag .dbad { fill:color-mix(in srgb, var(--bad) 10%, var(--card)); stroke:var(--bad); stroke-width:1.2; stroke-dasharray:4 3; rx:8; }
-  .diag .dwire { stroke:var(--accent); stroke-width:2.2; fill:none; }
-  .diag .dwire2 { stroke:var(--accent2); stroke-width:2.2; fill:none; }
-  .diag .dwire3 { stroke:var(--s3); stroke-width:2.2; fill:none; }
-  #tip { position:fixed; z-index:50; pointer-events:none; background:var(--card); color:var(--ink); border:1px solid var(--line);
-         border-radius:8px; box-shadow:0 6px 24px rgba(16,24,40,0.18); padding:8px 11px; font-size:0.8rem; max-width:340px; line-height:1.42; }
-  #tip .tt { color:var(--muted); font-size:0.74rem; font-weight:700; margin-bottom:3px; }
-  #tip .tr { display:flex; align-items:center; gap:7px; margin:2px 0; }
-  #tip .tr b { font-variant-numeric:tabular-nums; }
-  #tip .tn { color:var(--muted); font-size:0.74rem; margin-top:4px; }
-  /* stacked memory bars */
-  .vram-row { margin:14px 0; }
-  .vram-row:first-child .vram-head { margin-bottom:22px; }
-  .vram-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:0.84rem; margin-bottom:6px; flex-wrap:wrap; }
-  .vram-head b { color:var(--ink); }
-  .vram-track { position:relative; height:34px; border-radius:6px; background:var(--host); border:1px solid var(--line); display:flex; overflow:visible; }
-  .vram-seg { height:100%; display:flex; align-items:center; justify-content:center; font-size:0.71rem; font-weight:700; color:#fff;
-              white-space:nowrap; overflow:hidden; border-right:1px solid var(--card); cursor:pointer; }
-  .vram-seg:first-child { border-radius:5px 0 0 5px; }
-  .vram-seg:last-child { border-radius:0 5px 5px 0; border-right:none; }
-  .vram-seg.light-txt { color:#131c26; }
-  .vram-cap { position:absolute; top:-5px; bottom:-5px; width:2px; background:var(--bad); z-index:4; pointer-events:none; }
-  .vram-cap span { position:absolute; top:-18px; right:-4px; font-size:0.69rem; font-weight:700; color:var(--bad); white-space:nowrap; background:var(--card); padding:0 4px; border-radius:3px; border:1px solid color-mix(in srgb, var(--bad) 35%, transparent); }
-  /* cards & stat strips */
-  .ideas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr)); gap:10px; margin-top:10px; }
-  .idea { border:1px solid var(--line); border-radius:10px; padding:11px 13px; font-size:0.86rem; background:var(--card); }
-  .idea b { display:block; font-size:0.9rem; margin-bottom:3px; color:var(--ink); }
-  .idea span { color:var(--ink2); }
-  .idea.ours { border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); background:var(--s1w); }
-  .stat-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:10px; margin:12px 0; }
-  .stat-box { border:1px solid var(--line); border-radius:10px; padding:11px 13px; background:color-mix(in srgb, var(--chip) 35%, var(--card)); }
-  .stat-box.accent-top { border-top:3px solid var(--accent); background:var(--card); }
-  .stat-box .sk { font-size:0.71rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); font-weight:700; }
-  .stat-box .sv { font-size:1.34rem; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; margin-top:3px; line-height:1.18; }
-  .stat-box .sv.good { color:var(--good); }
-  .stat-box .sl { font-size:0.78rem; color:var(--muted); margin-top:4px; line-height:1.4; }
-  @media (max-width:980px) { .minic { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media (max-width:640px) {
-    .hero { padding:20px 0 8px; } .hero h1 { font-size:1.5rem; } .hero h1 .line2 { font-size:0.98rem; }
-    section { padding:18px 16px; border-radius:12px; } h2 { font-size:1.18rem; }
-    .heroc { grid-template-columns:1fr; } .heroc .cx { font-size:1.75rem; }
-    .hb-row { grid-template-columns:minmax(90px,40%) 1fr; }
-    .donut-body { grid-template-columns:1fr; }
-    .donut-svg-wrap { max-width:210px; margin:0 auto; }
-  }
-  @media (max-width:420px) { .minic { grid-template-columns:1fr; } }
-  @media print { nav.toc, .theme-btn { display:none; } section { break-inside:avoid; } }
-</style>
-</head>
-<body>
-<div id="tip" hidden></div>
-
-<header class="hero"><div class="wrap">
-  <div class="topbar">
-    <div class="kicker">Turquoise Bay AI · engineering report · 29 November 2026 · DeepSeek-V4.1-Flash · SM89 TP8</div>
-    <div class="top-actions">
-      <a class="card-link" href="./hero.png" target="_blank" rel="noopener">X summary card (PNG)</a>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light or dark theme">Toggle theme</button>
-    </div>
-  </div>
-  <h1>The RTX 4090 Unlock Changes the Value Proposition: Near-Blackwell Inference at Approximately Half the Price
-    <span class="line2">Running DeepSeek-V4.1-Flash (552B MoE / 769B with Engram, MoonViT Vision ON) on 8× unlocked RTX 4090 D 48 GB — approximately half the price of a 4× RTX PRO 6000 Blackwell Max-Q build, outpacing our 300 W Max-Q server on C1, Coding, and C4 while tracking 91.7%–96.9% on heavy batch decode and 79.6%–90.6% on cold prefill.</span></h1>
-
-  <p class="sub">Two hardware developments have shifted the economics of serving frontier 500B+ models locally. First, the open-source <b><code>gpu-unlock-ada</code></b> unlock removes consumer Ada throttling — restoring full-rate FP32-accumulated BF16 and FP8 Tensor Core throughput (<b>303–337 / 605–672 TFLOP/s</b> per card, 2× locked rates) alongside <b>56/56</b> direct PCIe peer-to-peer visibility. Second, 48 GB clamshell <b>RTX 4090 D</b> blower cards put <b>384 GB of aggregate VRAM</b> and <b>~6.55 TB/s</b> of effective aggregate GDDR6X bandwidth (<b>91%</b> of 4× RTX PRO 6000 Blackwell) into a dual-socket PCIe Gen4 chassis at <b>approximately half the price of a 4× RTX PRO 6000 Blackwell Max-Q build</b> (and even further below a 600 W Workstation build).</p>
-  <p class="sub">To test what unlocked 48 GB Ada hardware delivers on a modern frontier model, we ported Local Inference Lab's <b>Flare</b> stack end-to-end onto <b>8× RTX 4090 D 48 GB (SM89 / AD102)</b> at full stock 425 W VBIOS TDP using official <code>deepseek-ai/DeepSeek-V4.1-Flash-1017</code> weights, DSpark MTP-7 speculation, host-RAM Engram, and <b>MoonViT Vision ON</b>. Benchmarked with the exact same script against our own <b>4× RTX PRO 6000 Blackwell Max-Q</b> server (full stock 300 W TDP, PCIe Gen5, latest Flare), the 8-GPU Ada server runs faster on interactive and low-concurrency decode (C1 <b>443.9</b> vs <b>404.0</b> = <b>109.9%</b>, Coding 2k <b>594.8</b> vs <b>559.8</b> = <b>106.3%</b>, C4 <b>817.0</b> vs <b>756.6</b> = <b>108.0%</b>), tracks <b>91.7%–96.9%</b> on C8–C32 batch decode (and <b>96.5%–100.0%</b> of Local Inference Lab's published 600 W Workstation reference on 5 of 6 decode benchmarks), and reaches <b>79.6%–90.6%</b> on 8k–128k cold prefill (<b>31.6k</b> vs <b>39.7k tok/s</b> at 128k — 3.91 s vs 3.11 s TTFT).</p>
-
-  <div class="pillars">
-    <div class="pillar"><span class="n">1</span><h3>Unlocked Ada SM89 Kernels &amp; 48 GB Fit</h3><p>Unpadded 32-aligned CuTe-DSL W4A8 MXFP4 MoE (<code>I_local=288</code>) removes a +11.49 GiB/GPU padding OOM, pairing with K32 MXFP8 dense GEMM/GEMV and native SM89 MLA so 552B + MoonViT Vision fits in 48 GB × 8 with <b>2.50M</b> live KV tokens in the shipped default build.</p></div>
-    <div class="pillar"><span class="n">2</span><h3>Dual-Socket PCIe Gen4 Collectives</h3><p>Host PCIe tuning (ACS OFF, MRRS 4096 B, RO=1, ReBAR), topology-aware Hier-4+4 SM-push with INT7 wire quantization, near-lossless 6-bit <code>i6_ring</code> CE-DMA, and 4-band bidirectional <code>RingGather</code> eliminate 7×–16× multi-target BAR1 cliffs.</p></div>
-    <div class="pillar"><span class="n">3</span><h3>Portable Flare &amp; Helios Improvements</h3><p>TP8/TP4 32-row prefill alignment, coalesced async HtoD input uploads, <b>18.1× faster CUDA graph capture</b> (<code>687.2 s → 37.9 s</code>), SwiGLU scratch-arena KV recovery, Prometheus latency histograms, and Engram <code>io_uring</code> apply to every multi-GPU Flare deployment.</p></div>
-  </div>
-
-  <div class="chips">
-    <span class="chip">deepseek-ai/DeepSeek-V4.1-Flash-1017 · 552B MoE / 769B w/ Engram</span>
-    <span class="chip">8× Unlocked RTX 4090 D 48 GB · SM89 (384 GB VRAM)</span>
-    <span class="chip">~Half the price of 4× PRO 6000 Max-Q</span>
-    <span class="chip">Flare TP8 · W4A8 MXFP4 + CSF · DSpark MTP-7</span>
-    <span class="chip">MoonViT Vision ON · 2.50M Live KV</span>
-    <span class="chip">Full stock 425 W TDP · ~258 W active avg</span>
-  </div>
-
-  <div class="tiles" id="heroTiles"></div>
-
-  <p class="qual">Measurement scope: all Ada figures are measured live across 28 verified runs on one 8× RTX 4090 D 48 GB server (26–29 November 2026 AEDT) at full stock 425 W VBIOS TDP; our 4× RTX PRO 6000 Blackwell Max-Q comparison was measured live with the identical benchmark script on 29 November 2026 AEDT at full stock 300 W VBIOS TDP running latest Flare, shown alongside Local Inference Lab's published 600 W Workstation reference.</p>
-</div></header>
-
-<nav class="toc"><div class="wrap">
-  <a href="#results">1. Results &amp; economics</a>
-  <a href="#attribution">2. Where speed came from</a>
-  <a href="#sm89">3. SM89 / 4090 D kernels</a>
-  <a href="#topology">4. PCIe &amp; machine topology</a>
-  <a href="#portable">5. Generic Flare wins</a>
-  <a href="#options">6. Optional configs</a>
-  <a href="#reproduce">7. Reproduce</a>
-  <a href="#credits">8. Attribution</a>
-</div></nav>
-
-<main class="wrap">
-<div class="note q" id="scopeBanner" style="margin-top:18px"></div>
-
-<!-- ============================================================ 1 -->
-<section id="results">
-  <h2><span class="sn">1</span>Headline results, Blackwell comparisons &amp; hardware economics</h2>
-  <p class="pull" id="resultsPull"></p>
-
-  <div class="legend" id="compLegend"></div>
-  <div class="heroc" id="compHero"></div>
-  <div class="minic" id="compMini"></div>
-  <p class="muted" style="margin-top:6px">Figure 1. Measured throughput on <code>DeepSeek-V4.1-Flash-1017</code> across three full-TDP configurations: our shipped default 8× RTX 4090 D 48 GB port (SM89 TP8, full stock 425 W TDP, MoonViT Vision ON), our own 4× RTX PRO 6000 Blackwell Max-Q 96 GB server (full stock 300 W TDP, PCIe Gen5 x16, latest Flare, measured with the identical benchmark script), and Local Inference Lab's published 4× RTX PRO 6000 Blackwell Workstation 96 GB reference (600 W TDP, PCIe Gen5, RO=1, Flare <code>1a828e72</code>). Hover any bar for run metadata.</p>
-
-  <h3><span class="hn">1.1</span>Side-by-side benchmark matrix</h3>
-  <div class="tablewrap"><table id="headlineTable">
-    <thead>
-      <tr>
-        <th>Workload / Metric</th>
-        <th class="num">8× 4090 D 48 GB<br><span class="muted">Shipped Default (425 W TDP)</span></th>
-        <th class="num">Our 4× PRO 6000 Max-Q<br><span class="muted">300 W TDP · latest Flare</span></th>
-        <th class="num">Ada vs Max-Q<br><span class="muted">% of 300 W Max-Q</span></th>
-        <th class="num">LIL 4× PRO 6000 WkStn<br><span class="muted">600 W · published ref</span></th>
-        <th class="num">Ada vs LIL Ref<br><span class="muted">% of 600 W WkStn</span></th>
-      </tr>
-    </thead>
-    <tbody></tbody>
-  </table></div>
-
-  <div class="note"><b>Reading both Blackwell comparisons accurately.</b> Comparing our 8× RTX 4090 D port against our own live <b>4× RTX PRO 6000 Max-Q (full 300 W TDP, latest Flare, identical benchmark script)</b> gives an apples-to-apples value comparison at approximately half the hardware price: Ada runs faster on interactive and low-concurrency decode (C1 <code>109.9%</code>, Coding 2k <code>106.3%</code>, C4 <code>108.0%</code>, aided by higher sustained SM clocks of <code>2,621–2,737 MHz</code> vs <code>2,218 MHz</code> on the 300 W Max-Q), stays within <code>91.7%–96.9%</code> on C8–C32 batch decode, and reaches <code>79.6%–90.6%</code> on cold prefill (<code>3.91 s</code> vs <code>3.11 s</code> 128k TTFT). Against Local Inference Lab's published 600 W Workstation reference (run on earlier Flare <code>1a828e72</code>), Ada reaches <b>96.5%–100.0%</b> on 5 of 6 decode benchmarks (including <code>100.0%</code> parity at C16: <code>1,384.6</code> vs <code>1,384.3 tok/s</code>), while native Blackwell FP4 Tensor Cores and 600 W headroom widen the cold-prefill gap to <code>53.9%–57.5%</code>.</div>
-
-  <h3><span class="hn">1.2</span>Hardware, economics &amp; tradeoffs: 4× RTX PRO 6000 Blackwell vs 8× RTX 4090 D 48 GB</h3>
-  <p>The case for unlocked 48 GB RTX 4090 D cards rests on bandwidth and decode performance per dollar spent — not on matching Blackwell across every operational dimension. Below is the straight comparison, including the real hardware and infrastructure tradeoffs:</p>
-  <div class="tablewrap"><table>
-    <thead>
-      <tr><th>Dimension</th><th>4× RTX PRO 6000 Blackwell 96 GB (TP4)</th><th>8× RTX 4090 D 48 GB (TP8, Unlocked)</th><th>Practical Takeaway</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><b>Relative Hardware Cost</b></td><td>Reference build (4× 96 GB Blackwell Max-Q; 600 W Workstation cards carry a further premium)</td><td><b>Approximately half the price</b> of a 4× RTX PRO 6000 Blackwell Max-Q build (even further below a 600 W Workstation build)</td><td>Same 384 GB aggregate VRAM, faster C1/Coding/C4 decode, and 92%–97% of Max-Q batch decode at roughly half the build cost</td></tr>
-      <tr><td><b>Architecture &amp; Unlock</b></td><td>Blackwell GB202 (<code>sm_120</code>), native FP4/FP8/BF16, TMA, WGMMA</td><td>Ada Lovelace AD102 (<code>sm_89</code>), <code>gpu-unlock-ada</code> (<b>303–337 BF16 / 605–672 FP8 TF/s</b>, 56/56 P2P)</td><td>Unlock doubles FP32-accumulated BF16/FP8 compute and enables full P2P; no native FP4 Tensor Core</td></tr>
-      <tr><td><b>Total VRAM &amp; Bandwidth</b></td><td><b>384 GB</b> GDDR7 (4 × 96 GB) · ~7.17 TB/s agg</td><td><b>384 GB</b> GDDR6X (8 × 48 GB; <code>44.99 GiB</code> ECC-usable/GPU) · <b>~6.55 TB/s</b> effective agg</td><td>Aggregate bandwidth is <b>91% of 4× Blackwell</b>, which is why memory-bound decode reaches near-parity</td></tr>
-      <tr><td><b>Live KV Capacity (C=32)</b></td><td><b>~18.3M tokens</b> measured on Max-Q (1,731 slots; ~20.8M LIL WkStn)</td><td><b>2.50M tokens</b> in the shipped default build (see <a href="#options">Section 6</a> for optional 4.79M Large-KV mode)</td><td><b>Honest tradeoff:</b> TP8 replicates dense layers across 8 cards, leaving ~7× smaller live GPU KV capacity</td></tr>
-      <tr><td><b>Power &amp; Thermals (Full Stock TDP)</b></td><td>Max-Q: <b>300 W TDP</b> · <code>258.3 W</code> active avg (<b>~1.03 kW</b> agg GPU), <code>56 °C</code> peak · WkStn: 600 W TDP (2.4 kW cap)</td><td><b>425 W stock TDP</b> · <code>253–264 W</code> active avg (<b>~2.04 kW</b> agg GPU), <code>71–75 °C</code> peak</td><td><b>Honest tradeoff:</b> 8 cards draw roughly <b>2× total GPU watts</b> vs 4× 300 W Max-Q; each card still runs ~165 W below its stock 425 W TDP with zero throttling</td></tr>
-      <tr><td><b>Chassis, Slots &amp; Interconnect</b></td><td>4 PCIe slots, single-socket PCIe Gen5 x16 (~64 GB/s/dir)</td><td>8 dual-slot blowers in a <b>dual-socket 4U PCIe Gen4</b> chassis (EPYC 7A23, 1 TiB RAM, xGMI)</td><td><b>Honest tradeoff:</b> requires an 8-GPU chassis and topology-aware collectives across Gen4 islands</td></tr>
-      <tr><td><b>Support &amp; Warranty</b></td><td>Full NVIDIA OEM workstation/enterprise warranty, stock Flare support</td><td><b>No OEM warranty</b> (boutique 48 GB clamshell mods + open-source unlock &amp; custom fork)</td><td><b>Honest tradeoff:</b> suited to operators comfortable managing self-hosted hardware and kernel forks</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<!-- ============================================================ 2 -->
-<section id="attribution">
-  <h2><span class="sn">2</span>Where the speed came from (engineering gain breakdown)</h2>
-  <p class="pull">Stock Flare had no working SM89 recipe, so we tracked the measured gain contributed by every optimization stage on the way to the shipped default build. Breaking the total engineering speedup into host PCIe tuning, SM89 kernels, dual-socket collectives, and Helios runtime fixes shows where every token per second came from.</p>
-
-  <div class="two">
-    <div class="donut-card" id="donutDecodeCard">
-      <div class="donut-head">
-        <h3>A. Decode Gain Attribution</h3>
-        <span class="muted" id="decMeta"></span>
-      </div>
-      <div class="donut-sub">Pro-rata share of measured engineering gains across four optimization stages, summing to 100% of total speedup.</div>
-      <div class="tabs" id="decDonutTabs" role="tablist">
-        <button class="tab active" data-k="c32" type="button" role="tab">C32 Batch (2.15×)</button>
-        <button class="tab" data-k="c16" type="button" role="tab">C16 Batch (2.19×)</button>
-        <button class="tab" data-k="c1" type="button" role="tab">C1 Single (1.41×)</button>
-      </div>
-      <div class="donut-body">
-        <div class="donut-svg-wrap" id="decDonutSvg"></div>
-        <div class="donut-leg" id="decDonutLeg"></div>
-      </div>
-      <div class="donut-note" id="decDonutNote"></div>
-    </div>
-
-    <div class="donut-card" id="donutPrefillCard">
-      <div class="donut-head">
-        <h3>B. Cold 128k Prefill Gain Attribution</h3>
-        <span class="muted" id="pfMeta"></span>
-      </div>
-      <div class="donut-sub">Pro-rata share of measured engineering gains (+16.3k tok/s across four optimization stages, reaching 31.6k tok/s / 3.91 s TTFT).</div>
-      <div class="donut-body" style="margin-top:16px">
-        <div class="donut-svg-wrap" id="pfDonutSvg"></div>
-        <div class="donut-leg" id="pfDonutLeg"></div>
-      </div>
-      <div class="donut-note" id="pfDonutNote"></div>
-    </div>
-  </div>
-  <p class="muted" style="margin-top:8px">Figure 2. Pro-rata engineering gain attribution across four sequential software and host-PCIe optimization stages (summing to 100% of measured engineering gains on the path to the shipped default build). Hover any slice or legend row for exact tok/s deltas.</p>
-
-  <h3><span class="hn">2.1</span>Isolated single-factor A/B deltas</h3>
-  <p>Because sequential attribution reflects ordering, we also isolated four high-leverage engineering changes on otherwise identical builds:</p>
-  <div class="stat-strip">
-    <div class="stat-box accent-top"><div class="sk">Host PCIe (ACS / RO / MRRS)</div><div class="sv good">+325.5 tok/s C16</div><div class="sl">C16 <b>+75.2%</b> and C32 <b>+61.2%</b> (<code>+360.1 tok/s</code>) on identical binaries before any kernel edits.</div></div>
-    <div class="stat-box accent-top"><div class="sk">--row-shard-attention (RSA)</div><div class="sv good">+14.9k tok/s @ 128k</div><div class="sl"><code>16.7k → 31.6k</code> (1.89×) on the same build by replicating 20 encoder attention layers (-93.4% prefill bytes).</div></div>
-    <div class="stat-box accent-top"><div class="sk">TP8 32-Row Prefill Alignment</div><div class="sv good">+2.6k tok/s @ 16k</div><div class="sl"><code>26.9k → 29.5k</code> (+9.5%, -57 ms TTFT) by unlocking <code>terminal_prefill3584</code> and four other TP8 capacities.</div></div>
-    <div class="stat-box accent-top"><div class="sk">Helios Coalesced Async HtoD</div><div class="sv good">+53.4 tok/s C1</div><div class="sl"><code>390.5 → 443.9</code> (+13.7%) by replacing serialized 8-rank <code>cuMemcpyBatchAsync_v2</code> with parallel per-rank HtoD.</div></div>
-  </div>
-
-  <h3><span class="hn">2.2</span>Efficiency &amp; thermal footnote (full stock VBIOS TDP)</h3>
-  <p>Both local servers ran un-capped at their hardware VBIOS TDP (<code>425 W</code> on RTX 4090 D, <code>300 W</code> on RTX PRO 6000 Max-Q). Continuous 1 Hz <code>nvidia-smi</code> sampling shows that even at full stock TDP, the 4090 D cards draw far less than their rated 425 W ceiling under mixed decode and 128k prefill workloads:</p>
-  <div class="stat-strip">
-    <div class="stat-box"><div class="sk">4090 D Active Avg / GPU</div><div class="sv">253–264 W</div><div class="sl">Full 425 W stock TDP (~2.04 kW agg across 8 GPUs; 2,621–2,737 MHz SM).</div></div>
-    <div class="stat-box"><div class="sk">4090 D Peak Draw &amp; Temp</div><div class="sv">344–360 W · 71–75 °C</div><div class="sl">Remains ~65–80 W under stock 425 W TDP with zero thermal throttling.</div></div>
-    <div class="stat-box"><div class="sk">Max-Q Active Avg &amp; Peak</div><div class="sv">258.3 W · 56 °C</div><div class="sl">Full 300 W stock TDP (~1.03 kW agg across 4 GPUs; 298.2 W peak, 2,218 MHz SM).</div></div>
-    <div class="stat-box"><div class="sk">Runtime &amp; Hardware Faults</div><div class="sv good">0 errors</div><div class="sl">Zero thermal throttling, zero NVRM Xid/AER faults across all benchmark runs + stress probe.</div></div>
-  </div>
-
-  <details>
-    <summary>Expand raw measured evidence appendix (full-stock-TDP 8× 4090 D runs + live 300 W Max-Q reference)</summary>
-    <div class="tablewrap"><table id="allRunsTable">
-      <thead>
-        <tr>
-          <th>Measured Configuration (Full Stock VBIOS TDP)</th>
-          <th class="num">C1 tok/s</th>
-          <th class="num">C1 ms</th>
-          <th class="num">Code 2k</th>
-          <th class="num">C4</th>
-          <th class="num">C8</th>
-          <th class="num">C16</th>
-          <th class="num">C32</th>
-          <th class="num">P64k</th>
-          <th class="num">P128k</th>
-          <th class="num">Act W</th>
-          <th class="num">Max °C</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table></div>
-  </details>
-</section>
-
-<!-- ============================================================ 3 -->
-<section id="sm89">
-  <h2><span class="sn">3</span>SM89 / RTX 4090 D 48 GB architecture &amp; kernels</h2>
-  <p class="pull">Two Ada-specific obstacles stop stock Flare cold on 8× RTX 4090 D 48 GB: a +11.49 GiB/GPU weight-padding blowup at TP8 that overflows 48 GB before KV cache allocates, and a Blackwell kernel suite built around TMA, WGMMA, and native MXFP4 Tensor Cores that do not exist on SM89.</p>
-
-  <h3><span class="hn">3.1</span>Complete inventory of SM89 / RTX 4090 D 48 GB changes</h3>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Area / Component</th><th>Change Implemented</th><th>Measured Impact / Verification</th></tr></thead>
-    <tbody>
-      <tr><td><b>Hardware Enablement (<code>gpu-unlock-ada</code>)</b></td><td>Open-source Ada compute and P2P unlock restoring full-rate FP32-accumulated BF16/FP8 Tensor Core math, 64 GiB BAR1, and direct P2P across all 8 GPUs.</td><td>Unlocks <b>303–337 BF16 / 605–672 FP8 TFLOP/s</b> per card (2× consumer-locked rate) and <b>56/56</b> P2P paths.</td></tr>
-      <tr><td><b>Unpadded 32-Aligned W4A8 MXFP4 MoE</b></td><td>Replaced stock <code>b12x</code> <code>N256×K128</code> ceil-tiling fallback (triggered when TP8 <code>I_local=288</code> fails <code>% 128 ∈ {0, 64}</code>) with native unpadded 32-aligned logical MXFP4 nibbles (<code>288 = 9 × 32</code>).</td><td>Eliminates <b>+11.49 GiB/GPU</b> of dead zero padding (<code>48.07 GiB</code> weights OOM → fits comfortably in <code>44.99 GiB</code> ECC-usable VRAM with MoonViT Vision ON).</td></tr>
-      <tr><td><b>Lean TP8 Weight Layout &amp; CSF Scales</b></td><td>Enabled lossless CSF expert block-scale compression, TP-sharded <code>embed.weight</code>, FP8 Markov head, <code>--vocabulary-parallel-sampling</code>, and dropped unused <code>engram.projection_full</code> + SM120-only <code>scale_mma</code> buffers.</td><td>CSF scales compress to <b>13.66%</b> of native (<code>-1.71 GiB/rank</code>); sharded embed saves <code>-1.08 GiB</code>; total resident weights drop to <b>35.72 GiB/rank</b> with 4-slot MoonViT active.</td></tr>
-      <tr><td><b><code>Sm80CpAsyncPipeline</code> Staging</b></td><td>Replaced Blackwell TMA async bulk tensor copies with 2-stage <code>cp.async</code> + <code>mbarrier</code> software pipelines across MoE, dense GEMM, and MLA kernels.</td><td>Matches sustained SM89 memory throughput with 3 CTAs/SM occupancy and clean CUDA-graph capture.</td></tr>
-      <tr><td><b>W4A8 MoE Decode Kernel (<code>w4a8_sm89.py</code>)</b></td><td>Lean <code>one_tile</code> kernel (<code>group_m=8</code> extended through <code>M ≤ 128</code>), 2-stage K32 in-register <code>e2m1 → e4m3/f16</code> + UE8M0 promotion, zero-SMEM coalesced 128B L2 burst stores, auto <code>BN=256</code> for <code>M ≥ 16</code>, 1-pass register-cached <code>RouteGroup</code> (≤1,024 routes), and 114-SM deterministic <code>TopKReduce</code>.</td><td>Saves ~28 regs/thread across C4–C32; 0-ULP bit-exact burst stores; <code>TopKReduce</code> saves <code>-1.19 ms/40L</code> uniform and <code>-0.21 ms/40L</code> Zipf at <code>M=128</code>.</td></tr>
-      <tr><td><b>W4A8 MoE Prefill Kernel (<code>PrefillFc1/2 V2/V4</code>)</b></td><td>Tiled SM89 FP8 <code>m16n8k32</code> MMA prefill kernels with continuous 1-ahead <code>sA</code> <code>ld.shared</code>/MMA pipelining (including partial tail rows) and <code>sW</code> <code>k_sub</code> double-buffering.</td><td>Reaches up to <b>~384 TFLOP/s</b> on unlocked AD102 and accounts for the largest share of our 128k cold prefill engineering gain (reaching <b>31.6k tok/s</b> in the shipped default build).</td></tr>
-      <tr><td><b>K32 MXFP8 Dense GEMM / GEMV (<code>sm89_fp8.py</code>)</b></td><td>Direct-L1 block-32 scale loads (skipping SMEM staging), <code>(16, 64)</code> small-M decode tiles, wave-exact Stream-K (<code>114/228 CTAs</code>) across narrow-N projections + <code>GroupedWoaStreamKTCGemvKernel</code>, and internal FP32 Split-K2/4 for narrow-N prefill.</td><td><code>(16, 64)</code> tiles beat <code>(32, 64)</code> by <b>1.08×–1.50×</b> across all seven <code>M=32</code> shapes; Split-K2/4 wins <b>1.34×–1.39×</b> on <code>M=224/256, N=576..2112</code>.</td></tr>
-      <tr><td><b>SM89 Native MLA &amp; FP8 Sparse QK MMA</b></td><td>Ported <code>UnifiedDecodeKernel</code> and <code>UnifiedPrefillMGKernel</code> onto SM89 without TMA/WGMMA, unlocking native SM89 FP8 QK MMA for sparse MLA attention.</td><td>Preserves compressed <code>890 B/tok</code> MLA KV cache and delivered <b>+4.4k tok/s (+62%)</b> at 128k prefill on identical hardware.</td></tr>
-      <tr><td><b>Hardware-Redux <code>route_topk_sm89.py</code></b></td><td>Replaced 42-instruction butterfly warp argmax with a 4-instruction SM89 <code>redux.sync.max.u32</code> while preserving exact largest-expert-ID tie-breaking.</td><td>Beats Triton by <b>12–19%</b> at prefill (<code>5.63 / 6.25 / 9.32 µs</code> vs <code>6.66 / 7.17 / 11.57 µs</code> at <code>M=1792..4096</code>); re-gated to <code>M ≥ 1024</code> after losing at small decode.</td></tr>
-      <tr><td><b>SM89 Data-First Reverts &amp; Gates</b></td><td>Hardware-gated three Ada optimizations that failed live or Cold-L2 checks: (1) dropped 2,700 LOC fused Hier-4+4 mHC AR + PostYNorm (<code>9.16 vs 8.60 µs</code> — Ada's 72 MB L2 absorbs the unfused intermediate), (2) dropped 3,700 LOC epilogue zero-HBM <code>bf16_gemv</code> vocab summary (no net win, busted tuning caches), (3) raised standalone <code>TopKReduce</code> gate to <code>M &gt; 64</code> (avoided <code>~25 µs</code> Zipf tax at <code>M=32..64</code>) and turned regressive Cold-L2 MoE toggles OFF.</td><td>Kept the SM89 fork lean, preserved <code>gemm.bf16_gemv</code> tuning caches, and achieved our lowest C1/Coding/C32 step latencies (<code>7.50–7.63 ms</code> C1, <code>19.00 ms</code> C32).</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3 id="vram"><span class="hn">3.2</span>Key innovation: fitting 552B MoE + MoonViT Vision into 48 GB × 8</h3>
-  <p><code>DeepSeek-V4.1-Flash-1017</code> spans <code>510.29 GB</code>: <code>202.76 GB</code> of host-RAM Engram tables and <code>307.53 GB</code> of device weights (40 layers of 384 routed MXFP4 experts, 3 layers of 128 DSpark drafter experts, and the 925.6 MiB BF16 <b>MoonViT</b> vision tower). Split across 8 ranks, each expert has <code>moe_intermediate_size = 2304 / 8 = 288</code> channels. Because <code>288 % 128 = 32</code>, stock Blackwell <code>b12x</code> pads <code>w13</code> from <code>576 → 768</code> and <code>w2</code> from <code>288 → 384</code> (+33.3%), adding <b>+11.49 GiB of zero bytes per GPU</b> and overflowing the <code>44.99 GiB</code> ECC-usable ceiling (<code>49,140 MiB</code> physical) before KV cache even allocates.</p>
-  <p>Building the SM89 W4A8 kernel directly on unpadded 32-aligned nibbles recovers that entire 10.83–11.49 GiB/GPU immediately. Combined with lossless CSF scales, lean TP8 weight sharding, and scratch-arena recovery (Section 5), all 8 cards fit the complete 552B model plus 4-image MoonViT Vision with <b>2.81 GiB/GPU (2.50M tokens)</b> of live KV in the shipped default build (for doubling KV to 4.79M tokens, see <a href="#options">Section 6</a>):</p>
-
-  <figure>
-    <div id="vramBars"></div>
-    <div class="legend" id="vramLegend" style="margin-top:10px"></div>
-    <figcaption>Figure 3. Per-GPU VRAM budget across 8× RTX 4090 D 48 GB (<code>44.99 GiB</code> ECC-usable ceiling in red; <code>49,140 MiB</code> physical). Removing <code>N256×K128</code> ceil-tiling turns an instant -3.08 GiB OOM into 2.50M live KV tokens with MoonViT Vision resident on all ranks. Hover any segment for exact GiB.</figcaption>
-  </figure>
-
-  <h3 id="kernels"><span class="hn">3.3</span>Key innovation: replacing Blackwell TMA, WGMMA &amp; native FP4 on Ada</h3>
-  <p>Rather than falling back to slow generic PyTorch or Triton loops when Blackwell instructions are absent, every stage of the <code>b12x</code> execution pipeline maps onto native Ada Lovelace hardware primitives — <code>cp.async</code> staging, direct-L1 block-32 scale reads, register-level <code>e2m1 → e4m3</code> unpacking into <code>m16n8k32</code> FP8 Tensor Cores, and wave-balanced 114-SM Stream-K / Split-K scheduling:</p>
-
-  <figure class="diag">
-    <svg viewBox="0 0 980 318" role="img" aria-label="How a Blackwell SM120 Tensor Core operation translates to Ada SM89">
-      <defs>
-        <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--accent)"/></marker>
-        <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--accent2)"/></marker>
-      </defs>
-      <rect x="10" y="12" width="960" height="122" class="dspark" fill-opacity="0.45"/>
-      <text x="26" y="34" class="dt" style="fill:var(--accent2)">Blackwell SM120 (RTX PRO 6000 · Stock b12x)</text>
-      <text x="954" y="34" class="dm" text-anchor="end">Hardware TMA + native MXFP4/MXFP8 MMA</text>
-
-      <rect x="26" y="48" width="204" height="72" class="dbox"/>
-      <text x="38" y="68" class="dt">1. Weight &amp; Tile Layout</text>
-      <text x="38" y="86" class="ds">N256×K128 ceil-tiled repack</text>
-      <text x="38" y="103" class="dm">At TP8 (288): pads +33% → OOM</text>
-      <line x1="230" y1="84" x2="262" y2="84" class="dwire2" marker-end="url(#arrA)"/>
-
-      <rect x="268" y="48" width="204" height="72" class="dbox"/>
-      <text x="280" y="68" class="dt">2. Async Staging</text>
-      <text x="280" y="86" class="ds">TMA hardware bulk copy</text>
-      <text x="280" y="103" class="dm">Stages tiles + MMA scales in SMEM</text>
-      <line x1="472" y1="84" x2="504" y2="84" class="dwire2" marker-end="url(#arrA)"/>
-
-      <rect x="510" y="48" width="212" height="72" class="dbox"/>
-      <text x="522" y="68" class="dt">3. Tensor Core MMA</text>
-      <text x="522" y="86" class="ds">Native MmaMXF4Op / MXF8</text>
-      <text x="522" y="103" class="dm">Hardware block-32 scale apply</text>
-      <line x1="722" y1="84" x2="754" y2="84" class="dwire2" marker-end="url(#arrA)"/>
-
-      <rect x="760" y="48" width="194" height="72" class="dbox"/>
-      <text x="772" y="68" class="dt">4. Epilogue &amp; Sync</text>
-      <text x="772" y="86" class="ds">2-SM DSM cluster sync</text>
-      <text x="772" y="103" class="dm">188 SMs/card, TP4 wide tiles</text>
-
-      <line x1="128" y1="134" x2="128" y2="164" class="dwire" marker-end="url(#arrT)"/>
-      <line x1="370" y1="134" x2="370" y2="164" class="dwire" marker-end="url(#arrT)"/>
-      <line x1="616" y1="134" x2="616" y2="164" class="dwire" marker-end="url(#arrT)"/>
-      <line x1="857" y1="134" x2="857" y2="164" class="dwire" marker-end="url(#arrT)"/>
-
-      <rect x="10" y="170" width="960" height="136" class="dcoord" fill-opacity="0.55"/>
-      <text x="26" y="192" class="dt" style="fill:var(--accent)">Ada Lovelace SM89 (8× Unlocked RTX 4090 D 48 GB · Custom CuTe-DSL Port)</text>
-      <text x="954" y="192" class="dm" text-anchor="end">Zero padding · 0-ULP register unpack · 114-SM wave balance</text>
-
-      <rect x="26" y="206" width="204" height="84" class="dbox"/>
-      <text x="38" y="225" class="dt">1. Unpadded 32-Aligned</text>
-      <text x="38" y="242" class="ds">I_local = 288 (exact 9×32)</text>
-      <text x="38" y="258" class="ds">+ lossless CSF block scales</text>
-      <text x="38" y="275" class="dmono" style="fill:var(--good)">Saves 11.49 GiB/GPU</text>
-      <line x1="230" y1="248" x2="262" y2="248" class="dwire" marker-end="url(#arrT)"/>
-
-      <rect x="268" y="206" width="204" height="84" class="dbox"/>
-      <text x="280" y="225" class="dt">2. cp.async + Direct L1</text>
-      <text x="280" y="242" class="ds">Sm80CpAsyncPipeline (2-stg)</text>
-      <text x="280" y="258" class="ds">Direct-L1 UE8M0 scale loads</text>
-      <text x="280" y="275" class="dmono" style="fill:var(--good)">3 CTAs/SM occupancy</text>
-      <line x1="472" y1="248" x2="504" y2="248" class="dwire" marker-end="url(#arrT)"/>
-
-      <rect x="510" y="206" width="212" height="84" class="dbox"/>
-      <text x="522" y="225" class="dt">3. K32 Register Pipeline</text>
-      <text x="522" y="242" class="ds">e2m1 → e4m3/f16 in regs</text>
-      <text x="522" y="258" class="ds">SM89 m16n8k32 FP8 MMA</text>
-      <text x="522" y="275" class="dmono" style="fill:var(--good)">Up to 384 TF/s prefill</text>
-      <line x1="722" y1="248" x2="754" y2="248" class="dwire" marker-end="url(#arrT)"/>
-
-      <rect x="760" y="206" width="194" height="84" class="dbox"/>
-      <text x="772" y="225" class="dt">4. Coalesced &amp; Balanced</text>
-      <text x="772" y="242" class="ds">128B L2 burst stores (0-ULP)</text>
-      <text x="772" y="258" class="ds">Stream-K &amp; Split-K2/4</text>
-      <text x="772" y="275" class="dmono" style="fill:var(--good)">Fills all 114 SMs cleanly</text>
-    </svg>
-    <figcaption>Figure 4. How each Blackwell-specific primitive in <code>b12x</code> translates onto unlocked Ada SM89 silicon without losing numerical parity or VRAM headroom.</figcaption>
-  </figure>
-</section>
-
-<!-- ============================================================ 4 -->
-<section id="topology">
-  <h2><span class="sn">4</span>PCIe &amp; dual-socket machine topology</h2>
-  <p class="pull">On an 8-GPU dual-socket PCIe Gen4 server without NVLink, interconnect physics dominates batch decode. Probing all 56 directed P2P pairs inside CUDA Graphs exposed a 7×–16× multi-target BAR1 write cliff and an asymmetric xGMI edge before we wrote a single collective.</p>
-
-  <h3><span class="hn">4.1</span>Complete inventory of PCIe &amp; machine topology changes</h3>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Area / Component</th><th>Change Implemented</th><th>Measured Impact / Verification</th></tr></thead>
-    <tbody>
-      <tr><td><b>56-Pair CUDA-Graph P2P Census</b></td><td>Built a 56-pair CUDA-Graph P2P probe (shipped via <code>scripts/probe_topology.sh --p2p-bw</code>) to measure every unidirectional, bidirectional, and multi-target GPU-to-GPU copy inside CUDA Graphs across both EPYC sockets.</td><td>Exposed a <b>6.8×–16.4× multi-target BAR1 cliff</b> (25 → 1.5–3.7 GB/s), clean <b>1.80×–1.93×</b> full-duplex overlap, and half-rate <code>GPU7 → S0</code> (<code>10.2 vs 22.4 GB/s</code>).</td></tr>
-      <tr><td><b>Host PCIe &amp; Kernel Tuning</b></td><td>Disabled PCIe ACS across all 8 EPYC root ports, lifted endpoint <code>MaxReadReq</code> from 512 B → <b>4096 B</b>, and enabled <code>NVreg_EnablePCIERelaxedOrderingMode=1</code> + Resizable BAR (64 GiB BAR1).</td><td>On identical binaries before any kernel edits: C1 <b>+11.2%</b> (<code>+23.4 tok/s</code>), C16 <b>+75.2%</b> (<code>+325.5 tok/s</code>), C32 <b>+61.2%</b> (<code>+360.1 tok/s</code>), 64k prefill <b>+13.4%</b>.</td></tr>
-      <tr><td><b>NUMA-Replicated RAM Engram</b></td><td>Pinned rank worker threads to their local EPYC socket and replicated the 202.76 GB pinned host-RAM Engram tables across NUMA 0 and NUMA 1 (512 GiB/socket).</td><td>Eliminated <code>2.24×</code> cross-socket read penalty (<code>18.4 → 8.2 µs</code>) and doubled 8-GPU Engram bandwidth from <b>104.9 → 213.3 GB/s</b>.</td></tr>
-      <tr><td><b>Asymmetry-Aware 1D Ring &amp; Fast Twins</b></td><td>Configured <code>B12X_PCIE_DMA_RING_ORDER="0,1,2,3,5,7,6,4"</code> (crossing xGMI only on fast <code>3→5</code> and <code>4→0</code> edges) and <code>B12X_PCIE_DMA_TWIN_PAIRS="0:4,1:6,2:5,3:7"</code>.</td><td>Completely avoids slow <code>GPU7 → S0</code> edge; 1D ring reaches <b>20.3 GB/s</b> BusBW at 80 MiB; 4 parallel twin pairs sustain <b>77.5 GB/s</b> agg bidirectional xGMI.</td></tr>
-      <tr><td><b>3-Stage Hier-4+4 SM-Push + INT7 Quant</b></td><td>Split 122 latency-sensitive decode AllReduces into intra-socket RS (0 xGMI bytes) → cross-socket twin exchange of <code>1/4</code> vector with symmetric <b>INT7</b> quantization (<code>cos = 0.99987</code>, 8-rank bit-exact) → intra-socket AG, with pacing barrier lifted to <code>1 MiB</code>.</td><td>3.3×–74.3× faster than flat 7-peer AllReduce; lifting the pacing threshold cut <code>M=32</code> latency <b>2.6×</b> (<code>53.5 → 20.6 µs</code>); full ladder <code>9.7 / 14.1 / 23.9 / 20.6 / 40.9 / 87.7 µs</code> (<code>M=4..128</code>).</td></tr>
-      <tr><td><b>Adaptive CE-DMA (<code>i6_ring</code>)</b></td><td>Copy-Engine DMA on the optimal 1D ring for payloads <code>&gt;1.5 MiB</code> with near-lossless block-scaled 6-bit <b><code>i6_ring</code></b> wire compression (~2.6× wire reduction vs BF16).</td><td>Drives shipped default prefill to <b>31.9k</b> 64k / <b>31.6k</b> 128k (<code>79.6%–90.6%</code> of 300 W Max-Q across 8k–128k); see <a href="#options">Section 6</a> for the optional 4-bit codec.</td></tr>
-      <tr><td><b>4-Band Bidirectional <code>RingGather</code></b></td><td>Split warps 50/50 per CTA into concurrent 4-hop CW + 3-hop CCW BAR1 pushes (4 system fences instead of 7) with Data-First 4-band dispatch (<code>≤128K</code> &amp; <code>385K–2M</code> bidir, <code>129–384K</code> hier4x2, <code>&gt;2M</code> flat).</td><td><b>2.82× faster</b> at 512 KiB/shard (<code>208.1 vs 586.8 µs</code>) and <b>1.20× faster</b> at 1.25 MiB <code>kv_gather</code> (<code>503.8 vs 603.1 µs</code>).</td></tr>
-      <tr><td><b>Topology Data-First Gates &amp; Autotune Pruning</b></td><td>Pruned <code>comm.pcie</code> search space from 138 → 12 transports and 28 → 6–8 Pareto configs; kept CE-DMA KV gather disabled by default after live benchmark regressed 128k prefill <b>-6.5%</b> (<code>31.5k → 29.5k</code>); kept <code>B12X_PCIE_DMA_FUSED_WAIT</code> gated OFF after live RS multi-CTA hang.</td><td>Eliminated noisy autotune sweeps, preserved 4-band bidirectional <code>RingGather</code> throughput, and ensured 0 collective hangs under sustained load.</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3><span class="hn">4.2</span>Key innovation: mapping two 4-GPU PCIe Gen4 islands without BAR1 thrashing</h3>
-  <p>Our server splits eight GPUs evenly across two AMD EPYC 7A23 sockets: <b>Socket 0 (<code>GPUs 0–3</code>)</b> and <b>Socket 1 (<code>GPUs 4–7</code>)</b>. Inside either island, every pair runs symmetrically at <b>25.8–26.0 GB/s</b> unidirectional (<b>48.05 GB/s</b> full-duplex), while healthy cross-socket xGMI links hit <b>21.5–22.4 GB/s</b>. Pushing outbound P2P to two or more peers simultaneously thrashes EPYC root-complex write-combining and collapses throughput to <code>1.5–3.7 GB/s</code>; routing every collective through single-target sequential pushes, fast twin pairs, and an asymmetry-aware 1D ring avoids both cliffs completely:</p>
-
-  <figure class="diag">
-    <svg viewBox="0 0 980 340" role="img" aria-label="Dual-socket 4+4 PCIe Gen4 topology, fast twin pairs, and optimal 1D ring">
-      <defs>
-        <marker id="arG2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--s3)"/></marker>
-      </defs>
-      <rect x="14" y="18" width="348" height="248" class="dcoord" fill-opacity="0.45"/>
-      <text x="30" y="42" class="dt" style="fill:var(--accent)">Socket 0 / NUMA 0 · PCIe Gen4 Island 0</text>
-      <text x="30" y="59" class="dm">AMD EPYC 7A23 · 512 GiB RAM (local Engram replica)</text>
-      <text x="30" y="74" class="dm">Intra-island P2P: 25.8–26.0 GB/s uni · 48.1 GB/s bi</text>
-
-      <rect x="618" y="18" width="348" height="248" class="dspark" fill-opacity="0.42"/>
-      <text x="634" y="42" class="dt" style="fill:var(--accent2)">Socket 1 / NUMA 1 · PCIe Gen4 Island 1</text>
-      <text x="634" y="59" class="dm">AMD EPYC 7A23 · 512 GiB RAM (local Engram replica)</text>
-      <text x="634" y="74" class="dm">Intra-island P2P: 25.9–26.0 GB/s uni · 48.1 GB/s bi</text>
-
-      <rect x="394" y="56" width="192" height="196" class="dhost"/>
-      <text x="490" y="78" class="dt" text-anchor="middle">xGMI Inter-Socket</text>
-      <text x="490" y="94" class="dm" text-anchor="middle">21.5–22.4 GB/s per pair</text>
-      <text x="490" y="109" class="dm" text-anchor="middle">77.5 GB/s agg bi (4 pairs)</text>
-
-      <rect x="34" y="94" width="136" height="58" class="dbox"/><text x="102" y="118" class="dt" text-anchor="middle">GPU 0</text><text x="102" y="136" class="dmono" text-anchor="middle">48 GB · 114 SMs</text>
-      <rect x="206" y="94" width="136" height="58" class="dbox"/><text x="274" y="118" class="dt" text-anchor="middle">GPU 1</text><text x="274" y="136" class="dmono" text-anchor="middle">48 GB · 114 SMs</text>
-      <rect x="34" y="186" width="136" height="58" class="dbox"/><text x="102" y="210" class="dt" text-anchor="middle">GPU 2</text><text x="102" y="228" class="dmono" text-anchor="middle">48 GB · 114 SMs</text>
-      <rect x="206" y="186" width="136" height="58" class="dbox"/><text x="274" y="210" class="dt" text-anchor="middle">GPU 3</text><text x="274" y="228" class="dmono" text-anchor="middle">48 GB · 114 SMs</text>
-
-      <rect x="638" y="94" width="136" height="58" class="dbox"/><text x="706" y="118" class="dt" text-anchor="middle">GPU 4</text><text x="706" y="136" class="dmono" text-anchor="middle">fast S1→S0 (22.4)</text>
-      <rect x="810" y="94" width="136" height="58" class="dbox"/><text x="878" y="118" class="dt" text-anchor="middle">GPU 6</text><text x="878" y="136" class="dmono" text-anchor="middle">fast S1→S0 (22.3)</text>
-      <rect x="638" y="186" width="136" height="58" class="dbox"/><text x="706" y="210" class="dt" text-anchor="middle">GPU 5</text><text x="706" y="228" class="dmono" text-anchor="middle">ring entry (22.3)</text>
-      <rect x="810" y="186" width="136" height="58" class="dbox"/><text x="878" y="210" class="dt" text-anchor="middle">GPU 7</text><text x="878" y="228" class="dmono" style="fill:var(--bad)" text-anchor="middle">avoid 7→S0 (10.2)</text>
-
-      <path d="M170,116 L202,116" class="dwire3" marker-end="url(#arG2)"/>
-      <path d="M236,152 L138,184" class="dwire3" marker-end="url(#arG2)"/>
-      <path d="M170,215 L202,215" class="dwire3" marker-end="url(#arG2)"/>
-      <path d="M342,215 L634,215" class="dwire3" stroke-width="2.8" marker-end="url(#arG2)"/>
-      <rect x="438" y="203" width="104" height="22" rx="5" fill="var(--card)" stroke="var(--s3)"/>
-      <text x="490" y="218" class="dmono" style="fill:var(--good);font-weight:700" text-anchor="middle">3 → 5 (22.3)</text>
-      <path d="M774,215 L806,215" class="dwire3" marker-end="url(#arG2)"/>
-      <path d="M878,186 L878,156" class="dwire3" marker-end="url(#arG2)"/>
-      <path d="M810,116 L778,116" class="dwire3" marker-end="url(#arG2)"/>
-      <path d="M638,128 L384,128 L384,84 L102,84 L102,90" class="dwire3" stroke-width="2.5" marker-end="url(#arG2)"/>
-      <rect x="438" y="117" width="104" height="22" rx="5" fill="var(--card)" stroke="var(--s3)"/>
-      <text x="490" y="132" class="dmono" style="fill:var(--good);font-weight:700" text-anchor="middle">4 → 0 (22.4)</text>
-
-      <rect x="408" y="148" width="164" height="48" rx="6" fill="var(--card)" stroke="var(--accent2)" stroke-dasharray="4 2"/>
-      <text x="490" y="165" class="dt" style="font-size:11px;fill:var(--accent2)" text-anchor="middle">Fast Twin Bijection (Decode)</text>
-      <text x="490" y="183" class="dmono" text-anchor="middle">0↔4 · 1↔6 · 2↔5 · 3↔7</text>
-
-      <rect x="14" y="280" width="952" height="48" class="dhost"/>
-      <line x1="32" y1="304" x2="62" y2="304" class="dwire3" stroke-width="2.8"/>
-      <text x="70" y="308" class="ds">Optimal 1D Ring: 0→1→2→3→5→7→6→4→0 (crosses xGMI only twice, hitting 20.3 GB/s BusBW at 80 MiB)</text>
-      <line x1="650" y1="304" x2="680" y2="304" class="dwire2" stroke-dasharray="4 2"/>
-      <text x="688" y="308" class="ds">Hier-4+4 Twins: 4 parallel xGMI pairs</text>
-    </svg>
-    <figcaption>Figure 5. Dual-socket PCIe Gen4 topology mapped from our 56-pair CUDA-Graph probe. The 1D ring avoids the half-rate <code>GPU7 → S0</code> edge completely; Hier-4+4 decode collectives use the four fast cross-socket twin pairs so each link moves only one-quarter of the activation tensor.</figcaption>
-  </figure>
-
-  <h3><span class="hn">4.3</span>Key innovation: Hier-4+4 INT7 decode collectives &amp; bidirectional <code>RingGather</code></h3>
-  <p>Decode fires <b>122 small AllReduces</b> per K=7 speculative round (<code>10–640 KiB</code>), while long prefill moves <code>256 KiB–20 MiB</code> gathers and reduce-scatters. Hier-4+4 cuts cross-socket traffic 4× structurally and another 2× via INT7 wire quantization (Figure 6A), while bidirectional meet-in-the-middle <code>RingGather</code> uses PCIe's full-duplex TX+RX lanes simultaneously to cut gather fences from 7 down to 4 (Figure 6B):</p>
-
-  <div class="two">
-    <figure class="diag">
-      <svg viewBox="0 0 470 285" role="img" aria-label="Three-stage Hier-4+4 SM-Push INT7 AllReduce">
-        <rect x="6" y="6" width="458" height="273" class="dbox"/>
-        <text x="20" y="29" class="dt">A. Decode: 3-Stage Hier-4+4 SM-Push + INT7</text>
-        <text x="20" y="45" class="dm">Halves wire bytes (cos = 0.99987) · M=32: 53.5 → 20.6 µs (2.6×)</text>
-
-        <rect x="20" y="60" width="430" height="58" class="dcoord" fill-opacity="0.5"/>
-        <text x="32" y="80" class="dt" style="font-size:12px;fill:var(--accent)">Stage 1 · Intra-Socket 4-GPU Reduce-Scatter</text>
-        <text x="32" y="97" class="ds">S0 {0,1,2,3} &amp; S1 {4,5,6,7} reduce 1/4 slices locally</text>
-        <text x="438" y="90" class="dmono" style="fill:var(--good);font-weight:700" text-anchor="end">0 xGMI bytes</text>
-
-        <rect x="20" y="132" width="430" height="62" class="dspark" fill-opacity="0.5"/>
-        <text x="32" y="152" class="dt" style="font-size:12px;fill:var(--accent2)">Stage 2 · Cross-Socket Twin Exchange (INT7)</text>
-        <text x="32" y="169" class="ds">4 parallel pairs: 0↔4 · 1↔6 · 2↔5 · 3↔7</text>
-        <text x="32" y="185" class="dm">Each pair moves 1/4 slice at 7 bits/elem (1/8× BF16 xGMI vol)</text>
-
-        <rect x="20" y="208" width="430" height="58" class="dgood"/>
-        <text x="32" y="228" class="dt" style="font-size:12px;fill:var(--good)">Stage 3 · Intra-Socket 4-GPU All-Gather</text>
-        <text x="32" y="245" class="ds">Broadcast reduced 1/4 slices inside S0 &amp; S1 in parallel</text>
-        <text x="438" y="238" class="dmono" style="fill:var(--good);font-weight:700" text-anchor="end">0 xGMI bytes</text>
-      </svg>
-      <figcaption>Figure 6A. Hier-4+4 reduces cross-socket decode volume 8× combined (4× structural + 2× INT7 wire compression).</figcaption>
-    </figure>
-
-    <figure class="diag">
-      <svg viewBox="0 0 470 285" role="img" aria-label="Meet-in-the-middle 4-hop bidirectional RingGather vs 7-hop unidirectional ring">
-        <rect x="6" y="6" width="458" height="273" class="dbox"/>
-        <text x="20" y="29" class="dt">B. Prefill: Bidirectional Meet-in-the-Middle RingGather</text>
-        <text x="20" y="45" class="dm">4 fences vs 7 · 512 KiB: 2.82× faster · 1.25 MiB kv_gather: 1.20× faster</text>
-
-        <text x="20" y="75" class="ds">Unidirectional 1D Ring (7 serial hops, 7 system fences)</text>
-        <rect x="20" y="84" width="420" height="24" rx="5" fill="var(--host)" stroke="var(--line)"/>
-        <rect x="20" y="84" width="58" height="24" rx="4" fill="var(--g1)"/><text x="49" y="100" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">H1</text>
-        <rect x="80" y="84" width="58" height="24" fill="var(--g1)"/><text x="109" y="100" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">H2</text>
-        <rect x="140" y="84" width="58" height="24" fill="var(--g1)"/><text x="169" y="100" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">H3</text>
-        <rect x="200" y="84" width="58" height="24" fill="var(--g1)"/><text x="229" y="100" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">H4</text>
-        <rect x="260" y="84" width="58" height="24" fill="var(--g1)"/><text x="289" y="100" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">H5</text>
-        <rect x="320" y="84" width="58" height="24" fill="var(--g1)"/><text x="349" y="100" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">H6</text>
-        <rect x="380" y="84" width="60" height="24" rx="4" fill="var(--g1)"/><text x="410" y="100" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">H7</text>
-
-        <text x="20" y="136" class="ds">Bidirectional Ring (warps split 50/50: CW + CCW simultaneously)</text>
-        <rect x="20" y="145" width="58" height="24" rx="4" fill="var(--s1)"/><text x="49" y="161" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">CW 1</text>
-        <rect x="80" y="145" width="58" height="24" fill="var(--s1)"/><text x="109" y="161" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">CW 2</text>
-        <rect x="140" y="145" width="58" height="24" fill="var(--s1)"/><text x="169" y="161" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">CW 3</text>
-        <rect x="200" y="145" width="58" height="24" rx="4" fill="var(--s1)"/><text x="229" y="161" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">CW 4</text>
-
-        <rect x="20" y="173" width="58" height="24" rx="4" fill="var(--s3)"/><text x="49" y="189" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">CCW 1</text>
-        <rect x="80" y="173" width="58" height="24" fill="var(--s3)"/><text x="109" y="189" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">CCW 2</text>
-        <rect x="140" y="173" width="58" height="24" fill="var(--s3)"/><text x="169" y="189" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">CCW 3</text>
-        <text x="272" y="177" class="dmono" style="fill:var(--good);font-weight:700">Full-duplex TX+RX (1.8×)</text>
-        <text x="272" y="192" class="dm">Disjoint 7-slot staging</text>
-
-        <rect x="20" y="212" width="430" height="54" class="dhost"/>
-        <text x="32" y="231" class="dt" style="font-size:11.5px">Data-First 4-Band Auto Crossover (shard size)</text>
-        <text x="32" y="250" class="dmono">≤128K: bidir · 129–384K: hier4x2 · 385K–2M: bidir · &gt;2M: flat</text>
-      </svg>
-      <figcaption>Figure 6B. Full-duplex bidirectional staging nearly halves gather barriers across medium prefill shards.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ============================================================ 5 -->
-<section id="portable">
-  <h2><span class="sn">5</span>Generic Flare &amp; Helios enhancements (benefiting all multi-GPU users)</h2>
-  <p class="pull">A substantial share of our engineering wins are completely GPU-architecture-agnostic — fixing structural bottlenecks in Flare's tensor-parallel prefill planner, Ignition graph export, Helios rank dispatch, Engram I/O, Selene prefix caching, and production observability that benefit Blackwell, Hopper, and any multi-GPU deployment.</p>
-
-  <h3><span class="hn">5.1</span>Complete inventory of generic Flare, Recipes, Ignition, Helios &amp; Selene enhancements</h3>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Subsystem / Change</th><th>Architecture-Agnostic Enhancement</th><th>Measured Impact / Benefit</th></tr></thead>
-    <tbody>
-      <tr><td><b>TP8 / TP4 Row-Shard Prefill Alignment</b><br><span class="muted"><code>hyperflare-recipes</code></span></td><td>Relaxed <code>PreparedDecoder</code> per-rank shard alignment gate from <code>128 → 32</code> rows (<code>FLARE_ROW_SHARD_MIN_SHARD_ALIGN=32</code>) to match <code>PreparedLayer</code>'s true invariant (128-row gathered half-batch, 32-row per-rank half-shard).</td><td>Unlocks row-sharded prefill on <b>5 of 7 TP8 capacities</b> (<code>1024, 1536, 2560, 3072, 3584</code>) and 3 TP4 capacities (<code>1536, 2560, 3584</code>); removes <code>~51 ms</code> <code>terminal_prefill3584</code> cliff (<b>+9.5%</b> 16k prefill).</td></tr>
-      <tr><td><b>Helios Coalesced Async HtoD Uploads</b><br><span class="muted"><code>hyperflare-inference</code></span></td><td>Replaced <code>cuMemcpyBatchAsync_v2</code> with coalesced direct <code>cuMemcpyHtoDAsync_v2</code> from per-rank double-buffered NUMA-local pinned frames plus Linux <code>FUTEX_WAIT_PRIVATE</code> peer wakeups.</td><td>Eliminates serialized 8-rank upload staircases (<code>10.67 → 67.41 ms</code> causing a <code>57.19 ms</code> Layer-0 spin) and lifts C1 decode <b>+13.7%</b> (<code>390.5 → 443.9 tok/s</code>).</td></tr>
-      <tr><td><b>Ignition Export GC Deferral</b><br><span class="muted"><code>hyperflare-inference#559</code></span></td><td>Deferred Python garbage collection pauses during CUDA graph capture passes in Ignition export.</td><td><b>18.1× faster graph capture</b> across 137 graphs: <code>687.2 s</code> (mean <code>5.02 s</code>, max <code>8.69 s</code>) → <b><code>37.9 s</code></b> (mean <code>0.28 s</code>, max <code>0.90 s</code>, saving <code>&gt;10.8 min</code> per export); forward compile <code>-22.1%</code> (<code>515.9 → 401.7 s</code>).</td></tr>
-      <tr><td><b>SwiGLU Scratch-Arena Lifecycle</b><br><span class="muted"><code>hyperflare-recipes#46</code> C4</span></td><td>Moved <code>PreparedFusedSwiGLUDown</code> onto a managed scratch-arena lifecycle so temporary activation buffers are released after capture instead of remaining resident.</td><td>Frees <b>-113.6 MiB/GPU</b> (<code>-0.9 GiB</code> across 8 ranks), expanding live RSA KV cache by <b>+131,072 tokens (+5.5%</b>, <code>2.37M → 2.50M</code> tokens, <code>237</code> vs <code>225</code> snapshot slots).</td></tr>
-      <tr><td><b>Live Serving Observability</b><br><span class="muted"><code>hyperflare-inference#548/#549/#560</code></span></td><td>Integrated Prometheus latency histograms (<code>flare_time_to_first_token_seconds</code>, <code>flare_inter_token_latency_seconds</code>, <code>flare_time_to_first_response_seconds</code>), active KV page gauges, and <code>--enable-per-request-metrics</code> JSON fields.</td><td>Production SLA visibility per request and per cluster scraped natively from <code>/metrics</code>, verified with <code>0</code> errors under mixed concurrency.</td></tr>
-      <tr><td><b>Engram Sliding-Window <code>io_uring</code></b><br><span class="muted"><code>hyperflare-inference#561</code></span></td><td>Upgraded Engram host-storage reads to sliding-window Linux <code>io_uring</code> with registered fixed files and <code>IORING_SETUP_COOP_TASKRUN</code>.</td><td>Lower host-I/O syscall and interrupt overhead for disk-backed and tiered Engram deployments.</td></tr>
-      <tr><td><b>Selene NVMe Prefix-Cache Coalescing</b><br><span class="muted"><code>hyperflare-inference#496/#497</code></span></td><td>Coalesced shared-ancestor KV prefix reads across concurrent disk fetches and streamlined prefix restore paths in Selene.</td><td>Cuts redundant NVMe read amplification and reduces cold-restore latency under concurrent shared-prefix traffic.</td></tr>
-      <tr><td><b>Lock-Free <code>DispatchRing</code> &amp; Intermediate Buckets</b><br><span class="muted"><code>hyperflare-inference</code></span></td><td>Replaced two-phase <code>mpsc</code> rank dispatch with a single-phase parity-slot <code>DispatchRing</code> + <code>x86_64</code> <code>WAITPKG</code> (<code>UMONITOR/UMWAIT</code>) wakeups, and added batch buckets <code>B = 6, 12, 24</code> inside the existing 64-graph budget.</td><td><b>9.65× faster rank dispatch</b> (<code>2,663 → 276 ns/step</code>, zero steady-state allocations) and halved batch-padding waste at 0 B VRAM cost.</td></tr>
-      <tr><td><b>SAM &amp; Engram Spin-Contention Fixes</b><br><span class="muted"><code>hyperflare-inference</code></span></td><td>Fixed <code>--history-drafts</code> Suffix Automaton lookup + Engram worker spin contention on the enqueue path and wired configurable <code>--copy-verify-shapes</code> (see <a href="#options">Section 6</a>).</td><td>Eliminated a <b>-21.3%</b> C32 SAM regression (<code>1,471 → 1,157 tok/s</code>) and unlocked wide copy-verify rounds.</td></tr>
-      <tr><td><b>Multi-Rank Prep &amp; Cache Hygiene</b><br><span class="muted"><code>#150/#546/#558/#67/#47/#57</code></span></td><td>Released multi-rank discovery locks (<code>#150</code>), fixed multi-rank collective prep deadlocks/headers (<code>#546/#558</code>), added <code>mla_compress</code> <code>@program_cache</code> (<code>#67</code>), C3 pre-slot validation &amp; transport keying (<code>#47</code>), CSF scale benchmark fixture (<code>#57</code>), and shared <code>zero_addend</code> / <code>prepare_call</code> export cleanup.</td><td>Prevents multi-rank export deadlocks, avoids redundant JIT recompiles, and lowers peak export memory across all TP sizes.</td></tr>
-      <tr><td><b>Linux <code>cuDeviceCanAccessPeer</code> Doctor Fallback</b><br><span class="muted"><code>hyperflare-inference</code></span></td><td>Added direct <code>cuDeviceCanAccessPeer</code> probing fallback in <code>flare doctor</code> on Linux multi-GPU hosts.</td><td>Accurate peer-to-peer readiness reporting without false topology failures.</td></tr>
-      <tr><td><b>Portable Data-First Safety Catches</b><br><span class="muted"><code>#52</code> &amp; <code>_lib/compile_pool.py</code></span></td><td>Bisected upstream <code>#52</code> Simpson confidence in <code>vocabulary_sampling.py</code> (unused on models with a native <code>confidence_head</code>) and identified <code>_lib/compile_pool.py</code> inside <code>b12x/preparation/_discovery.py</code>'s global module fingerprint list.</td><td>Resolved intermittent <code>device error 6</code> (<code>INVALID_SPECULATION</code>) affecting ~26% of coding/C4 requests and prevented 5-line diagnostic edits from invalidating 1,218 cached ops across 6 components.</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3 id="rowshard"><span class="hn">5.2</span>Key innovation: unlocking row-sharded prefill across all TP8 capacities</h3>
-  <p>Row-sharded prefill cuts activation gather traffic nearly in half (<code>-48.4%</code> bytes via MXFP8 GatherShards) and shards mHC, RMSNorm, and quantization evenly across all ranks. Upstream <code>PreparedDecoder.__init__</code> checked <code>(encoder_tokens // (2 * world)) % 128 == 0</code> — which at TP8 becomes <code>encoder_tokens % 2048 == 0</code>, locking out <b>5 of 7 TP8 prefill capacities</b> (including the critical <code>terminal_prefill3584</code> graph). Matching the planner to <code>PreparedLayer</code>'s real 32-row per-rank shard invariant unlocks all seven capacities cleanly:</p>
-
-  <figure class="diag">
-    <svg viewBox="0 0 980 186" role="img" aria-label="TP8 row-shard prefill capacity alignment before and after relaxing the per-rank gate from 128 to 32 rows">
-      <rect x="8" y="8" width="964" height="170" class="dbox"/>
-      <text x="24" y="32" class="dt">TP8 Prefill Graph Capacities (chunk = 4096 · 2 micro-batches · 8 ranks)</text>
-      <text x="956" y="32" class="dm" text-anchor="end">st = encoder_tokens ÷ 16</text>
-
-      <text x="24" y="76" class="ds">Upstream gate</text>
-      <text x="24" y="92" class="dm">st % 128 == 0 (2/7)</text>
-
-      <rect x="176" y="54" width="102" height="44" class="dbad"/><text x="227" y="73" class="dmono" text-anchor="middle">1024 (st=64)</text><text x="227" y="89" class="dm" style="fill:var(--bad)" text-anchor="middle">unsharded</text>
-      <rect x="288" y="54" width="102" height="44" class="dbad"/><text x="339" y="73" class="dmono" text-anchor="middle">1536 (st=96)</text><text x="339" y="89" class="dm" style="fill:var(--bad)" text-anchor="middle">unsharded</text>
-      <rect x="400" y="54" width="102" height="44" class="dgood"/><text x="451" y="73" class="dmono" text-anchor="middle">2048 (st=128)</text><text x="451" y="89" class="dm" style="fill:var(--good)" text-anchor="middle">row-sharded</text>
-      <rect x="512" y="54" width="102" height="44" class="dbad"/><text x="563" y="73" class="dmono" text-anchor="middle">2560 (st=160)</text><text x="563" y="89" class="dm" style="fill:var(--bad)" text-anchor="middle">unsharded</text>
-      <rect x="624" y="54" width="102" height="44" class="dbad"/><text x="675" y="73" class="dmono" text-anchor="middle">3072 (st=192)</text><text x="675" y="89" class="dm" style="fill:var(--bad)" text-anchor="middle">unsharded</text>
-      <rect x="736" y="54" width="106" height="44" class="dbad"/><text x="789" y="73" class="dmono" text-anchor="middle">3584 (st=224)</text><text x="789" y="89" class="dm" style="fill:var(--bad)" text-anchor="middle">~51 ms cliff</text>
-      <rect x="852" y="54" width="104" height="44" class="dgood"/><text x="904" y="73" class="dmono" text-anchor="middle">4096 (st=256)</text><text x="904" y="89" class="dm" style="fill:var(--good)" text-anchor="middle">row-sharded</text>
-
-      <text x="24" y="138" class="ds" style="fill:var(--good)">Relaxed 32-row gate</text>
-      <text x="24" y="154" class="dm">st % 32 == 0 (7/7)</text>
-
-      <rect x="176" y="116" width="102" height="44" class="dgood"/><text x="227" y="135" class="dmono" text-anchor="middle">1024 (st=64)</text><text x="227" y="151" class="dm" style="fill:var(--good)" text-anchor="middle">unlocked ✓</text>
-      <rect x="288" y="116" width="102" height="44" class="dgood"/><text x="339" y="135" class="dmono" text-anchor="middle">1536 (st=96)</text><text x="339" y="151" class="dm" style="fill:var(--good)" text-anchor="middle">unlocked ✓</text>
-      <rect x="400" y="116" width="102" height="44" class="dgood"/><text x="451" y="135" class="dmono" text-anchor="middle">2048 (st=128)</text><text x="451" y="151" class="dm" style="fill:var(--good)" text-anchor="middle">row-sharded</text>
-      <rect x="512" y="116" width="102" height="44" class="dgood"/><text x="563" y="135" class="dmono" text-anchor="middle">2560 (st=160)</text><text x="563" y="151" class="dm" style="fill:var(--good)" text-anchor="middle">unlocked ✓</text>
-      <rect x="624" y="116" width="102" height="44" class="dgood"/><text x="675" y="135" class="dmono" text-anchor="middle">3072 (st=192)</text><text x="675" y="151" class="dm" style="fill:var(--good)" text-anchor="middle">unlocked ✓</text>
-      <rect x="736" y="116" width="106" height="44" class="dgood"/><text x="789" y="135" class="dmono" text-anchor="middle">3584 (st=224)</text><text x="789" y="151" class="dm" style="fill:var(--good)" text-anchor="middle">unlocked ✓</text>
-      <rect x="852" y="116" width="104" height="44" class="dgood"/><text x="904" y="135" class="dmono" text-anchor="middle">4096 (st=256)</text><text x="904" y="151" class="dm" style="fill:var(--good)" text-anchor="middle">row-sharded</text>
-    </svg>
-    <figcaption>Figure 7. Relaxing the per-rank shard alignment check from 128 to 32 rows aligns the prefill planner with <code>PreparedLayer</code>'s true invariant, eliminating unsharded cliffs across five TP8 capacities (and three TP4 capacities).</figcaption>
-  </figure>
-
-  <h3 id="helios-wins"><span class="hn">5.3</span>Key innovation: eliminating serialized rank HtoD stalls &amp; graph-capture GC overhead</h3>
-  <p>Profiling with <code>nsys</code> and Ignition phase timers exposed two purely host-side bottlenecks shared by every multi-GPU deployment. First, <code>cuMemcpyBatchAsync_v2</code> serialized all eight in-process rank uploads one after another (Figure 8A), leaving Rank 0 spinning inside Layer-0 Oneshot for <code>57.19 ms</code> while Rank 7 finished copying; coalescing per-rank <code>cuMemcpyHtoDAsync_v2</code> transfers from double-buffered NUMA-local pinned frames removed the staircase and lifted C1 decode by <b>+13.7%</b>. Second, Python garbage collection firing during Ignition graph capture inflated 137 graph captures to <b>687.2 s</b>; deferring GC across capture dropped total capture time <b>18.1×</b> to <b>37.9 s</b>, while SwiGLU scratch-arena release returned <b>-113.6 MiB/GPU</b> directly to the live KV pool (Figure 8B):</p>
-
-  <div class="two">
-    <figure class="diag">
-      <svg viewBox="0 0 470 278" role="img" aria-label="Serialized 8-rank cuMemcpyBatchAsync staircase versus parallel coalesced cuMemcpyHtoDAsync uploads">
-        <rect x="6" y="6" width="458" height="266" class="dbox"/>
-        <text x="20" y="29" class="dt">A. Helios Input Upload: Serial Staircase vs Parallel HtoD</text>
-        <text x="20" y="45" class="dm">Coalesced async HtoD · Eliminates 57.19 ms Layer-0 spin · +13.7% C1 decode</text>
-
-        <text x="20" y="69" class="ds">Before: cuMemcpyBatchAsync_v2 (serializes 8 rank contexts)</text>
-        <rect x="20" y="76" width="430" height="84" rx="6" fill="var(--host)" stroke="var(--line)"/>
-        <text x="28" y="89" class="dmono">R0</text><rect x="52" y="81" width="38" height="9" rx="2" fill="var(--accent2)"/><rect x="92" y="81" width="268" height="9" rx="2" fill="var(--bad)" fill-opacity="0.32" stroke="var(--bad)" stroke-width="0.8"/><text x="226" y="88.5" class="dm" style="fill:var(--bad);font-size:8.5px;font-weight:700" text-anchor="middle">Layer-0 Oneshot spin (57.19 ms)</text>
-        <text x="28" y="100" class="dmono">R1</text><rect x="90" y="92" width="38" height="8" rx="2" fill="var(--accent2)"/>
-        <text x="28" y="110" class="dmono">R2</text><rect x="128" y="102" width="38" height="8" rx="2" fill="var(--accent2)"/>
-        <text x="28" y="120" class="dmono">R3</text><rect x="166" y="112" width="38" height="8" rx="2" fill="var(--accent2)"/>
-        <text x="28" y="130" class="dmono">R4..6</text><rect x="218" y="122" width="102" height="8" rx="2" fill="var(--accent2)" fill-opacity="0.75"/>
-        <text x="28" y="141" class="dmono">R7</text><rect x="322" y="133" width="38" height="8" rx="2" fill="var(--accent2)"/>
-        <text x="368" y="140" class="dmono" style="fill:var(--bad);font-weight:700">67.41 ms</text>
-        <text x="52" y="154" class="dm">10.67 ms →</text>
-
-        <text x="20" y="180" class="ds">After: Coalesced cuMemcpyHtoDAsync_v2 + NUMA pinned frames</text>
-        <rect x="20" y="187" width="430" height="72" rx="6" class="dgood"/>
-        <text x="30" y="205" class="dmono">R0–R7</text>
-        <rect x="76" y="195" width="46" height="40" rx="4" fill="var(--s3)"/>
-        <text x="99" y="219" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">HtoD</text>
-        <rect x="128" y="195" width="120" height="40" rx="4" fill="var(--s1)"/>
-        <text x="188" y="219" fill="#fff" text-anchor="middle" style="font-size:10px;font-weight:700">All 8 Ranks Active</text>
-        <text x="260" y="212" class="dt" style="font-size:11.5px;fill:var(--good)">Parallel upload + FUTEX wake</text>
-        <text x="260" y="229" class="dm">C1: 390.5 → 443.9 tok/s (+13.7%)</text>
-        <text x="30" y="250" class="dm">Double-buffered NUMA-local pinned slabs avoid cross-rank lock serialization</text>
-      </svg>
-      <figcaption>Figure 8A. Replacing serialized multi-context batch copies with coalesced per-rank async HtoD removes the Layer-0 arrival staircase.</figcaption>
-    </figure>
-
-    <figure class="diag">
-      <svg viewBox="0 0 470 278" role="img" aria-label="Ignition export GC deferral 18.1x graph capture speedup and SwiGLU scratch-arena KV recovery">
-        <rect x="6" y="6" width="458" height="266" class="dbox"/>
-        <text x="20" y="29" class="dt">B. Export GC Deferral (#559) &amp; Scratch Recovery (#46)</text>
-        <text x="20" y="45" class="dm">137 captured CUDA graphs + live SwiGLU activation arena</text>
-
-        <text x="20" y="72" class="ds">Before: Python GC active during CUDA graph capture</text>
-        <rect x="20" y="80" width="356" height="26" rx="5" fill="var(--g1)"/>
-        <text x="30" y="97" fill="#fff" style="font-size:11px;font-weight:700">687.2 s total (mean 5.02 s · max 8.69 s / graph)</text>
-
-        <text x="20" y="128" class="ds">After (#559): GC deferred across capture pass</text>
-        <rect x="20" y="136" width="22" height="26" rx="4" fill="var(--s3)"/>
-        <text x="50" y="153" class="dt" style="font-size:12px;fill:var(--good)">37.9 s total (mean 0.28 s · max 0.90 s)</text>
-        <rect x="334" y="134" width="114" height="28" rx="6" class="dgood"/>
-        <text x="391" y="152" class="dmono" style="fill:var(--good);font-weight:700" text-anchor="middle">18.1× faster</text>
-        <text x="20" y="178" class="dm">Saves &gt;10.8 min per export · Forward compile also dropped 515.9 → 401.7 s (-22.1%)</text>
-
-        <rect x="20" y="194" width="430" height="66" class="dcoord" fill-opacity="0.55"/>
-        <text x="32" y="214" class="dt" style="font-size:12px;fill:var(--accent)">PreparedFusedSwiGLUDown Scratch-Arena Lifecycle (#46 C4)</text>
-        <text x="32" y="232" class="ds">Frees -113.6 MiB/GPU (-0.9 GiB across 8 ranks) of retained scratch buffers</text>
-        <text x="32" y="249" class="dmono" style="font-size:9.6px;fill:var(--good);font-weight:700">Live RSA KV: 2.37M → 2.50M tok (+131,072 · 237 vs 225 slots)</text>
-      </svg>
-      <figcaption>Figure 8B. Deferring export GC cuts CUDA graph capture 18.1×; releasing retained SwiGLU scratch adds 131k live KV tokens in RSA mode.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ============================================================ 6 -->
-<section id="options">
-  <h2><span class="sn">6</span>Optional shipped configurations &amp; runtime toggles</h2>
-  <p class="pull">Every headline figure above comes from our single shipped default build (row-sharded attention ON, near-lossless 6-bit <code>i6_ring</code> wire codec, MoonViT Vision ON, full stock 425 W TDP). Because workloads differ, we also shipped four cleanly documented toggles you can turn on or off at export or serve time.</p>
-
-  <h3><span class="hn">6.1</span>What we shipped and why you would turn each option on or off</h3>
-  <div class="tablewrap"><table>
-    <thead>
-      <tr>
-        <th>Option / Flag</th>
-        <th>Default Shipped State</th>
-        <th>What Flipping It Does</th>
-        <th>Measured Tradeoff</th>
-        <th>When &amp; Why to Use It</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><b>Row-Sharded Attention</b><br><span class="muted"><code>--row-shard-attention</code> (export flag)</span></td>
-        <td><b>ON</b><br><span class="muted">Balanced RSA profile</span></td>
-        <td><b>Turn OFF</b> (omit flag) to switch to <b>Large-KV Mode</b>: stops replicating 20 encoder attention layers across ranks, returning <code>1.90 GiB/GPU</code> to the KV pool.</td>
-        <td><b>Doubles live KV capacity</b> from <code>2.50M → 4.79M tokens</code> (<code>4.71 GiB/GPU</code>) and achieves our lowest C1 step latency (<code>7.50 ms</code>) with full batch decode (<code>1,370.0</code> C16, <code>1,674.4</code> C32), while cold 128k prefill drops from <code>31.6k → 16.7k tok/s</code>.</td>
-        <td>Turn <b>OFF</b> when serving many long concurrent multi-turn conversations where holding 2× more live GPU KV cache outweighs cold prompt ingestion speed.</td>
-      </tr>
-      <tr>
-        <td><b>4-Bit Prefill Wire Codec</b><br><span class="muted"><code>B12X_PCIE_DMA_FP8=i4_ring</code> (env var)</span></td>
-        <td><b><code>i6_ring</code></b><br><span class="muted">Near-lossless 6-bit ring DMA</span></td>
-        <td><b>Set <code>i4_ring</code></b> to compress large prefill ring collectives from 6-bit down to 4-bit block-scaled payloads across the PCIe Gen4 ring.</td>
-        <td>Lifts cold prefill <b>+6.4%</b> across every prompt length (<code>31.1k</code> 16k, <code>33.4k</code> 32k, <code>33.9k</code> 64k, <code>33.5k</code> 128k / <code>3.69 s</code> TTFT — <code>84.3%</code> of 300 W Max-Q) and reached <code>596.7</code> Coding 2k, passing arithmetic <code>391</code>, MoonViT red-PNG, and Tetris checks, with higher 4-bit wire quantization noise than <code>i6_ring</code>.</td>
-        <td>Turn <b>ON</b> for latency-sensitive long-context ingestion pipelines where squeezing an extra ~6.4% out of PCIe Gen4 prefill matters and 4-bit collective quantization is acceptable.</td>
-      </tr>
-      <tr>
-        <td><b>Prompt-History Drafting (SAM)</b><br><span class="muted"><code>--history-drafts</code> &amp; <code>--copy-verify-shapes</code></span></td>
-        <td><b>Selectable at serve time</b><br><span class="muted"><code>--no-history-drafts</code> for peak batch</span></td>
-        <td>Enables or disables Suffix Automaton (SAM) prompt-history n-gram drafting and wider copy-verify shapes (<code>1x16,1x24,2x16,4x16</code>) alongside DSpark MTP-7.</td>
-        <td><b>ON</b> lifts repetitive code/edit acceptance (<code>594.4</code> Coding 2k, <code>420.2</code> C1, <code>817.0</code> C4); <b>OFF</b> removes host lookup overhead under heavy concurrency for peak batch throughput (<code>1,384.6</code> C16, <code>1,683.1</code> C32).</td>
-        <td>Turn <b>ON</b> for interactive IDE, refactoring, and repetitive document-editing agents; turn <b>OFF</b> (<code>--no-history-drafts</code>) for high-concurrency multi-tenant batch serving.</td>
-      </tr>
-      <tr>
-        <td><b>Per-Request JSON Metrics</b><br><span class="muted"><code>--enable-per-request-metrics</code> (serve flag)</span></td>
-        <td><b>OFF</b><br><span class="muted">Prometheus <code>/metrics</code> always ON</span></td>
-        <td>Attaches structured per-request TTFT, ITL, and TTFR timing fields directly to OpenAI-compatible JSON responses in addition to cluster Prometheus histograms.</td>
-        <td>Negligible CPU overhead; verified at <code>0</code> errors under mixed concurrency.</td>
-        <td>Turn <b>ON</b> when downstream clients, gateways, or SLA trackers log latency per request directly from API payloads instead of scraping Prometheus.</td>
-      </tr>
-    </tbody>
-  </table></div>
-
-  <h3><span class="hn">6.2</span>Measured comparison of shipped default vs optional export profiles</h3>
-  <div class="tablewrap"><table class="compact-tbl">
-    <thead>
-      <tr>
-        <th>Shipped Profile (all MoonViT Vision ON, C=32, K=7)</th>
-        <th class="num">KV Pool</th>
-        <th class="num">C1 (ms)</th>
-        <th class="num">Code 2k</th>
-        <th class="num">C8</th>
-        <th class="num">C16</th>
-        <th class="num">C32</th>
-        <th class="num">P16k / 64k / 128k</th>
-        <th class="num">W · °C</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><b>Shipped Default RSA (<code>i6_ring</code>, 2.50M KV)</b><br><span class="muted">Latest final tuned core · 37.9 s graph capture · lowest RSA step latencies</span></td>
-        <td class="num good"><b>2.50M</b><br><span class="muted">2.81 GiB</span></td>
-        <td class="num"><b>377.0</b><br><span class="muted">7.63 ms</span></td>
-        <td class="num">541.8<br><span class="muted">8.09 ms</span></td>
-        <td class="num">1,043.8<br><span class="muted">93.1% Max-Q</span></td>
-        <td class="num">1,334.0<br><span class="muted">15.21 ms</span></td>
-        <td class="num">1,610.9<br><span class="muted">19.00 ms</span></td>
-        <td class="num good">29.0 / 31.5 / 31.5k<br><span class="muted">3.92 s TTFT</span></td>
-        <td class="num">253–256<br><span class="muted">71–72 °C</span></td>
-      </tr>
-      <tr>
-        <td><b>Default RSA Peak Reference (<code>i6_ring</code>, 2.37M KV)</b><br><span class="muted">Final Helios binary on prior RSA core · peak C16/C32 default throughput</span></td>
-        <td class="num"><b>2.37M</b><br><span class="muted">2.71 GiB</span></td>
-        <td class="num"><b>417.0</b><br><span class="muted">7.77 ms</span></td>
-        <td class="num">594.8<br><span class="muted">106.3% Max-Q</span></td>
-        <td class="num">1,086.4<br><span class="muted">96.9% Max-Q</span></td>
-        <td class="num good"><b>1,384.6</b><br><span class="muted">100.0% LIL</span></td>
-        <td class="num good"><b>1,683.1</b><br><span class="muted">96.5% LIL</span></td>
-        <td class="num good">29.5 / 31.9 / 31.6k<br><span class="muted">3.91 s TTFT</span></td>
-        <td class="num">255–260<br><span class="muted">71–72 °C</span></td>
-      </tr>
-      <tr>
-        <td><b>Optional: Large-KV Mode (omit <code>--row-shard-attention</code>)</b><br><span class="muted">2× live KV capacity · lowest C1 step latency (7.50 ms)</span></td>
-        <td class="num good"><b>4.79M</b><br><span class="muted">4.71 GiB</span></td>
-        <td class="num"><b>409.3</b><br><span class="muted">7.50 ms</span></td>
-        <td class="num">577.8<br><span class="muted">103.2% Max-Q</span></td>
-        <td class="num">1,061.4<br><span class="muted">94.7% Max-Q</span></td>
-        <td class="num good">1,370.0<br><span class="muted">99.0% LIL</span></td>
-        <td class="num good">1,674.4<br><span class="muted">96.0% LIL</span></td>
-        <td class="num">19.8 / 19.0 / 16.7k<br><span class="muted">P32k 20.1k</span></td>
-        <td class="num">260–264<br><span class="muted">73–75 °C</span></td>
-      </tr>
-      <tr>
-        <td><b>Optional: 4-Bit Wire Overdrive (<code>B12X_PCIE_DMA_FP8=i4_ring</code>)</b><br><span class="muted">+6.4% cold prefill across all lengths · higher 4-bit wire quant noise</span></td>
-        <td class="num"><b>2.41M</b><br><span class="muted">2.71 GiB</span></td>
-        <td class="num"><b>394.5</b><br><span class="muted">7.73–8.33 ms</span></td>
-        <td class="num good"><b>596.7</b><br><span class="muted">106.6% Max-Q</span></td>
-        <td class="num">1,040.7<br><span class="muted">92.8% Max-Q</span></td>
-        <td class="num good">1,378.2<br><span class="muted">99.6% LIL</span></td>
-        <td class="num good">1,670.4<br><span class="muted">95.8% LIL</span></td>
-        <td class="num good">31.1 / 33.9 / 33.5k<br><span class="muted">84.3% Max-Q</span></td>
-        <td class="num">256–262<br><span class="muted">71–72 °C</span></td>
-      </tr>
-    </tbody>
-  </table></div>
-</section>
-
-<!-- ============================================================ 7 -->
-<section id="reproduce">
-  <h2><span class="sn">7</span>Reproducibility guide</h2>
-  <p>Everything in this report runs on the official Hugging Face checkpoint <code>deepseek-ai/DeepSeek-V4.1-Flash-1017</code> (revision <code>1bae0e1088993b9b82de08f59de5be5a34e42170</code>) and our public <code>sm89-4090d-tp8</code> branches:</p>
-  <ul>
-    <li><b>Orchestration, 56-pair topology probe &amp; benchmark suite:</b> <a href="https://github.com/hughmadden/flare-ds41-sm89"><code>hughmadden/flare-ds41-sm89</code></a></li>
-    <li><b>SM89 CuTe-DSL kernels &amp; dual-socket collectives:</b> <a href="https://github.com/hughmadden/flashinfer/tree/sm89-4090d-tp8"><code>hughmadden/flashinfer</code></a> (branch <code>sm89-4090d-tp8</code>)</li>
-    <li><b>DeepSeek-V4.1 TP8 Lean recipe &amp; alignment unlock:</b> <a href="https://github.com/hughmadden/hyperflare-recipes/tree/sm89-4090d-tp8"><code>hughmadden/hyperflare-recipes</code></a> (branch <code>sm89-4090d-tp8</code>)</li>
-    <li><b>Ignition / Helios Rust runtime:</b> <a href="https://github.com/hughmadden/hyperflare-inference/tree/sm89-4090d-tp8"><code>hughmadden/hyperflare-inference</code></a> (branch <code>sm89-4090d-tp8</code>)</li>
-  </ul>
-
-  <h3><span class="hn">7.1</span>Step 1 — Host PCIe tuning &amp; driver setup</h3>
-  <p>On an 8× RTX 4090 D 48 GB Linux host running at full stock 425 W VBIOS TDP (CUDA 13.2+, <code>gpu-unlock-ada</code> enabled for 56/56 P2P and full FP32-accumulated BF16/FP8 Tensor Core rates), disable PCIe ACS on GPU root ports, set endpoint <code>MaxReadReq</code> to <code>4096 B</code>, and enable Relaxed Ordering and Resizable BAR (inspect BDFs with <code>lspci -tv</code> and <code>nvidia-smi topo -m</code>):</p>
-  <pre><code># 1. Enable Relaxed Ordering &amp; Resizable BAR (/etc/modprobe.d/99-flare-pcie.conf)
-options nvidia NVreg_EnablePCIERelaxedOrderingMode=1 NVreg_EnableResizableBar=1
-
-# 2. Disable ACS on GPU PCIe root ports &amp; set MaxReadReq=4096B on GPU endpoints
-for rp in &lt;YOUR_ROOT_PORT_BDFS&gt;; do sudo setpci -s "$rp" ECAP_ACS+0x6.w=0000; done
-for gpu in &lt;YOUR_GPU_BDFS&gt;;     do sudo setpci -s "$gpu" CAP_EXP+0x8.w=5000:7000; done
-
-# 3. Verify full stock 425 W TDP and 56/56 P2P readiness
-nvidia-smi --query-gpu=index,power.limit,power.max_limit --format=csv
-flare doctor</code></pre>
-
-  <h3><span class="hn">7.2</span>Step 2 — Probe and configure your chassis topology</h3>
-  <p>Run the included topology and P2P bandwidth probe (<code>scripts/probe_topology.sh --p2p-bw</code>) to measure both 4-GPU islands, your four fastest cross-socket twin pairs, and any slow cross-socket edges, then export three environment variables:</p>
-  <pre><code># Example A: Our dual-socket EPYC 7A23 chassis (avoids slower GPU7-&gt;S0 edge)
-export B12X_PCIE_DMA_RING_ORDER="0,1,2,3,5,7,6,4"
-export B12X_PCIE_DMA_TWIN_PAIRS="0:4,1:6,2:5,3:7"
-export B12X_PCIE_DMA_SOCKET_RINGS="0,1,2,3;4,5,6,7"
-
-# Example B: Generic symmetric 4+4 dual-socket chassis (GPUs 0-3 on S0, 4-7 on S1)
-export B12X_PCIE_DMA_RING_ORDER="0,1,2,3,4,5,6,7"
-export B12X_PCIE_DMA_TWIN_PAIRS="0:4,1:5,2:6,3:7"
-export B12X_PCIE_DMA_SOCKET_RINGS="0,1,2,3;4,5,6,7"</code></pre>
-
-  <h3><span class="hn">7.3</span>Step 3 — Export the SM89 TP8 Flare runtime core</h3>
-  <p>Download the official weights (<code>huggingface-cli download deepseek-ai/DeepSeek-V4.1-Flash-1017 --revision 1bae0e1088993b9b82de08f59de5be5a34e42170</code>) and export the shipped default build with MoonViT Vision ON, CSF block scales, FP8 Markov head, vocabulary-parallel sampling, and row-sharded attention. Capturing all <code>137</code> CUDA graphs finishes in <b><code>37.9 s</code></b> (see <a href="#options">Section 6</a> for optional export toggles):</p>
-  <pre><code>export CUDA_DEVICE_MAX_CONNECTIONS=32
-export B12X_PCIE_DMA_RING_ORDER="0,1,2,3,5,7,6,4"
-export B12X_PCIE_DMA_TWIN_PAIRS="0:4,1:6,2:5,3:7"
-export B12X_PCIE_DMA_SOCKET_RINGS="0,1,2,3;4,5,6,7"
-
-ignition export /path/to/DeepSeek-V4.1-Flash-1017 \
-  --config ./flare-sm89.toml \
-  --gpus 0,1,2,3,4,5,6,7 \
-  --max-concurrency 32 \
-  --image-concurrency 4 \
-  --mtp-draft-tokens 7 \
-  --mtp-only \
-  --speculative-token-capacity 128 \
-  --speculative-graph-budget 64 \
-  --prefill-chunk-size 4096 \
-  --mla-compute-mode auto \
-  --expert-scale-compression csf \
-  --markov-head-quantization fp8 \
-  --vocabulary-parallel-sampling \
-  --row-shard-prefill \
-  --row-shard-attention \
-  --copy-verify-shapes \
-  --autotune-effort default</code></pre>
-
-  <h3><span class="hn">7.4</span>Step 4 — Serve &amp; run quality, multimodal, and throughput verification</h3>
-  <p>Launch Helios via <code>flare serve</code> (keeping <code>FLARE_INPUT_HTOD_ASYNC=1</code> default ON) and run <code>bench/bench_flare_ds41.py</code>. Every measured run passed three automated checks before timing started:</p>
-  <ul>
-    <li><b>Greedy arithmetic sanity (T=0):</b> <code>17 * 23</code> → exact <code>391</code>.</li>
-    <li><b>MoonViT Vision gate (T=0):</b> 64×64 solid red PNG via <code>image_url</code> → exact color identification (<code>red</code>), confirming the vision encoder and 4-image arena are active end-to-end.</li>
-    <li><b>Coding &amp; throughput suite:</b> single-file HTML5 Canvas Tetris generation (C1 coding, 2,048 tokens), unique-prompt C1 / C4 / C8 / C16 / C32 decode sweep (with Prometheus <code>ms/step</code>, latency histograms, and accepted tokens/round), and cold 8k / 16k / 32k / 64k / 128k prefill ladder.</li>
-  </ul>
-  <pre><code>flare serve --config ./flare-sm89.toml --port 8000
-python3 bench/bench_flare_ds41.py --url http://127.0.0.1:8000 --output evidence/bench-run.json</code></pre>
-</section>
-
-<!-- ============================================================ 8 -->
-<section id="credits">
-  <h2><span class="sn">8</span>Attribution &amp; engineering notes</h2>
-  <p>This work builds directly on open-source systems engineering from across the inference community:</p>
-  <div class="ideas">
-    <div class="idea"><b>Local Inference Lab (LIL)</b><span>For creating the Flare serving stack, <code>hyperflare-recipes</code>, the <code>b12x</code> CuTe-DSL kernel library inside <code>flashinfer</code>, lossless CSF expert scale compression, row-sharded prefill, and the published <code>gb202</code> 4× RTX PRO 6000 Blackwell Workstation reference benchmark.</span></div>
-    <div class="idea"><b>NVIDIA</b><span>For <code>hyperflare-inference</code> (Helios, Ignition, Heliopause), CUDA 13, CUTLASS, and CuTe-DSL — the Python-to-PTX compiler infrastructure that made writing and verifying Ada SM89 kernels practical on a short timeline.</span></div>
-    <div class="idea"><b>DeepSeek</b><span>For releasing <code>DeepSeek-V4.1-Flash-1017</code> with compressed sparse MLA (<code>890 B/tok</code> KV), host-friendly Engram tables, MoonViT multimodal vision, and DSpark MTP-7 speculative drafting.</span></div>
-    <div class="idea"><b><code>gpu-unlock-ada</code> Community</b><span>For the open-source RTX 4090 / 4090 D compute and P2P unlock that restores full-rate FP32-accumulated BF16/FP8 Tensor Core math, 64 GiB BAR1, and 56/56 direct PCIe peer-to-peer visibility.</span></div>
-  </div>
-
-  <h3><span class="hn">8.1</span>A note on methodology</h3>
-  <p>Across 26–29 November 2026 AEDT, we executed this port and optimization campaign using a Data-First engineering workflow orchestrated with <b>Gemini 4 Neon</b> — consolidating <b>169 development commits</b> onto clean <code>sm89-4090d-tp8</code> release branches across three repositories (<code>flashinfer@16d1b4dd5</code>, <code>hyperflare-recipes@6bf5087</code>, <code>hyperflare-inference@65d2016</code>) verified across <b>28 live 8-GPU benchmark runs</b> plus a fresh same-script benchmark on our 300 W 4× RTX PRO 6000 Max-Q server. Every change followed the same gate: probe the hardware before designing kernels, profile live <code>nsys</code> timelines between builds, verify numerical parity and CUDA-graph immutability before merging, and revert or drop any optimization that regressed on Cold-L2, Zipf routing, or live serving — including dropping 6,400 lines of fused kernels when live measurements showed Ada's 72 MB L2 cache already absorbed the intermediate tensor.</p>
-</section>
-
-<footer>Turquoise Bay AI · 29 November 2026 · DeepSeek-V4.1-Flash-1017 on 8× Unlocked RTX 4090 D 48 GB (SM89 TP8) · <a href="#">back to top</a></footer>
-</main>
-
-<script>
-// ============================================================================
-// DATA — Single source of truth for every tile, card, donut, VRAM bar, and table.
-// Every figure is verbatim from 28 live evidence/bench-*.json and gpu-*.csv runs.
-// ============================================================================
-const DATA = {
-  baselines: {
-    maxq: {
-      name: 'Our 4× PRO 6000 Max-Q',
-      sub: 'Full stock 300 W TDP · PCIe Gen5 x16 all-PIX · latest Flare · Vision ON · RAM Engram · 258.3 W active avg / 56 °C max (29 Nov 2026)',
-      c1: 404.0, c1_ms: 8.58, code512: 439.9, code2048: 559.8, code2048_ms: 7.99,
-      c4: 756.6, c8: 1120.9, c16: 1500.2, c32: 1834.8,
-      p8k: 29974.6, p16k: 32551.7, p32k: 35999.6, p64k: 38756.9, p128k: 39707.2, p128k_ttft: 3.113,
-      pwr_act: 258.3, pwr_peak: 298.2, temp_max: 56, sm_mhz: 2218
-    },
-    lil: {
-      name: 'LIL 4× PRO 6000 WkStn',
-      sub: '600 W TDP · PCIe Gen5 · RO=1 · row-sharded Flare 1a828e72 · chunk 8192',
-      c1: 460.1, c1_ms: 5.95, code2048: 612.4, code2048_ms: 6.42,
-      c4: 866.3, c8: 1120.5, c16: 1384.3, c32: 1743.4,
-      p8k: 44700, p16k: 51300, p32k: 57000, p64k: 59100, p128k: 57900
-    }
-  },
-
-  // Final verified peak measurements on the shipped default configuration (RSA + near-lossless i6_ring, Vision ON, full 425 W stock TDP)
-  best: {
-    c1: 443.9,
-    c1_src: 'Shipped default build (coalesced async HtoD + Stream-K GEMV): 443.9 tok/s (109.9% Max-Q · 96.5% LIL WkStn) · Final RSA step time: 7.63 ms',
-    code2048: 594.8,
-    code_src: 'Shipped default build (i6_ring RSA): 594.8 tok/s (106.3% Max-Q · 97.1% LIL WkStn) · Final RSA step time: 8.09 ms',
-    c4: 817.0,
-    c4_src: 'Shipped default build (i6_ring SAM): 817.0 tok/s (108.0% Max-Q · 94.3% LIL WkStn) · Final RSA: 767.6 (9.95 ms/step)',
-    c8: 1086.4,
-    c8_src: 'Shipped default build (i6_ring RSA): 1,086.4 tok/s (96.9% Max-Q · 97.0% LIL WkStn) · Final RSA: 1,043.8',
-    c16: 1384.6,
-    c16_src: 'Final Helios on RSA core (default i6_ring): 1,384.6 tok/s (92.3% Max-Q · 100.02% of LIL WkStn 1,384.3)',
-    c32: 1683.1,
-    c32_src: 'Final Helios on RSA core (default i6_ring): 1,683.1 tok/s (91.7% Max-Q · 96.5% LIL WkStn) · Final RSA step time: 19.00 ms',
-    p8k: 25150, p16k: 29496, p32k: 31407, p64k: 31882, p128k: 31589.1, p128k_ttft: 3.913
-  },
-
-  // Pro-rata engineering gain attribution donuts (4 pure engineering stages summing to 100.0%)
-  donuts: {
-    colors: ['var(--accent)', 'var(--s1)', 'var(--accent2)', 'var(--s3)'],
-    decode: {
-      c32: {
-        title: 'C32 Batch Decode',
-        mult: '2.15×', fin: 1683.1, total: 899.0, unit: 'tok/s',
-        note: 'Host PCIe tuning (40.1%) and SM89 kernels, dual-socket collectives, and Helios optimizations (59.9% combined) drive the full +899.0 tok/s C32 engineering gain.',
-        slices: [
-          { n: 'Host PCIe tuning (ACS OFF, MRRS 4096 B, RO=1, ReBAR)', v: 360.1 },
-          { n: 'Initial SM89 kernels + 3-stage Hier-4+4 & compressed DMA', v: 142.5 },
-          { n: 'SM89 MoE V2/V3 + MLA + 2-phase Hier-4+4 DMA', v: 193.9 },
-          { n: 'INT7 Oneshot + i6_ring / bidir RingGather + Stream-K/lean MoE + Helios', v: 202.5 }
-        ]
-      },
-      c16: {
-        title: 'C16 Batch Decode',
-        mult: '2.19×', fin: 1384.6, total: 752.9, unit: 'tok/s',
-        note: 'C16 reaches 92.3% of 300 W Max-Q and 100.0% of LIL 600 W Blackwell (1,384.6 vs 1,384.3 tok/s). Host PCIe tuning accounts for 43.2% of the +752.9 tok/s engineering gain.',
-        slices: [
-          { n: 'Host PCIe tuning (ACS OFF, MRRS 4096 B, RO=1, ReBAR)', v: 325.5 },
-          { n: 'Initial SM89 kernels + 3-stage Hier-4+4', v: 89.6 },
-          { n: 'SM89 MoE V2/V3 + MLA + 2-phase DMA', v: 191.3 },
-          { n: 'INT7 Oneshot + i6_ring / bidir RingGather + Stream-K/lean MoE + Helios', v: 146.5 }
-        ]
-      },
-      c1: {
-        title: 'C1 Single-Stream Decode',
-        mult: '1.41×', fin: 443.9, total: 129.0, unit: 'tok/s',
-        note: 'Single-stream decode is dominated by host dispatch and low-latency collectives: INT7 Oneshot, Stream-K GEMV, and Helios coalesced async HtoD (+53.4 tok/s alone) deliver 52.0% of the engineering gain.',
-        slices: [
-          { n: 'Host PCIe tuning (ACS OFF, MRRS 4096 B, RO=1, ReBAR)', v: 23.4 },
-          { n: 'Initial SM89 kernels + 3-stage Hier-4+4', v: 32.5 },
-          { n: 'SM89 MoE V2/V3 + MLA + 2-phase DMA', v: 6.0 },
-          { n: 'INT7 Oneshot + Stream-K GEMV + Helios coalesced async HtoD', v: 67.1 }
-        ]
-      }
-    },
-    prefill: {
-      i6: {
-        title: '128k Cold Prefill (Shipped Default)',
-        mult: '2.06×', fin: 31589.1, total: 16255.6, unit: 'tok/s',
-        note: 'Unlike decode, 128k cold prefill is compute- and fabric-bandwidth-bound: SM89 FP8 MLA and MoE prefill kernels drive 77.0% of the +16.3k tok/s gain, with compressed ring DMA, bidir RingGather, and 32-row alignment adding another 20.2%.',
-        slices: [
-          { n: 'Host PCIe tuning (ACS OFF, MRRS 4096 B, RO=1, ReBAR)', v: 449.9 },
-          { n: 'FP8 Sparse MLA QK MMA + initial SM89 dense/DMA', v: 4433.8 },
-          { n: 'SM89 MoE Prefill V2/V3 + MLA prefill + 2-phase DMA', v: 8082.7 },
-          { n: 'i6_ring 6-bit DMA + 4-band bidir RingGather + 32-row align + Helios HtoD', v: 3289.2 }
-        ]
-      }
-    }
-  },
-
-  // Verified full-stock-TDP live benchmark runs (21 full-TDP 8x 4090 D runs + live 300 W Max-Q reference)
-  allRuns: [
-    ['Helios lock-free DispatchRing (full 425 W TDP)',          365.5,  8.37, 432.3, 671.8,  878.3, 1097.1, 1354.9, 26815, 26207, 249.4, 70],
-    ['Hier-4+4 2-phase DMA + MoE V3/CSF + dense epilogues',     376.8,  9.00, 367.2, 768.9,  886.2, 1238.1, 1480.6, 28900, 28300, 251.8, 72],
-    ['Decode BW GEMV (no-SAM, 7.42 ms raw step)',               323.4,  7.42, 439.1, 698.0,  916.9, 1224.2, 1471.1, 23000, 22565, 240.1, 70],
-    ['Initial SAM integration (exposed lookup contention)',     295.1,  8.11, 373.7, 644.3,  784.3,  984.2, 1157.3, 22995, 22705, 229.2, 70],
-    ['Wire-aware DMA + 4× BAR1 RingGather (no-SAM)',            364.7,  8.71, 467.4, 694.5,  992.5, 1197.1, 1368.5, 30000, 29600, 249.2, 70],
-    ['Wire-aware DMA + 4× BAR1 RingGather (SAM)',               350.8,  9.31, 342.5, 644.7,  824.1,  996.7, 1156.9, 30000, 29300, 237.1, 72],
-    ['Helios SAM + Engram spin-contention fix (SAM)',           380.8,  8.39, 446.7, 644.7,  842.9, 1078.1, 1244.2, 30200, 29400, 241.7, 71],
-    ['Stream-K GEMV + single-wave mHC + MLA decode (SAM)',      390.5,  7.61, 594.8, 711.3,  922.3, 1069.7, 1286.6, 29751, 29048, 246.8, 72],
-    ['Stream-K GEMV + single-wave mHC + MLA decode (no-SAM)',   414.1,  9.01, 422.1, 739.8,  967.4, 1210.9, 1417.3, 29900, 29100, 254.0, 72],
-    ['Helios coalesced async HtoD (C1 peak: 443.9)',            443.9,  8.35, 489.5, 734.7,  896.9, 1135.3, 1284.5, 29579, 29062, 246.5, 70],
-    ['i6_ring 6-bit DMA + INT7 Oneshot M≥4 (SAM, C4 peak)',     340.9,  7.96, 437.9, 817.0, 1001.5, 1302.0, 1559.8, 31500, 31000, 251.4, 71],
-    ['i6_ring 6-bit DMA + INT7 Oneshot M≥4 (no-SAM)',           396.2,  8.52, 523.2, 768.9, 1009.7, 1308.2, 1593.9, 31602, 31242, 258.3, 70],
-    ['RSA 32-row align + bidir RingGather + INT7 1M (no-SAM)',  386.7,  8.48, 526.4, 800.1, 1086.4, 1328.5, 1642.1, 31882, 31538, 260.0, 71],
-    ['RSA 32-row align + bidir RingGather + INT7 1M (SAM)',     420.2,  7.78, 594.4, 752.2, 1036.3, 1330.3, 1542.9, 31862, 31304, 255.1, 72],
-    ['Optional Large-KV non-RSA 4.79M KV (no-SAM)',             370.3,  7.60, 577.8, 772.8, 1061.4, 1370.0, 1674.4, 19006, 16688, 263.5, 73],
-    ['Optional Large-KV non-RSA 4.79M KV (SAM, 7.50 ms C1)',    409.3,  7.50, 488.8, 791.5,  957.3, 1339.3, 1635.3, 18960, 16642, 260.3, 75],
-    ['Optional i4_ring 4-bit DMA (no-SAM, 33.9k P64k)',         394.5,  8.33, 596.7, 788.1, 1040.7, 1378.2, 1670.4, 33918, 33472, 261.5, 71],
-    ['Optional i4_ring 4-bit DMA (SAM)',                        340.0,  7.73, 406.8, 795.2, 1032.1, 1317.4, 1587.3, 33541, 33391, 255.9, 72],
-    ['Final Helios on RSA Core (C16 1,384.6 / C32 1,683.1)',    417.0,  7.77, 428.6, 737.3, 1037.1, 1384.6, 1683.1, 31837, 31589, 257.5, 72],
-    ['Final Tuned RSA Core 2.50M KV (no-SAM, 19.00 ms C32)',    376.9,  7.63, 471.1, 767.6, 1043.8, 1334.0, 1610.9, 31546, 31521, 256.2, 71],
-    ['Final Tuned RSA Core 2.50M KV (SAM, 18.1× export)',       377.0,  8.07, 541.8, 754.2,  985.8, 1332.1, 1567.0, 31316, 31045, 253.5, 72],
-    ['Reference: Our 4× PRO 6000 Max-Q (300 W · latest Flare)', 404.0,  8.58, 559.8, 756.6, 1120.9, 1500.2, 1834.8, 38757, 39707, 258.3, 56]
-  ],
-
-  // Exact per-GPU VRAM budgets (GiB) from byte-exact checkpoint ledger + live exports
-  vram: {
-    usableGiB: 44.99,
-    scaleMaxGiB: 52.0,
-    colors: {
-      moe:     '#3d5a73',
-      pad:     '#c44536',
-      scales:  '#607d94',
-      dense:   '#7e96ab',
-      vision:  '#0d7a8a',
-      runtime: '#b3541e',
-      kv:      '#1baf7a',
-      margin:  '#9aa6b4'
-    },
-    rows: [
-      {
-        title: 'Stock b12x W4A8 (N256×K128 ceil-pad) + CSF',
-        status: 'OOM (-3.08 GiB before KV or graphs)',
-        bad: true,
-        segs: [
-          { k: 'moe',    l: 'MoE+DSpark nibbles', v: 32.48 },
-          { k: 'pad',    l: '+33% ceil-tiling pad (CSF; +11.49G native)', v: 10.83 },
-          { k: 'scales', l: 'CSF scales+scratch', v: 0.33 },
-          { k: 'dense',  l: 'Dense+Embed+Engram', v: 3.53 },
-          { k: 'vision', l: 'MoonViT Vision', v: 0.90 }
-        ]
-      },
-      {
-        title: 'Shipped Default SM89 Build (--row-shard-attention, C=32, chunk=4096)',
-        status: 'Measured live · 2.81 GiB KV (2.50M tokens / 22.5 GiB total) · MoonViT Vision ON',
-        bad: false,
-        segs: [
-          { k: 'moe',     l: 'Unpadded MoE+DSpark', v: 32.48 },
-          { k: 'scales',  l: 'CSF scales', v: 0.32 },
-          { k: 'dense',   l: 'Lean Dense + 20L Replicated RSA Attn', v: 4.34 },
-          { k: 'vision',  l: 'MoonViT Vision ON', v: 0.90 },
-          { k: 'runtime', l: 'Graphs+IPC+Live rows (-113.6 MiB SwiGLU freed)', v: 3.54 },
-          { k: 'kv',      l: 'Live KV Pool (2.50M tok · 237 slots)', v: 2.81 },
-          { k: 'margin',  l: 'Driver margin', v: 0.60 }
-        ]
-      }
-    ]
-  }
-};
-
-(function () {
-  'use strict';
-  const NS = 'http://www.w3.org/2000/svg';
-  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-  const txt = (parent, x, y, s, cls, anchor) => { const t = el('text', { x, y, class: cls || '', 'text-anchor': anchor || 'start' }, parent); t.textContent = s; return t; };
-  const h = (tag, cls, parent, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; if (parent) parent.appendChild(e); return e; };
-  const fmt = v => v == null ? '—' : (v >= 10000 ? (v / 1000).toFixed(1) + 'k' : (v >= 1000 ? v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : (Math.round(v * 10) / 10).toFixed(1)));
-  const fmtInt = v => v == null ? '—' : Math.round(v).toLocaleString('en-US');
-  const fmtK = v => v == null ? '—' : (v / 1000).toFixed(1) + 'k';
-  const pctOf = (a, b) => (a / b * 100).toFixed(1) + '%';
-
-  // Theme toggle
-  const themeBtn = document.getElementById('themeBtn');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const root = document.documentElement;
-      const isDark = root.getAttribute('data-theme') === 'dark' ||
-        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    });
-  }
-
-  // Tooltip helper
-  const tip = document.getElementById('tip');
-  function moveTip(ev) {
-    const x = ev.clientX, y = ev.clientY, w = tip.offsetWidth, hh = tip.offsetHeight;
-    let left = x + 14, top = y + 14;
-    if (left + w > window.innerWidth - 8) left = x - w - 14;
-    if (top + hh > window.innerHeight - 8) top = y - hh - 14;
-    tip.style.left = Math.max(8, left) + 'px';
-    tip.style.top = Math.max(8, top) + 'px';
-  }
-  function showTip(ev, title, rows, note) {
-    tip.replaceChildren();
-    if (title) h('div', 'tt', tip, title);
-    rows.forEach(r => {
-      const d = h('div', 'tr', tip);
-      const s = h('span', 'sw line', d); s.style.background = r.c || 'var(--g1)';
-      h('b', '', d, r.v);
-      if (r.n) h('span', '', d, r.n);
-    });
-    if (note) h('div', 'tn', tip, note);
-    tip.hidden = false; moveTip(ev);
-  }
-  const hideTip = () => { tip.hidden = true; };
-  function hover(node, fn) {
-    node.addEventListener('pointerenter', fn);
-    node.addEventListener('pointermove', moveTip);
-    node.addEventListener('pointerleave', hideTip);
-    node.setAttribute('tabindex', '0');
-    node.addEventListener('focus', () => { const r = node.getBoundingClientRect(); fn({ clientX: r.left + r.width / 2, clientY: r.top }); });
-    node.addEventListener('blur', hideTip);
-  }
-  function legend(target, items) {
-    const L = document.getElementById(target); if (!L) return; L.replaceChildren();
-    items.forEach(([name, color, kind]) => {
-      const s = h('span', '', L);
-      const w = h('i', 'sw' + (kind ? ' ' + kind : ''), s);
-      w.style.background = color;
-      s.appendChild(document.createTextNode(name));
-    });
-  }
-
-  const LIL = DATA.baselines.lil;
-  const MAXQ = DATA.baselines.maxq;
-  const B = DATA.best;
-
-  // Scope banner
-  document.getElementById('scopeBanner').innerHTML =
-    '<b>Verification summary (28 live Ada runs + live 300 W Max-Q comparison · 0 errors).</b> Every figure on this page comes verbatim from live 8-GPU benchmark runs on official <code>deepseek-ai/DeepSeek-V4.1-Flash-1017</code> (26–29 November 2026 AEDT, full stock 425 W VBIOS TDP, <code>flashinfer@16d1b4dd5</code>, <code>hyperflare-recipes@6bf5087</code>, <code>hyperflare-inference@65d2016</code>, MoonViT Vision ON) and a fresh same-script benchmark on our 4× RTX PRO 6000 Blackwell Max-Q server (full stock 300 W TDP, latest Flare). All headline numbers reflect our single shipped default build; optional toggles are documented separately in <a href="#options">Section 6</a>.';
-
-  // Hero KPI Tiles
-  const HT = document.getElementById('heroTiles');
-  [
-    { cls: '', k: 'Relative Build Cost (384 GB)', v: '~0.5×', u: 'Max-Q build', d: '91% bandwidth',
-      l: 'Approximately half the price of a 4× RTX PRO 6000 Blackwell Max-Q build (even further below a 600 W Workstation build); same 384 GB VRAM.' },
-    { cls: 't-teal', k: 'Interactive Decode · C1 & Coding', v: B.c1.toFixed(1), u: 'tok/s C1', d: (B.c1 / MAXQ.c1).toFixed(2) + '× Max-Q',
-      l: `Outpaces our 300 W Max-Q server on C1 (443.9 vs 404.0), Coding 2k (594.8 vs 559.8 = 1.06×), and C4 (817.0 vs 756.6 = 1.08×).` },
-    { cls: 't-green', k: 'Batch Decode · C16 & C32', v: fmt(B.c16), u: 'tok/s C16', d: pctOf(B.c16, MAXQ.c16) + ' Max-Q',
-      l: `C16 hits 1,384.6 (92.3% Max-Q; 100.0% of LIL 600 W WkStn). C32 hits 1,683.1 (91.7% Max-Q; 96.5% LIL); C8 hits 1,086.4 (96.9% Max-Q).` },
-    { cls: 't-amber', k: 'Cold Prefill · 128k & Live KV', v: fmtK(B.p128k), u: 'tok/s @ 128k', d: pctOf(B.p128k, MAXQ.p128k) + ' Max-Q',
-      l: '3.91 s vs 3.11 s 128k TTFT against 300 W Max-Q (90.6% at 16k: 29.5k vs 32.6k), with 2.50M live KV and 37.9 s graph capture.' }
-  ].forEach(t => {
-    const d = h('div', 'tile ' + t.cls, HT);
-    h('div', 'k', d, t.k);
-    const v = h('div', 'v', d, t.v + ' ');
-    h('small', '', v, t.u);
-    h('span', 'd', v, t.d);
-    h('div', 'l', d, t.l);
-  });
-
-  // Section 1 Pull quote
-  document.getElementById('resultsPull').textContent =
-    `At approximately half the price of a 4× RTX PRO 6000 Blackwell Max-Q build, eight unlocked 48 GB RTX 4090 D cards outpace our full-300 W Max-Q server on C1 (${B.c1.toFixed(1)} vs ${MAXQ.c1.toFixed(1)} = ${pctOf(B.c1, MAXQ.c1)}), Coding 2k (${B.code2048.toFixed(1)} vs ${MAXQ.code2048.toFixed(1)} = ${pctOf(B.code2048, MAXQ.code2048)}), and C4 (${B.c4.toFixed(1)} vs ${MAXQ.c4.toFixed(1)} = ${pctOf(B.c4, MAXQ.c4)}), hold ${pctOf(B.c32, MAXQ.c32)}–${pctOf(B.c8, MAXQ.c8)} on C8–C32 batch decode (clearing 96.5%–100.0% of LIL's published 600 W Workstation on 5 of 6 decode benchmarks), and reach ${pctOf(B.p128k, MAXQ.p128k)}–${pctOf(B.p16k, MAXQ.p16k)} on cold prefill.`;
-
-  // Figure 1: Comparison Cards (3 real-world full-TDP systems only)
-  const COL = { best: 'var(--s1)', maxq: 'var(--s3)', lil: 'var(--s2)' };
-  legend('compLegend', [
-    ['8× 4090 D 48 GB (SM89 TP8 · full stock 425 W TDP)', COL.best],
-    ['Our 4× PRO 6000 Max-Q (300 W TDP · latest Flare)', COL.maxq],
-    ['LIL 4× PRO 6000 WkStn (600 W TDP · published ref)', COL.lil]
-  ]);
-  const compItems = [
-    { hero: true, t: 'Single-stream decode (C1)', s: 'tok/s, higher is better', badge: (B.c1 / MAXQ.c1).toFixed(2) + '×', bsub: 'vs 300 W Max-Q · 96.5% LIL WkStn',
-      vals: { best: B.c1, maxq: MAXQ.c1, lil: LIL.c1 },
-      src: { best: B.c1_src, maxq: MAXQ.sub, lil: LIL.sub } },
-    { hero: true, t: 'Batch decode (C16)', s: '16 concurrent streams, aggregate tok/s', badge: pctOf(B.c16, MAXQ.c16), bsub: 'of 300 W Max-Q · 100.0% LIL WkStn',
-      vals: { best: B.c16, maxq: MAXQ.c16, lil: LIL.c16 },
-      src: { best: B.c16_src, maxq: MAXQ.sub, lil: LIL.sub } },
-    { hero: false, t: 'Coding C1 (2k)', s: 'Tetris HTML5, tok/s', badge: (B.code2048 / MAXQ.code2048).toFixed(2) + '× Max-Q',
-      vals: { best: B.code2048, maxq: MAXQ.code2048, lil: LIL.code2048 },
-      src: { best: B.code_src, maxq: MAXQ.sub, lil: LIL.sub } },
-    { hero: false, t: 'Batch C8', s: 'aggregate tok/s', badge: pctOf(B.c8, MAXQ.c8) + ' Max-Q',
-      vals: { best: B.c8, maxq: MAXQ.c8, lil: LIL.c8 },
-      src: { best: B.c8_src, maxq: MAXQ.sub, lil: LIL.sub } },
-    { hero: false, t: 'Batch C32', s: 'aggregate tok/s', badge: pctOf(B.c32, MAXQ.c32) + ' Max-Q',
-      vals: { best: B.c32, maxq: MAXQ.c32, lil: LIL.c32 },
-      src: { best: B.c32_src, maxq: MAXQ.sub, lil: LIL.sub } },
-    { hero: false, t: 'Cold 128k prefill', s: 'tok/s (3.91 s vs 3.11 s)', badge: pctOf(B.p128k, MAXQ.p128k) + ' Max-Q',
-      vals: { best: B.p128k, maxq: MAXQ.p128k, lil: LIL.p128k },
-      src: { best: `Shipped default RSA (i6_ring): 31.6k (${B.p128k_ttft.toFixed(2)} s TTFT)`, maxq: `39.7k (${MAXQ.p128k_ttft.toFixed(2)} s TTFT) · ${MAXQ.sub}`, lil: LIL.sub } }
-  ];
-  const CH = document.getElementById('compHero'), CM = document.getElementById('compMini');
-  const LAB = { best: '8× 4090 D 48 GB', maxq: 'Our 4× Max-Q', lil: 'LIL Blackwell' };
-  const MLAB = { best: '8× 4090 D', maxq: 'Our Max-Q', lil: 'LIL WkStn' };
-  compItems.forEach(m => {
-    const c = h('div', 'card', m.hero ? CH : CM);
-    const hd = h('div', 'ch', c);
-    const tt = h('div', '', hd);
-    h('div', 'ct', tt, m.t); h('div', 'cs', tt, m.s);
-    const cw = m.hero ? h('div', 'cxw', hd) : hd;
-    h('div', 'cx', cw, m.badge);
-    if (m.hero) h('div', 'cvs', cw, m.bsub);
-    const keys = ['best', 'maxq', 'lil'];
-    const maxV = Math.max(...keys.map(k => m.vals[k]));
-    const hb = h('div', 'hb', c);
-    const labels = m.hero ? LAB : MLAB;
-    keys.forEach(k => {
-      const row = h('div', 'hb-row', hb);
-      h('div', 'hb-lab', row, labels[k]);
-      const tr = h('div', 'hb-track', row);
-      const v = m.vals[k];
-      const b = h('div', 'hb-bar' + (k === 'best' ? ' ours' : ''), tr);
-      b.style.width = (v / maxV * 72) + '%';
-      b.style.background = COL[k];
-      h('span', 'hb-val' + (k === 'best' ? '' : ' m'), tr, fmt(v));
-      hover(row, ev => showTip(ev, m.t, [{ c: COL[k], v: fmt(v) + ' tok/s', n: LAB[k] }], m.src[k]));
-    });
-  });
-
-  // Section 1.1 Headline Table (3 real-world full-TDP systems only, zero slash options)
-  const HTB = document.querySelector('#headlineTable tbody');
-  [
-    ['Single-stream decode (C1)', B.c1, MAXQ.c1, LIL.c1, false],
-    ['Coding C1 (2,048 Tetris)', B.code2048, MAXQ.code2048, LIL.code2048, false],
-    ['Batch decode · C4', B.c4, MAXQ.c4, LIL.c4, false],
-    ['Batch decode · C8', B.c8, MAXQ.c8, LIL.c8, false],
-    ['Batch decode · C16', B.c16, MAXQ.c16, LIL.c16, false],
-    ['Batch decode · C32', B.c32, MAXQ.c32, LIL.c32, false],
-    ['Cold prefill · 8k', B.p8k, MAXQ.p8k, LIL.p8k, true],
-    ['Cold prefill · 16k', B.p16k, MAXQ.p16k, LIL.p16k, true],
-    ['Cold prefill · 32k', B.p32k, MAXQ.p32k, LIL.p32k, true],
-    ['Cold prefill · 64k', B.p64k, MAXQ.p64k, LIL.p64k, true],
-    ['Cold prefill · 128k', B.p128k, MAXQ.p128k, LIL.p128k, true]
-  ].forEach(([name, vb, vmq, vlil, isK]) => {
-    const tr = h('tr', '', HTB);
-    h('td', '', tr, name);
-    const f = v => v == null ? '—' : (isK ? fmtK(v) : (v >= 1000 ? v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : v.toFixed(1)));
-    h('td', 'num good', tr, f(vb));
-    h('td', 'num', tr, f(vmq));
-    const rMq = vb / vmq * 100;
-    h('td', 'num ' + (rMq >= 90 ? 'good' : ''), tr, rMq.toFixed(1) + '%');
-    h('td', 'num', tr, f(vlil));
-    const rLil = vb / vlil * 100;
-    h('td', 'num ' + (rLil >= 90 ? 'good' : ''), tr, rLil.toFixed(1) + '%');
-  });
-  [
-    ['Stock VBIOS TDP · active avg / GPU', '425 W · 253–264 W avg (~2.04 kW)', '300 W · 258.3 W avg (~1.03 kW)', '~2× agg W', '600 W TDP (2.4 kW)', '—'],
-    ['Peak GPU temperature · avg SM clock', '71–75 °C · 2,621–2,737 MHz', '56 °C · 2,218 MHz', '—', '—', '—'],
-    ['Live GPU KV pool (C=32)', '2.50M tokens (237 slots)', '~18.3M tokens (1,731 slots)', '0.14×', '~20.8M (96 GB)', '—'],
-    ['Graph capture (137 graphs)', '37.9 s (18.1× vs 687.2 s)', '—', '—', '—', '—'],
-    ['MoonViT Vision tower', 'ON (4 image slots)', 'ON', 'parity', 'ON', 'parity']
-  ].forEach(r => {
-    const tr = h('tr', '', HTB);
-    r.forEach((c, i) => h('td', i ? 'num' : '', tr, c));
-  });
-
-  // ---------- Figure 2: Interactive SVG Donut Attribution Charts ----------
-  function renderDonut(svgId, legId, metaId, noteId, cfg) {
-    const box = document.getElementById(svgId); box.replaceChildren();
-    const leg = document.getElementById(legId); leg.replaceChildren();
-    const isK = cfg.fin >= 10000;
-    const fmtFin = v => isK ? fmtK(v) : v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    const fmtDelta = v => isK ? `+${Math.round(v).toLocaleString('en-US')}` : `+${v.toFixed(1)}`;
-    document.getElementById(metaId).textContent = `${fmtDelta(cfg.total)} ${cfg.unit} → ${fmtFin(cfg.fin)}`;
-    document.getElementById(noteId).textContent = cfg.note;
-
-    const svg = el('svg', { viewBox: '0 0 220 220', width: 220, height: 220, role: 'img', 'aria-label': `${cfg.title} engineering gain breakdown donut` }, box);
-    const cx = 110, cy = 110, r = 82, sw = 32;
-    const sum = cfg.slices.reduce((a, s) => a + s.v, 0);
-    // Subtle track
-    el('circle', { cx, cy, r, fill: 'none', stroke: 'var(--host)', 'stroke-width': sw }, svg);
-
-    let angle = -Math.PI / 2;
-    const gapRad = 0.024;
-    cfg.slices.forEach((s, idx) => {
-      const frac = s.v / sum;
-      const pct = (frac * 100).toFixed(1) + '%';
-      const fullSpan = frac * Math.PI * 2;
-      const sweep = Math.max(0.02, fullSpan - gapRad);
-      const a0 = angle + gapRad / 2;
-      const a1 = a0 + sweep;
-      const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
-      const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
-      const large = sweep > Math.PI ? 1 : 0;
-      const d = `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
-      const col = DATA.donuts.colors[idx % DATA.donuts.colors.length];
-      const arc = el('path', {
-        d, fill: 'none', stroke: col, 'stroke-width': sw, 'stroke-linecap': 'butt',
-        class: 'donut-arc'
-      }, svg);
-      angle += fullSpan;
-
-      const tipFn = ev => showTip(ev, `${cfg.title} · ${pct} of engineering gain`,
-        [{ c: col, v: `${fmtDelta(s.v)} ${cfg.unit}`, n: `(${pct})` }], s.n);
-      hover(arc, tipFn);
-
-      // Legend row
-      const row = h('div', 'dleg-row', leg);
-      const swEl = h('span', 'sw', row); swEl.style.background = col;
-      h('div', 'dleg-name', row, s.n);
-      const dv = h('div', 'dleg-val', row);
-      h('span', 'dleg-pct', dv, pct);
-      h('span', 'dleg-abs', dv, fmtDelta(s.v));
-      hover(row, tipFn);
-    });
-
-    // Center KPI callout
-    txt(svg, cx, cy - 6, cfg.mult, 'donut-c-big', 'middle');
-    txt(svg, cx, cy + 12, `${fmtDelta(cfg.total)} ${cfg.unit}`, 'donut-c-mid', 'middle');
-    txt(svg, cx, cy + 27, `final: ${fmtFin(cfg.fin)}`, 'donut-c-sub', 'middle');
-  }
-
-  let decKey = 'c32';
-  const drawDecDonut = () => renderDonut('decDonutSvg', 'decDonutLeg', 'decMeta', 'decDonutNote', DATA.donuts.decode[decKey]);
-  const drawPfDonut = () => renderDonut('pfDonutSvg', 'pfDonutLeg', 'pfMeta', 'pfDonutNote', DATA.donuts.prefill.i6);
-  drawDecDonut();
-  drawPfDonut();
-
-  document.querySelectorAll('#decDonutTabs .tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#decDonutTabs .tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      decKey = btn.dataset.k;
-      drawDecDonut();
-    });
-  });
-
-  // Expandable raw evidence appendix (full-stock-TDP runs)
-  const ATB = document.querySelector('#allRunsTable tbody');
-  DATA.allRuns.forEach((r, idx) => {
-    const tr = h('tr', '', ATB);
-    const isFinal = idx >= DATA.allRuns.length - 4;
-    h('td', isFinal ? 'good' : '', tr, r[0]);
-    h('td', 'num', tr, r[1].toFixed(1));
-    h('td', 'num', tr, r[2].toFixed(2));
-    h('td', 'num' + (r[3] && r[3] >= 594 ? ' good' : ''), tr, r[3] == null ? '—' : r[3].toFixed(1));
-    h('td', 'num', tr, r[4].toFixed(1));
-    h('td', 'num' + (r[5] >= 1080 ? ' good' : ''), tr, r[5].toFixed(1));
-    h('td', 'num' + (r[6] >= 1370 ? ' good' : ''), tr, r[6].toFixed(1));
-    h('td', 'num' + (r[7] >= 1670 ? ' good' : ''), tr, r[7].toFixed(1));
-    h('td', 'num' + (r[8] >= 31800 ? ' good' : ''), tr, fmtK(r[8]));
-    h('td', 'num' + (r[9] >= 31500 ? ' good' : ''), tr, fmtK(r[9]));
-    h('td', 'num', tr, r[10].toFixed(1));
-    h('td', 'num', tr, r[11] + ' °C');
-  });
-
-  // ---------- Figure 3: Stacked VRAM Budget ----------
-  (function () {
-    const V = DATA.vram, box = document.getElementById('vramBars');
-    V.rows.forEach((r, idx) => {
-      const wrap = h('div', 'vram-row', box);
-      const hd = h('div', 'vram-head', wrap);
-      h('b', '', hd, r.title);
-      const st = h('span', r.bad ? 'warn-c' : 'muted', hd, r.status);
-      if (r.bad) st.style.color = 'var(--bad)';
-      const tr = h('div', 'vram-track', wrap);
-      const cap = h('div', 'vram-cap', tr);
-      cap.style.left = (V.usableGiB / V.scaleMaxGiB * 100) + '%';
-      if (idx === 0) h('span', '', cap, '44.99 GiB usable');
-      r.segs.forEach(s => {
-        const seg = h('div', 'vram-seg' + (s.k === 'margin' ? ' light-txt' : ''), tr);
-        seg.style.width = (s.v / V.scaleMaxGiB * 100) + '%';
-        seg.style.background = V.colors[s.k];
-        if (s.v >= 4.0) seg.textContent = s.v.toFixed(1) + 'G';
-        hover(seg, ev => showTip(ev, r.title, [{ c: V.colors[s.k], v: s.v.toFixed(2) + ' GiB', n: s.l }],
-          `Total bar: ${r.segs.reduce((a, b) => a + b.v, 0).toFixed(2)} GiB vs ${V.usableGiB} GiB ECC-usable VRAM`));
-      });
-    });
-    legend('vramLegend', [
-      ['Unpadded MoE+DSpark', V.colors.moe],
-      ['Stock +33% pad bloat (OOM)', V.colors.pad],
-      ['CSF scales', V.colors.scales],
-      ['Dense+Embed+Engram', V.colors.dense],
-      ['MoonViT Vision ON', V.colors.vision],
-      ['Graphs+IPC+Live rows', V.colors.runtime],
-      ['Available KV Pool', V.colors.kv],
-      ['Driver margin', V.colors.margin]
-    ]);
-  })();
-})();
-</script>
-</body>
-</html>
+:root{--bg:#fbfbfa;--card:#fff;--ink:#16191d;--ink2:#41474f;--muted:#6b7280;--line:#e4e4e0;--soft:#f2f2ef;
+--ada:#2c64d8;--maxq:#159a74;--lil:#d9692a;--bad:#c2412d;--good:#15803d;
+--v-moe:#4a6a8a;--v-pad:#d8573f;--v-sc:#7b93ab;--v-dn:#9fb1c3;--v-vi:#5a9fb0;--v-rt:#c7a46a;--v-kv:#22a06b;--v-mg:#d6d6d0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111316;--card:#181b1f;--ink:#eceff2;--ink2:#c3c8ce;--muted:#8d949c;--line:#2a2f35;--soft:#1f2328;
+--ada:#5b8ff0;--maxq:#3cc495;--lil:#f08a4c;--bad:#f07a63;--good:#4ade80;--v-moe:#56789a;--v-pad:#e06a52;--v-sc:#7d95ad;--v-dn:#91a4b8;--v-vi:#5aa9bb;--v-rt:#c9a56b;--v-kv:#2fb57b;--v-mg:#3a3f45}}
+:root[data-theme="dark"]{--bg:#111316;--card:#181b1f;--ink:#eceff2;--ink2:#c3c8ce;--muted:#8d949c;--line:#2a2f35;--soft:#1f2328;
+--ada:#5b8ff0;--maxq:#3cc495;--lil:#f08a4c;--bad:#f07a63;--good:#4ade80;--v-moe:#56789a;--v-pad:#e06a52;--v-sc:#7d95ad;--v-dn:#91a4b8;--v-vi:#5aa9bb;--v-rt:#c9a56b;--v-kv:#2fb57b;--v-mg:#3a3f45}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 80px}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+a{color:var(--ada)}
+.kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-size:38px;line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+.lede{font-size:19px;color:var(--ink2);max-width:780px;margin:0 0 28px}
+h2{font-size:24px;margin:64px 0 6px;letter-spacing:-.01em}
+h2+p.sub{color:var(--muted);margin:0 0 22px}
+h3{font-size:17px;margin:30px 0 8px}
+p{max-width:780px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .v{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:15px;font-weight:600;color:var(--muted)}
+.kpi .l{font-size:13.5px;color:var(--ink2);line-height:1.4;margin-top:4px}
+.note{font-size:14px;color:var(--muted);max-width:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--ink2);margin:0 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.legend .tick{width:2px;height:14px;background:var(--ink);border-radius:0}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 30px}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:12px}
+svg{width:100%;height:auto;display:block;overflow:visible}
+svg text{fill:var(--ink2);font-family:inherit}
+.ph{font-size:14.5px;font-weight:650;fill:var(--ink)}
+.pm{font-size:12px;fill:var(--muted)}
+.pl{font-size:13px}
+.pp{font-size:16px;font-weight:700;fill:var(--ink)}
+.pv{font-size:13px;font-variant-numeric:tabular-nums}
+.pv-strong{font-weight:700;fill:var(--ink)}
+.b-ada{fill:var(--ada);background:var(--ada)}.b-maxq{fill:var(--maxq);background:var(--maxq)}.b-lil{fill:var(--lil);background:var(--lil)}
+.best{stroke:var(--ink);stroke-width:2}
+.grid{stroke:var(--line)}.ax{font-size:13px;fill:var(--muted)}
+.ln{fill:none;stroke-width:2.6}.l-ada{stroke:var(--ada)}.l-maxq{stroke:var(--maxq)}.l-lil{stroke:var(--lil)}.dash{stroke-dasharray:6 5;stroke-width:2}
+.d-ada{fill:var(--ada)}.d-maxq{fill:var(--maxq)}.d-lil{fill:var(--lil)}
+.el{font-size:14px;font-weight:700}.t-ada{fill:var(--ada)}.t-maxq{fill:var(--maxq)}.t-lil{fill:var(--lil)}
+.v-moe{fill:var(--v-moe)}.v-pad{fill:var(--v-pad)}.v-sc{fill:var(--v-sc)}.v-dn{fill:var(--v-dn)}.v-vi{fill:var(--v-vi)}.v-rt{fill:var(--v-rt)}.v-kv{fill:var(--v-kv)}.v-mg{fill:var(--v-mg)}
+.vl{font-size:12px;fill:#fff;font-weight:600}
+.limit{stroke:var(--bad);stroke-width:2;stroke-dasharray:4 3}
+.bad{fill:var(--bad)}.good{fill:var(--good)}
+.sock{fill:var(--soft);stroke:var(--line)}
+.gpu{fill:var(--card);stroke:var(--ada);stroke-width:1.5}
+.gl{font-size:14px;font-weight:650;fill:var(--ink)}
+.twin{stroke:var(--ada);stroke-width:2.5}
+.cell{fill:var(--card);stroke:var(--line)}.q-on{fill:var(--ada)}.q-off{fill:var(--line)}.cell-x{fill:var(--card);stroke:var(--ada)}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+ul.facts{margin:0;padding:0;list-style:none}
+ul.facts li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+ul.facts li b{display:block;color:var(--ink);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+ul.facts.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;margin-top:18px}
+.tw{overflow-x:auto;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid var(--line)}
+tbody th{font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.s{font-weight:700;color:var(--ada)}
+td.p{color:var(--ink2)}
+td.m{color:var(--muted)}
+.run{display:block;font-size:11.5px;color:var(--muted);font-weight:400;font-family:ui-monospace,Menlo,monospace}
+tr.hl{background:var(--soft)}
+.callout{border-left:3px solid var(--ada);background:var(--card);padding:14px 18px;border-radius:0 10px 10px 0;font-size:15px;margin:18px 0}
+.callout.warn{border-color:var(--lil)}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600}
+pre{background:var(--soft);padding:14px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.5}
+.tog{position:absolute;top:14px;right:14px;background:var(--card);border:1px solid var(--line);color:var(--ink2);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+footer{margin-top:60px;font-size:13px;color:var(--muted)}
+@media (max-width:860px){.grid6{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media (max-width:560px){ul.facts.cols{grid-template-columns:1fr}main{padding:28px 16px 60px}h1{font-size:28px}.lede{font-size:17px}.grid6{grid-template-columns:1fr}.card{padding:16px}}
+</style></head><body>
+<button class="tog" onclick="var r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'light':'dark'">Theme</button>
+<main>
+<p class="kicker" style="padding-right:80px">Turquoise Bay AI · engineering report · 29 November 2026</p>
+<h1>DeepSeek-V4.1-Flash on eight RTX 4090 D 48 GB cards</h1>
+<p class="lede">We ported Local Inference Lab's Flare engine from Blackwell to Ada (SM89) and ran DeepSeek-V4.1-Flash-1017 on one dual-socket PCIe Gen4 server with eight tensor-unlocked 48 GB consumer cards. On decode the shipped build delivers 88%–101% of our 4× RTX PRO 6000 Max-Q server, and 79% on a cold 128k prompt. By our estimate the hardware costs about half as much. The code is public: <a href="https://github.com/hughmadden/flare-ds41-sm89">hughmadden/flare-ds41-sm89</a>.</p>
+
+<div class="kpis">
+ <div class="kpi"><div class="v">1,334.0<small> tok/s</small></div><div class="l">16 streams. 89% of Max-Q, 96% of LIL's 600 W reference</div></div>
+ <div class="kpi"><div class="v">377.0<small> tok/s</small></div><div class="l">Single stream. 8.07 ms per step with 7 drafted tokens</div></div>
+ <div class="kpi"><div class="v">3.92<small> s</small></div><div class="l">Time to first token on a cold 128k prompt (Max-Q: 3.11 s)</div></div>
+ <div class="kpi"><div class="v">2.50M<small> tokens</small></div><div class="l">Live KV cache, vision tower loaded. ~255 W per card, 72 °C max</div></div>
+</div>
+<p class="note">Shipped build = the final (Wave 14) export, row-sharded attention, 6-bit prefill codec, MoonViT vision on, full 425 W stock power limit. Prompt-history drafting (SAM) on for single-stream and coding, off for C4–C32, as recommended under Build options.</p>
+
+<h2 id="results">Results</h2>
+<p class="sub">Same model and same benchmark script on all three. The Workstation figures are LIL's published numbers on an older Flare build.</p>
+<div class="card">
+ <div class="legend"><span><i class="b-ada"></i>8× RTX 4090 D 48 GB, shipped build</span><span><i class="b-maxq"></i>4× RTX PRO 6000 Max-Q, 300 W (our server, measured 29 Nov)</span><span><i class="b-lil"></i>4× RTX PRO 6000 Workstation, 600 W (LIL, published)</span><span><i class="tick"></i>best run on any build in the campaign</span></div>
+ <div class="grid6"><figure><svg viewBox="0 0 300 150" role="img" aria-label="Single stream decode tokens per second"><text x="0" y="16" class="ph">Single stream</text><text x="0" y="33" class="pm">C1 · tok/s</text><text x="300" y="16" class="pp" text-anchor="end">93%</text><text x="300" y="33" class="pm" text-anchor="end">of Max-Q</text><text x="0" y="61" class="pl">8× 4090 D</text><rect x="74" y="48" width="128.5" height="18" rx="3" class="b-ada"/><text x="300" y="61" text-anchor="end" class="pv pv-strong">377.0</text><text x="0" y="89" class="pl">Max-Q</text><rect x="74" y="76" width="137.7" height="18" rx="3" class="b-maxq"/><text x="300" y="89" text-anchor="end" class="pv">404.0</text><text x="0" y="117" class="pl">WkStn</text><rect x="74" y="104" width="156.9" height="18" rx="3" class="b-lil"/><text x="300" y="117" text-anchor="end" class="pv">460.1</text><line x1="225.3" x2="225.3" y1="44" y2="70" class="best"/><text x="0" y="144" class="pm">│ best run 443.9 (Wave 11 build)</text></svg></figure><figure><svg viewBox="0 0 300 150" role="img" aria-label="Coding, 2k tokens decode tokens per second"><text x="0" y="16" class="ph">Coding, 2k tokens</text><text x="0" y="33" class="pm">C1 · tok/s</text><text x="300" y="16" class="pp" text-anchor="end">97%</text><text x="300" y="33" class="pm" text-anchor="end">of Max-Q</text><text x="0" y="61" class="pl">8× 4090 D</text><rect x="74" y="48" width="138.8" height="18" rx="3" class="b-ada"/><text x="300" y="61" text-anchor="end" class="pv pv-strong">541.8</text><text x="0" y="89" class="pl">Max-Q</text><rect x="74" y="76" width="143.4" height="18" rx="3" class="b-maxq"/><text x="300" y="89" text-anchor="end" class="pv">559.8</text><text x="0" y="117" class="pl">WkStn</text><rect x="74" y="104" width="156.9" height="18" rx="3" class="b-lil"/><text x="300" y="117" text-anchor="end" class="pv">612.4</text><line x1="226.8" x2="226.8" y1="44" y2="70" class="best"/><text x="0" y="144" class="pm">│ best run 596.7 (opt-in 4-bit codec)</text></svg></figure><figure><svg viewBox="0 0 300 150" role="img" aria-label="4 streams decode tokens per second"><text x="0" y="16" class="ph">4 streams</text><text x="0" y="33" class="pm">C4 · tok/s</text><text x="300" y="16" class="pp" text-anchor="end">101%</text><text x="300" y="33" class="pm" text-anchor="end">of Max-Q</text><text x="0" y="61" class="pl">8× 4090 D</text><rect x="74" y="48" width="139.0" height="18" rx="3" class="b-ada"/><text x="300" y="61" text-anchor="end" class="pv pv-strong">767.6</text><text x="0" y="89" class="pl">Max-Q</text><rect x="74" y="76" width="137.0" height="18" rx="3" class="b-maxq"/><text x="300" y="89" text-anchor="end" class="pv">756.6</text><text x="0" y="117" class="pl">WkStn</text><rect x="74" y="104" width="156.9" height="18" rx="3" class="b-lil"/><text x="300" y="117" text-anchor="end" class="pv">866.3</text><line x1="221.9" x2="221.9" y1="44" y2="70" class="best"/><text x="0" y="144" class="pm">│ best run 817.0 (Wave 12 build)</text></svg></figure><figure><svg viewBox="0 0 300 150" role="img" aria-label="8 streams decode tokens per second"><text x="0" y="16" class="ph">8 streams</text><text x="0" y="33" class="pm">C8 · tok/s</text><text x="300" y="16" class="pp" text-anchor="end">93%</text><text x="300" y="33" class="pm" text-anchor="end">of Max-Q</text><text x="0" y="61" class="pl">8× 4090 D</text><rect x="74" y="48" width="146.1" height="18" rx="3" class="b-ada"/><text x="300" y="61" text-anchor="end" class="pv pv-strong">1,043.8</text><text x="0" y="89" class="pl">Max-Q</text><rect x="74" y="76" width="156.9" height="18" rx="3" class="b-maxq"/><text x="300" y="89" text-anchor="end" class="pv">1,120.9</text><text x="0" y="117" class="pl">WkStn</text><rect x="74" y="104" width="156.8" height="18" rx="3" class="b-lil"/><text x="300" y="117" text-anchor="end" class="pv">1,120.5</text><line x1="226.0" x2="226.0" y1="44" y2="70" class="best"/><text x="0" y="144" class="pm">│ best run 1,086.4 (Wave 13 core)</text></svg></figure><figure><svg viewBox="0 0 300 150" role="img" aria-label="16 streams decode tokens per second"><text x="0" y="16" class="ph">16 streams</text><text x="0" y="33" class="pm">C16 · tok/s</text><text x="300" y="16" class="pp" text-anchor="end">89%</text><text x="300" y="33" class="pm" text-anchor="end">of Max-Q</text><text x="0" y="61" class="pl">8× 4090 D</text><rect x="74" y="48" width="139.5" height="18" rx="3" class="b-ada"/><text x="300" y="61" text-anchor="end" class="pv pv-strong">1,334.0</text><text x="0" y="89" class="pl">Max-Q</text><rect x="74" y="76" width="156.9" height="18" rx="3" class="b-maxq"/><text x="300" y="89" text-anchor="end" class="pv">1,500.2</text><text x="0" y="117" class="pl">WkStn</text><rect x="74" y="104" width="144.7" height="18" rx="3" class="b-lil"/><text x="300" y="117" text-anchor="end" class="pv">1,384.3</text><line x1="218.8" x2="218.8" y1="44" y2="70" class="best"/><text x="0" y="144" class="pm">│ best run 1,384.6 (Wave 13 core)</text></svg></figure><figure><svg viewBox="0 0 300 150" role="img" aria-label="32 streams decode tokens per second"><text x="0" y="16" class="ph">32 streams</text><text x="0" y="33" class="pm">C32 · tok/s</text><text x="300" y="16" class="pp" text-anchor="end">88%</text><text x="300" y="33" class="pm" text-anchor="end">of Max-Q</text><text x="0" y="61" class="pl">8× 4090 D</text><rect x="74" y="48" width="137.7" height="18" rx="3" class="b-ada"/><text x="300" y="61" text-anchor="end" class="pv pv-strong">1,610.9</text><text x="0" y="89" class="pl">Max-Q</text><rect x="74" y="76" width="156.9" height="18" rx="3" class="b-maxq"/><text x="300" y="89" text-anchor="end" class="pv">1,834.8</text><text x="0" y="117" class="pl">WkStn</text><rect x="74" y="104" width="149.0" height="18" rx="3" class="b-lil"/><text x="300" y="117" text-anchor="end" class="pv">1,743.4</text><line x1="217.9" x2="217.9" y1="44" y2="70" class="best"/><text x="0" y="144" class="pm">│ best run 1,683.1 (Wave 13 core)</text></svg></figure></div>
+ <figcaption>Figure 1. Decode throughput, aggregate tokens per second, DSpark MTP-7 speculation. The percentage is the shipped build against our Max-Q server. Tick marks show the highest result for that workload from any build tested during the work (named below each panel). Those builds were not shipped.</figcaption>
+</div>
+
+<div class="card" style="margin-top:18px">
+ <figure><svg viewBox="0 0 720 320" role="img" aria-label="Cold prefill tokens per second by prompt length"><line x1="54" x2="578" y1="266.0" y2="266.0" class="grid"/><text x="46" y="270.0" class="ax" text-anchor="end">0k</text><line x1="54" x2="578" y1="224.3" y2="224.3" class="grid"/><text x="46" y="228.3" class="ax" text-anchor="end">10k</text><line x1="54" x2="578" y1="182.7" y2="182.7" class="grid"/><text x="46" y="186.7" class="ax" text-anchor="end">20k</text><line x1="54" x2="578" y1="141.0" y2="141.0" class="grid"/><text x="46" y="145.0" class="ax" text-anchor="end">30k</text><line x1="54" x2="578" y1="99.3" y2="99.3" class="grid"/><text x="46" y="103.3" class="ax" text-anchor="end">40k</text><line x1="54" x2="578" y1="57.7" y2="57.7" class="grid"/><text x="46" y="61.7" class="ax" text-anchor="end">50k</text><line x1="54" x2="578" y1="16.0" y2="16.0" class="grid"/><text x="46" y="20.0" class="ax" text-anchor="end">60k</text><text x="54.0" y="290" class="ax" text-anchor="middle">8k</text><text x="183.0" y="290" class="ax" text-anchor="middle">16k</text><text x="312.0" y="290" class="ax" text-anchor="middle">32k</text><text x="441.0" y="290" class="ax" text-anchor="middle">64k</text><text x="570.0" y="290" class="ax" text-anchor="middle">128k</text><polyline points="54.0,79.8 183.0,52.3 312.0,28.5 441.0,19.8 570.0,24.8" class="ln l-lil "/><circle cx="54.0" cy="79.8" r="3.2" class="dt d-lil"/><circle cx="183.0" cy="52.3" r="3.2" class="dt d-lil"/><circle cx="312.0" cy="28.5" r="3.2" class="dt d-lil"/><circle cx="441.0" cy="19.8" r="3.2" class="dt d-lil"/><circle cx="570.0" cy="24.8" r="3.2" class="dt d-lil"/><polyline points="54.0,141.1 183.0,130.4 312.0,116.0 441.0,104.5 570.0,100.6" class="ln l-maxq "/><circle cx="54.0" cy="141.1" r="3.2" class="dt d-maxq"/><circle cx="183.0" cy="130.4" r="3.2" class="dt d-maxq"/><circle cx="312.0" cy="116.0" r="3.2" class="dt d-maxq"/><circle cx="441.0" cy="104.5" r="3.2" class="dt d-maxq"/><circle cx="570.0" cy="100.6" r="3.2" class="dt d-maxq"/><polyline points="54.0,157.5 183.0,136.4 312.0,126.8 441.0,124.7 570.0,126.5" class="ln l-ada dash"/><circle cx="54.0" cy="157.5" r="3.2" class="dt d-ada"/><circle cx="183.0" cy="136.4" r="3.2" class="dt d-ada"/><circle cx="312.0" cy="126.8" r="3.2" class="dt d-ada"/><circle cx="441.0" cy="124.7" r="3.2" class="dt d-ada"/><circle cx="570.0" cy="126.5" r="3.2" class="dt d-ada"/><polyline points="54.0,164.5 183.0,145.0 312.0,136.6 441.0,134.6 570.0,134.7" class="ln l-ada "/><circle cx="54.0" cy="164.5" r="3.2" class="dt d-ada"/><circle cx="183.0" cy="145.0" r="3.2" class="dt d-ada"/><circle cx="312.0" cy="136.6" r="3.2" class="dt d-ada"/><circle cx="441.0" cy="134.6" r="3.2" class="dt d-ada"/><circle cx="570.0" cy="134.7" r="3.2" class="dt d-ada"/><text x="582.0" y="23.8" class="el t-lil">57.9k</text><text x="582.0" y="36.8" class="pm">PRO 6000 WkStn</text><text x="582.0" y="99.6" class="el t-maxq">39.7k</text><text x="582.0" y="112.6" class="pm">PRO 6000 Max-Q</text><text x="582.0" y="131.6" class="el t-ada">33.5k</text><text x="582.0" y="144.6" class="pm">4090 D, 4-bit opt-in</text><text x="582.0" y="163.6" class="el t-ada">31.5k</text><text x="582.0" y="176.6" class="pm">8× 4090 D shipped</text><text x="312" y="316" class="pm" text-anchor="middle">prompt length (tokens)</text></svg></figure>
+ <figcaption>Figure 2. Cold prefill throughput. The shipped build holds ~31.5k tok/s from 32k to 128k. The opt-in 4-bit wire codec adds ~6% (33.5k at 128k, 3.69 s). Blackwell's native FP4 tensor cores and PCIe Gen5 keep the clearest lead here.</figcaption>
+</div>
+
+<h3 id="numbers">All numbers</h3>
+<div class="tw"><table>
+<thead><tr><th>Workload</th><th>8× 4090 D</th><th>Max-Q 300 W</th><th>WkStn 600 W</th><th>vs Max-Q</th><th>vs WkStn</th><th>Best run on any build</th></tr></thead>
+<tbody><tr><th>C1, single stream</th><td class='n s'>377.0</td><td class='n'>404.0</td><td class='n'>460.1</td><td class='n p'>93%</td><td class='n p'>82%</td><td class='n m'>443.9 <span class='run'>wave11-helios12a-sam</span></td></tr>
+<tr><th>Coding C1, 2k tokens</th><td class='n s'>541.8</td><td class='n'>559.8</td><td class='n'>612.4</td><td class='n p'>97%</td><td class='n p'>88%</td><td class='n m'>596.7 <span class='run'>wave13-i4ring-nosam</span></td></tr>
+<tr><th>C4</th><td class='n s'>767.6</td><td class='n'>756.6</td><td class='n'>866.3</td><td class='n p'>101%</td><td class='n p'>89%</td><td class='n m'>817.0 <span class='run'>wave12-sam</span></td></tr>
+<tr><th>C8</th><td class='n s'>1,043.8</td><td class='n'>1,120.9</td><td class='n'>1,120.5</td><td class='n p'>93%</td><td class='n p'>93%</td><td class='n m'>1,086.4 <span class='run'>wave13-rsa-nosam</span></td></tr>
+<tr><th>C16</th><td class='n s'>1,334.0</td><td class='n'>1,500.2</td><td class='n'>1,384.3</td><td class='n p'>89%</td><td class='n p'>96%</td><td class='n m'>1,384.6 <span class='run'>wave14a-bin-on-w13core</span></td></tr>
+<tr><th>C32</th><td class='n s'>1,610.9</td><td class='n'>1,834.8</td><td class='n'>1,743.4</td><td class='n p'>88%</td><td class='n p'>92%</td><td class='n m'>1,683.1 <span class='run'>wave14a-bin-on-w13core</span></td></tr>
+<tr><th>Cold prefill, 8k</th><td class='n s'>24.4k <span class='run'>0.32 s</span></td><td class='n'>30.0k <span class='run'>0.26 s</span></td><td class='n'>44.7k</td><td class='n p'>81%</td><td class='n p'>54%</td><td class='n m'>26.0k <span class='run'>4-bit opt-in</span></td></tr>
+<tr><th>Cold prefill, 32k</th><td class='n s'>31.0k <span class='run'>1.00 s</span></td><td class='n'>36.0k <span class='run'>0.86 s</span></td><td class='n'>57.0k</td><td class='n p'>86%</td><td class='n p'>54%</td><td class='n m'>33.4k <span class='run'>4-bit opt-in</span></td></tr>
+<tr><th>Cold prefill, 128k</th><td class='n s'>31.5k <span class='run'>3.92 s</span></td><td class='n'>39.7k <span class='run'>3.11 s</span></td><td class='n'>57.9k</td><td class='n p'>79%</td><td class='n p'>54%</td><td class='n m'>33.5k <span class='run'>4-bit opt-in</span></td></tr></tbody></table></div>
+<p class="note">Decode in aggregate tok/s. Prefill in tok/s with time to first token underneath. Run files in <a href="https://github.com/hughmadden/flare-ds41-sm89/blob/main/benchmarks">benchmarks/</a>.</p>
+
+<h2 id="machine">The machine</h2>
+<p class="sub">The test server: one 4U dual-socket server, no NVLink. Every GPU-to-GPU byte crosses PCIe Gen4.</p>
+<div>
+ <div class="card"><figure><svg viewBox="0 0 720 350" role="img" aria-label="PCIe topology: two sockets of four GPUs"><rect x="20" y="20" width="250" height="290" rx="10" class="sock"/><text x="34" y="42" class="ph">Socket 0 · EPYC 7A23 · 512 GiB</text><text x="34" y="60" class="pm">Engram tables copied to this socket's RAM</text><rect x="140" y="76" width="116" height="40" rx="6" class="gpu"/><text x="198" y="94" class="gl" text-anchor="middle">GPU 0</text><text x="198" y="108" class="pm" text-anchor="middle">4090 D 48 GB</text><rect x="140" y="132" width="116" height="40" rx="6" class="gpu"/><text x="198" y="150" class="gl" text-anchor="middle">GPU 1</text><text x="198" y="164" class="pm" text-anchor="middle">4090 D 48 GB</text><rect x="140" y="188" width="116" height="40" rx="6" class="gpu"/><text x="198" y="206" class="gl" text-anchor="middle">GPU 2</text><text x="198" y="220" class="pm" text-anchor="middle">4090 D 48 GB</text><rect x="140" y="244" width="116" height="40" rx="6" class="gpu"/><text x="198" y="262" class="gl" text-anchor="middle">GPU 3</text><text x="198" y="276" class="pm" text-anchor="middle">4090 D 48 GB</text><text x="90" y="190" class="pm" text-anchor="middle">25.8–26.0</text><text x="90" y="204" class="pm" text-anchor="middle">GB/s per pair</text><text x="90" y="218" class="pm" text-anchor="middle">inside socket</text><rect x="450" y="20" width="250" height="290" rx="10" class="sock"/><text x="464" y="42" class="ph">Socket 1 · EPYC 7A23 · 512 GiB</text><text x="464" y="60" class="pm">Engram tables copied to this socket's RAM</text><rect x="464" y="76" width="116" height="40" rx="6" class="gpu"/><text x="522" y="94" class="gl" text-anchor="middle">GPU 4</text><text x="522" y="108" class="pm" text-anchor="middle">4090 D 48 GB</text><rect x="464" y="132" width="116" height="40" rx="6" class="gpu"/><text x="522" y="150" class="gl" text-anchor="middle">GPU 6</text><text x="522" y="164" class="pm" text-anchor="middle">4090 D 48 GB</text><rect x="464" y="188" width="116" height="40" rx="6" class="gpu"/><text x="522" y="206" class="gl" text-anchor="middle">GPU 5</text><text x="522" y="220" class="pm" text-anchor="middle">4090 D 48 GB</text><rect x="464" y="244" width="116" height="40" rx="6" class="gpu"/><text x="522" y="262" class="gl" text-anchor="middle">GPU 7</text><text x="522" y="276" class="pm" text-anchor="middle">4090 D 48 GB</text><text x="630" y="190" class="pm" text-anchor="middle">25.8–26.0</text><text x="630" y="204" class="pm" text-anchor="middle">GB/s per pair</text><text x="630" y="218" class="pm" text-anchor="middle">inside socket</text><line x1="256" x2="464" y1="96" y2="96" class="twin"/><text x="360" y="90" class="pm" text-anchor="middle">twin 0↔4</text><line x1="256" x2="464" y1="152" y2="152" class="twin"/><text x="360" y="146" class="pm" text-anchor="middle">twin 1↔6</text><line x1="256" x2="464" y1="208" y2="208" class="twin"/><text x="360" y="202" class="pm" text-anchor="middle">twin 2↔5</text><line x1="256" x2="464" y1="264" y2="264" class="twin"/><text x="360" y="258" class="pm" text-anchor="middle">twin 3↔7</text><text x="360" y="332" class="ph" text-anchor="middle">cross-socket (xGMI) 21.5–22.4 GB/s</text><text x="360" y="348" class="pm" text-anchor="middle">except GPU7 → socket 0: 10.2 GB/s, which the ring avoids</text></svg></figure>
+ <figcaption>Figure 3. Measured with a 56-pair P2P probe inside CUDA graphs. Pushing to two or more peers at once collapses to 1.5–3.7 GB/s, so every collective uses one target at a time.</figcaption></div>
+ <ul class="facts cols">
+  <li><b>GPUs</b>8× RTX 4090 D 48 GB (AD102, 114 SMs), 44.99 GiB usable each with ECC, 384 GB total</li>
+  <li><b>Unlock</b><a href="https://github.com/JustAResearcher/gpu-unlock-ada">gpu-unlock-ada</a>: FP32-accumulate BF16 303–337 and FP8 605–672 TFLOP/s per card (2× stock), all 56 P2P paths enabled</li>
+  <li><b>Host</b>2× EPYC 7A23, 1 TiB RAM, PCIe Gen4, 4U chassis</li>
+  <li><b>PCIe settings</b>ACS off, MaxReadReq 4096 B, relaxed ordering on, 64 GiB BAR1</li>
+  <li><b>Power</b>Stock 425 W limit, never reached: ~247–259 W average per card under load, 345 W peak, 62–72 °C, no throttling</li>
+  <li><b>Model</b><code>deepseek-ai/DeepSeek-V4.1-Flash-1017</code>: 307.5 GB on the GPUs (MXFP4 experts), 202.8 GB of Engram tables in host RAM</li>
+ </ul>
+</div>
+<div class="callout">The PCIe settings alone, with the same binaries, raised C16 by 75.2% and C32 by 61.2%. On this class of machine, set up the host before you tune any kernel.</div>
+
+<h2 id="built">What we built</h2>
+<p class="sub">Stock Flare is written for Blackwell and does not run on SM89. These are the four pieces needed to make it run well.</p>
+
+<h3>1. Fit the model in 48 GB per card</h3>
+<p>At TP8 each expert has 288 channels per GPU. Blackwell's kernels pad that to a multiple of 128, adding 11.49 GiB of zeros to every card, so the model doesn't fit. We wrote the SM89 MoE kernel to read unpadded 32-aligned MXFP4 weights (288 = 9 × 32) and added lossless compressed expert scales, a sharded embedding and an FP8 draft head. The full model, the vision tower and a 2.50M-token KV cache now fit on eight cards.</p>
+<div class="card"><figure><svg viewBox="0 0 720 250" role="img" aria-label="Per-GPU memory budget"><text x="0" y="20" class="ph">Stock Blackwell kernels (padded MoE)</text><text x="0" y="38" class="pm bad">does not fit: 3.08 GiB over, before any KV cache</text><rect x="0.0" y="48" width="467.7" height="30" class="v-moe"><title>MoE + drafter weights: 32.48 GiB</title></rect><rect x="467.7" y="48" width="156.0" height="30" class="v-pad"><title>tile padding: 10.83 GiB</title></rect><rect x="623.7" y="48" width="4.8" height="30" class="v-sc"><title>scales: 0.33 GiB</title></rect><rect x="628.4" y="48" width="50.8" height="30" class="v-dn"><title>dense, embed: 3.53 GiB</title></rect><rect x="679.2" y="48" width="13.0" height="30" class="v-vi"><title>vision: 0.9 GiB</title></rect><text x="8" y="68" class="vl">MoE + drafter weights 32.48</text><rect x="0.0" y="88" width="9" height="9" rx="2" class="v-pad"/><text x="13.0" y="97" class="pm">tile padding 10.83</text><rect x="148.0" y="88" width="9" height="9" rx="2" class="v-sc"/><text x="161.0" y="97" class="pm">scales 0.33</text><rect x="250.5" y="88" width="9" height="9" rx="2" class="v-dn"/><text x="263.5" y="97" class="pm">dense, embed 3.53</text><rect x="392.0" y="88" width="9" height="9" rx="2" class="v-vi"/><text x="405.0" y="97" class="pm">vision 0.90</text><text x="0" y="132" class="ph">This port (shipped build)</text><text x="0" y="150" class="pm good">fits, with 2.81 GiB of KV cache per card</text><rect x="0.0" y="160" width="467.7" height="30" class="v-moe"><title>MoE + drafter weights: 32.48 GiB</title></rect><rect x="467.7" y="160" width="4.6" height="30" class="v-sc"><title>scales: 0.32 GiB</title></rect><rect x="472.3" y="160" width="62.5" height="30" class="v-dn"><title>dense + replicated attention: 4.34 GiB</title></rect><rect x="534.8" y="160" width="13.0" height="30" class="v-vi"><title>vision: 0.9 GiB</title></rect><rect x="547.8" y="160" width="51.0" height="30" class="v-rt"><title>graphs, buffers: 3.54 GiB</title></rect><rect x="598.8" y="160" width="40.5" height="30" class="v-kv"><title>KV cache: 2.81 GiB</title></rect><rect x="639.2" y="160" width="8.6" height="30" class="v-mg"><title>margin: 0.6 GiB</title></rect><text x="8" y="180" class="vl">MoE + drafter weights 32.48</text><rect x="0.0" y="200" width="9" height="9" rx="2" class="v-sc"/><text x="13.0" y="209" class="pm">scales 0.32</text><rect x="102.5" y="200" width="9" height="9" rx="2" class="v-dn"/><text x="115.5" y="209" class="pm">dense + replicated attention 4.34</text><rect x="348.0" y="200" width="9" height="9" rx="2" class="v-vi"/><text x="361.0" y="209" class="pm">vision 0.90</text><rect x="450.5" y="200" width="9" height="9" rx="2" class="v-rt"/><text x="463.5" y="209" class="pm">graphs, buffers 3.54</text><rect x="0.0" y="218" width="9" height="9" rx="2" class="v-kv"/><text x="13.0" y="227" class="pm">KV cache 2.81</text><rect x="115.5" y="218" width="9" height="9" rx="2" class="v-mg"/><text x="128.5" y="227" class="pm">margin 0.60</text><line x1="647.9" x2="647.9" y1="44" y2="192" class="limit"/><text x="647.9" y="240" class="pm bad" text-anchor="middle">44.99 GiB usable per card</text></svg></figure>
+<figcaption>Figure 4. Memory per GPU in GiB.</figcaption></div>
+
+<h3 id="kernels">2. Replace Blackwell-only hardware paths with Ada ones</h3>
+<div class="tw"><table>
+<thead><tr><th>Blackwell feature Flare relies on</th><th>SM89 replacement</th><th>Measured</th></tr></thead>
+<tbody>
+<tr><th>TMA bulk copies</th><td>Two-stage <code>cp.async</code> + mbarrier pipelines in MoE, dense and attention kernels</td><td>3 CTAs per SM, clean CUDA-graph capture</td></tr>
+<tr><th>Native FP4 tensor cores (MoE)</th><td>Unpack e2m1 to e4m3 in registers and feed the m16n8k32 FP8 tensor cores. Separate decode and prefill kernels</td><td>Prefill MoE up to ~384 TFLOP/s per card</td></tr>
+<tr><th>WGMMA dense GEMM</th><td>Block-32 MXFP8 GEMM/GEMV: (16,64) tiles for small batches, Stream-K over 114/228 CTAs, split-K for narrow outputs</td><td>1.08–1.50× from the small tiles; 1.34–1.39× from split-K</td></tr>
+<tr><th>Sparse MLA attention kernels</th><td>Decode and prefill attention ported to SM89, FP8 tensor-core QK</td><td>+4.4k tok/s (+62%) at 128k prefill</td></tr>
+<tr><th>Expert routing top-k</th><td>4-instruction <code>redux.sync.max.u32</code> argmax, used for batches of 1,024 or more</td><td>12–19% faster than Triton</td></tr>
+</tbody></table></div>
+<p class="note">Two Ada-specific fusions measured slower and were dropped: a fused all-reduce + norm (9.16 vs 8.60 µs; Ada's 72 MB L2 already holds the intermediate) and a zero-HBM vocabulary summary.</p>
+
+<h3 id="collectives">3. Collectives built for two PCIe Gen4 islands</h3>
+<p>Decode runs 122 small all-reduces per speculative round. A flat 8-way all-reduce over PCIe would be dominated by the slow cross-socket links and the multi-target write collapse. We reduce inside each socket first, so only a quarter of the vector crosses the socket link, between fixed twin pairs, compressed to 7 bits.</p>
+<div class="card"><figure><svg viewBox="0 0 720 210" role="img" aria-label="Three-stage hierarchical all-reduce"><rect x="0" y="0" width="225" height="205" rx="10" class="sock"/><text x="14" y="24" class="ph">1  Reduce-scatter</text><text x="14" y="42" class="pm">inside each socket</text><text x="14" y="84" class="pm">S0</text><rect x="38" y="62" width="38" height="34" rx="4" class="cell"/><rect x="42.0" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="49.7" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="57.4" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="65.1" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="83" y="62" width="38" height="34" rx="4" class="cell"/><rect x="87.0" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="94.7" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="102.4" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="110.1" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="128" y="62" width="38" height="34" rx="4" class="cell"/><rect x="132.0" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="139.7" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="147.4" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="155.1" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="173" y="62" width="38" height="34" rx="4" class="cell"/><rect x="177.0" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="184.7" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="192.4" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="200.1" y="70" width="6" height="18" rx="1" class="q-on"/><text x="14" y="146" class="pm">S1</text><rect x="38" y="124" width="38" height="34" rx="4" class="cell"/><rect x="42.0" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="49.7" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="57.4" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="65.1" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="83" y="124" width="38" height="34" rx="4" class="cell"/><rect x="87.0" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="94.7" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="102.4" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="110.1" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="128" y="124" width="38" height="34" rx="4" class="cell"/><rect x="132.0" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="139.7" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="147.4" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="155.1" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="173" y="124" width="38" height="34" rx="4" class="cell"/><rect x="177.0" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="184.7" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="192.4" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="200.1" y="132" width="6" height="18" rx="1" class="q-on"/><text x="14" y="192" class="pm">each GPU owns one summed ¼</text><rect x="245" y="0" width="225" height="205" rx="10" class="sock"/><text x="259" y="24" class="ph">2  Twin exchange</text><text x="259" y="42" class="pm">swap ¼ with the twin over xGMI</text><text x="259" y="84" class="pm">S0</text><rect x="283" y="62" width="38" height="34" rx="4" class="cell"/><rect x="287.0" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="294.7" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="302.4" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="310.1" y="70" width="6" height="18" rx="1" class="q-off"/><line x1="302" x2="302" y1="96" y2="124" class="twin"/><rect x="328" y="62" width="38" height="34" rx="4" class="cell"/><rect x="332.0" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="339.7" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="347.4" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="355.1" y="70" width="6" height="18" rx="1" class="q-off"/><line x1="347" x2="347" y1="96" y2="124" class="twin"/><rect x="373" y="62" width="38" height="34" rx="4" class="cell"/><rect x="377.0" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="384.7" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="392.4" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="400.1" y="70" width="6" height="18" rx="1" class="q-off"/><line x1="392" x2="392" y1="96" y2="124" class="twin"/><rect x="418" y="62" width="38" height="34" rx="4" class="cell"/><rect x="422.0" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="429.7" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="437.4" y="70" width="6" height="18" rx="1" class="q-off"/><rect x="445.1" y="70" width="6" height="18" rx="1" class="q-on"/><line x1="437" x2="437" y1="96" y2="124" class="twin"/><text x="259" y="146" class="pm">S1</text><rect x="283" y="124" width="38" height="34" rx="4" class="cell"/><rect x="287.0" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="294.7" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="302.4" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="310.1" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="328" y="124" width="38" height="34" rx="4" class="cell"/><rect x="332.0" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="339.7" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="347.4" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="355.1" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="373" y="124" width="38" height="34" rx="4" class="cell"/><rect x="377.0" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="384.7" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="392.4" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="400.1" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="418" y="124" width="38" height="34" rx="4" class="cell"/><rect x="422.0" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="429.7" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="437.4" y="132" width="6" height="18" rx="1" class="q-off"/><rect x="445.1" y="132" width="6" height="18" rx="1" class="q-on"/><text x="259" y="192" class="pm">INT7 wire, cos 0.99987</text><rect x="490" y="0" width="225" height="205" rx="10" class="sock"/><text x="504" y="24" class="ph">3  All-gather</text><text x="504" y="42" class="pm">inside each socket</text><text x="504" y="84" class="pm">S0</text><rect x="528" y="62" width="38" height="34" rx="4" class="cell"/><rect x="532.0" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="539.7" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="547.4" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="555.1" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="573" y="62" width="38" height="34" rx="4" class="cell"/><rect x="577.0" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="584.7" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="592.4" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="600.1" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="618" y="62" width="38" height="34" rx="4" class="cell"/><rect x="622.0" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="629.7" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="637.4" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="645.1" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="663" y="62" width="38" height="34" rx="4" class="cell"/><rect x="667.0" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="674.7" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="682.4" y="70" width="6" height="18" rx="1" class="q-on"/><rect x="690.1" y="70" width="6" height="18" rx="1" class="q-on"/><text x="504" y="146" class="pm">S1</text><rect x="528" y="124" width="38" height="34" rx="4" class="cell"/><rect x="532.0" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="539.7" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="547.4" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="555.1" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="573" y="124" width="38" height="34" rx="4" class="cell"/><rect x="577.0" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="584.7" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="592.4" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="600.1" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="618" y="124" width="38" height="34" rx="4" class="cell"/><rect x="622.0" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="629.7" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="637.4" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="645.1" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="663" y="124" width="38" height="34" rx="4" class="cell"/><rect x="667.0" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="674.7" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="682.4" y="132" width="6" height="18" rx="1" class="q-on"/><rect x="690.1" y="132" width="6" height="18" rx="1" class="q-on"/><text x="504" y="192" class="pm">every GPU has the full sum</text></svg></figure>
+<figcaption>Figure 5. Hierarchical all-reduce. Cross-socket traffic falls 8× (4× from the structure, 2× from INT7). Latency 9.7–87.7 µs for 4 to 128 tokens, 3.3–74.3× faster than a flat 7-peer all-reduce.</figcaption></div>
+<div class="tw" style="margin-top:14px"><table>
+<thead><tr><th>Path</th><th>How</th><th>Measured</th></tr></thead>
+<tbody>
+<tr><th>Large prefill collectives</th><td>Copy-engine DMA around a fixed ring <code>0,1,2,3,5,7,6,4</code> that skips the slow GPU7→socket-0 edge, 6-bit block-scaled payloads</td><td>~2.6× less wire traffic than BF16; ring reaches 20.3 GB/s bus bandwidth</td></tr>
+<tr><th>Gathers</th><td>Push both ways round the ring at once (4 fences instead of 7)</td><td>2.82× faster at 512 KiB, 1.20× at 1.25 MiB</td></tr>
+<tr><th>Engram lookups</th><td>Tables copied into both sockets' RAM, workers pinned to their own socket</td><td>18.4 → 8.2 µs per read; 104.9 → 213.3 GB/s</td></tr>
+<tr><th>Prefill attention</th><td>Row-sharded attention: replicate 20 encoder attention layers, cut their traffic 93.4%</td><td>128k prefill 16.7k → 31.6k tok/s (same core, flag only)</td></tr>
+</tbody></table></div>
+
+<h3 id="generic">4. Fixes that help any multi-GPU Flare deployment</h3>
+<div class="tw"><table>
+<thead><tr><th>Change</th><th>Measured</th></tr></thead>
+<tbody>
+<tr><th>Per-rank host-to-device uploads instead of one serialised batch copy</th><td>Single stream +13.7% (390.5 → 443.9 tok/s on that build)</td></tr>
+<tr><th>Prefill shard alignment 128 → 32 rows (<code>hyperflare-recipes</code>)</th><td>Row-sharded prefill on 5 more TP8 sizes; 16k prefill +9.5%</td></tr>
+<tr><th>No garbage collection during graph capture (<code>hyperflare-inference#559</code>)</th><td>Capture of 137 graphs 687.2 s → 37.9 s (18.1×)</td></tr>
+<tr><th>SwiGLU scratch buffers released after capture (<code>hyperflare-recipes#46</code>)</th><td>+113.6 MiB per GPU → +131k KV tokens (2.37M → 2.50M)</td></tr>
+<tr><th>Lock-free rank dispatch ring</th><td>2,663 → 276 ns per step</td></tr>
+<tr><th>Prometheus latency histograms, per-request metrics, Engram <code>io_uring</code>, NVMe prefix-cache read coalescing (#548/549/560/561/496/497)</th><td>Verified under mixed load, 0 errors</td></tr>
+<tr><th>Removed upstream #52 confidence sampling (unused on this model)</th><td>Cured intermittent <code>INVALID_SPECULATION</code> errors on ~26% of coding/C4 requests</td></tr>
+</tbody></table></div>
+
+<h2 id="options">Build options</h2>
+<p class="sub">One export, three documented variants. All keep vision on.</p>
+<div class="tw"><table>
+<thead><tr><th>Profile</th><th>KV tokens</th><th>C1</th><th>Coding 2k</th><th>C16</th><th>C32</th><th>128k prefill</th><th>Use it for</th></tr></thead>
+<tbody><tr><th>Shipped: row-sharded attention, 6-bit codec</th><td class='n'>2.50M</td><td class='n'>377.0</td><td class='n'>541.8</td><td class='n'>1,334.0</td><td class='n'>1,610.9</td><td class='n'>31.5k <span class='run'>3.92 s</span></td><td>Default. Best all-round.</td></tr>
+<tr><th>Large-KV: row-sharded attention off</th><td class='n'>4.79M</td><td class='n'>409.3</td><td class='n'>488.8</td><td class='n'>1,370.0</td><td class='n'>1,674.4</td><td class='n'>16.7k <span class='run'>7.41 s</span></td><td>Many long conversations at once; slow cold prompts.</td></tr>
+<tr><th>4-bit prefill codec (<code>B12X_PCIE_DMA_FP8=i4_ring</code>)</th><td class='n'>2.41M</td><td class='n'>340.0</td><td class='n'>406.8</td><td class='n'>1,378.2</td><td class='n'>1,670.4</td><td class='n'>33.5k <span class='run'>3.69 s</span></td><td>Long-prompt ingestion; more quantisation noise on the wire.</td></tr></tbody></table></div>
+<p class="note">C1 and coding with SAM on, the rest with SAM off. Turn SAM on (<code>--history-drafts</code>) for editors and coding agents; turn it off for many-user batch serving.</p>
+
+<h2 id="tradeoffs">Against Blackwell: the tradeoffs</h2>
+<div class="tw"><table>
+<thead><tr><th></th><th>4× RTX PRO 6000 Max-Q</th><th>8× RTX 4090 D 48 GB</th></tr></thead>
+<tbody>
+<tr><th>Price</th><td>Reference</td><td>About half (our estimate)</td></tr>
+<tr><th>Memory</th><td>384 GB GDDR7, ~7.17 TB/s</td><td>384 GB GDDR6X, ~6.55 TB/s (91%)</td></tr>
+<tr><th>Live KV cache</th><td>~18.3M tokens</td><td>2.50M (4.79M in Large-KV mode). TP8 copies the dense layers to every card</td></tr>
+<tr><th>GPU power under load</th><td>~1.03 kW (258 W × 4), 56 °C</td><td>~2.04 kW (~255 W × 8), 72 °C</td></tr>
+<tr><th>Chassis</th><td>4 slots, PCIe Gen5</td><td>8 dual-slot blowers, dual-socket PCIe Gen4</td></tr>
+<tr><th>Support</th><td>OEM warranty, stock Flare</td><td>Modified 48 GB boards, community unlock, our fork</td></tr>
+</tbody></table></div>
+
+<h2 id="method">Method and reproduction</h2>
+<p>Every run used the official checkpoint (revision <code>1bae0e10</code>), DSpark MTP-7, Engram in host RAM and MoonViT vision. Before timing, each run had to pass a greedy arithmetic check (17 × 23 = 391) and identify a 64×64 red PNG. The suite runs single-stream and C4–C32 decode on unique prompts, a 2,048-token HTML5 Tetris generation for coding, and cold prefill from 8k to 128k (<a href="https://github.com/hughmadden/flare-ds41-sm89/blob/main/scripts/bench_flare_ds41.py"><code>scripts/bench_flare_ds41.py</code></a>). GPU power and temperature were sampled at 1 Hz (<a href="https://github.com/hughmadden/flare-ds41-sm89/blob/main/benchmarks">benchmarks/gpu-*.csv</a>).</p>
+<div class="callout">Headline numbers come from the shipped build's own two runs (<code>wave14-rsa-nosam</code>, <code>wave14-rsa-sam</code>). The "best run" figures come from other builds tested along the way and name their run.</div>
+<ul class="facts">
+ <li><b>Start here</b><a href="https://github.com/hughmadden/flare-ds41-sm89">hughmadden/flare-ds41-sm89</a> (<code>582e04b8a</code>): orchestration, topology probe, benchmark suite</li>
+ <li><b>Kernels and collectives</b><a href="https://github.com/hughmadden/flashinfer/tree/sm89-4090d-tp8">hughmadden/flashinfer</a>, branch <code>sm89-4090d-tp8</code> (<code>16d1b4dd5</code>)</li>
+ <li><b>TP8 recipe</b><a href="https://github.com/hughmadden/hyperflare-recipes/tree/sm89-4090d-tp8">hughmadden/hyperflare-recipes</a>, branch <code>sm89-4090d-tp8</code> (<code>6bf50870e</code>)</li>
+ <li><b>Runtime (Helios, Ignition)</b><a href="https://github.com/hughmadden/hyperflare-inference/tree/sm89-4090d-tp8">hughmadden/hyperflare-inference</a>, branch <code>sm89-4090d-tp8</code> (<code>65d2016e2</code>)</li>
+ <li><b>Host setup</b><a href="https://github.com/hughmadden/flare-ds41-sm89/blob/main/scripts/tune_pcie_host.sh"><code>scripts/tune_pcie_host.sh</code></a>, topology probe <a href="https://github.com/hughmadden/flare-ds41-sm89/blob/main/scripts/probe_topology.sh"><code>scripts/probe_topology.sh</code></a></li>
+ <li><b>Export and serve</b><a href="https://github.com/hughmadden/flare-ds41-sm89/blob/main/scripts/export_ds41_tp8_sm89.sh"><code>scripts/export_ds41_tp8_sm89.sh</code></a>, <a href="https://github.com/hughmadden/flare-ds41-sm89/blob/main/scripts/serve_ds41_tp8_sm89.sh"><code>scripts/serve_ds41_tp8_sm89.sh</code></a>, config <a href="https://github.com/hughmadden/flare-ds41-sm89/blob/main/config/flare-sm89.toml"><code>config/flare-sm89.toml</code></a></li>
+ 
+</ul>
+<details><summary>All 29 runs on the 8× 4090 D server, plus the Max-Q reference</summary>
+<div class="tw" style="margin-top:12px"><table>
+<thead><tr><th>Run</th><th>C1</th><th>C1 ms</th><th>Code 2k</th><th>C4</th><th>C8</th><th>C16</th><th>C32</th><th>P8k</th><th>P64k</th><th>P128k</th></tr></thead>
+<tbody><tr><th>Stock port, 150 W, ACS on<br><span class='run'>baseline-150w-acs-on</span></th><td class='n'>208.2</td><td class='n'>11.78</td><td class='n'>–</td><td class='n'>367.1</td><td class='n'>407.3</td><td class='n'>432.9</td><td class='n'>588.7</td><td class='n'>5.7k</td><td class='n'>6.5k</td><td class='n'>5.8k</td></tr>
+<tr><th>Host PCIe tuned, 150 W<br><span class='run'>tuned-pcie-ro1-150w</span></th><td class='n'>231.6</td><td class='n'>13.09</td><td class='n'>–</td><td class='n'>455.4</td><td class='n'>608.8</td><td class='n'>758.4</td><td class='n'>948.8</td><td class='n'>7.5k</td><td class='n'>7.4k</td><td class='n'>6.3k</td></tr>
+<tr><th>Wave 3, 150 W<br><span class='run'>wave3-bf16-150w</span></th><td class='n'>272.0</td><td class='n'>13.00</td><td class='n'>–</td><td class='n'>469.5</td><td class='n'>628.6</td><td class='n'>782.8</td><td class='n'>985.1</td><td class='n'>7.8k</td><td class='n'>7.7k</td><td class='n'>6.6k</td></tr>
+<tr><th>Wave 4-5, 150 W<br><span class='run'>wave45-150w</span></th><td class='n'>264.1</td><td class='n'>13.03</td><td class='n'>–</td><td class='n'>460.0</td><td class='n'>644.8</td><td class='n'>848.0</td><td class='n'>1,091.3</td><td class='n'>9.9k</td><td class='n'>10.9k</td><td class='n'>10.7k</td></tr>
+<tr><th>Wave 4-5, 300 W<br><span class='run'>wave45-300w</span></th><td class='n'>370.8</td><td class='n'>9.03</td><td class='n'>–</td><td class='n'>595.8</td><td class='n'>789.0</td><td class='n'>1,046.8</td><td class='n'>1,286.7</td><td class='n'>16.8k</td><td class='n'>19.9k</td><td class='n'>20.2k</td></tr>
+<tr><th>Wave 6, 300 W<br><span class='run'>wave6-300w</span></th><td class='n'>327.8</td><td class='n'>9.84</td><td class='n'>394.2</td><td class='n'>576.0</td><td class='n'>751.0</td><td class='n'>991.9</td><td class='n'>1,248.3</td><td class='n'>18.2k</td><td class='n'>21.9k</td><td class='n'>21.6k</td></tr>
+<tr><th>Wave 7, 300 W<br><span class='run'>wave7-300w</span></th><td class='n'>330.0</td><td class='n'>9.52</td><td class='n'>367.3</td><td class='n'>676.1</td><td class='n'>876.6</td><td class='n'>1,123.7</td><td class='n'>1,399.4</td><td class='n'>19.9k</td><td class='n'>26.2k</td><td class='n'>25.4k</td></tr>
+<tr><th>Wave 7 + Helios scheduler, 300 W<br><span class='run'>wave7-helios-sched-300w</span></th><td class='n'>365.5</td><td class='n'>8.37</td><td class='n'>432.3</td><td class='n'>671.8</td><td class='n'>878.3</td><td class='n'>1,097.1</td><td class='n'>1,354.9</td><td class='n'>20.3k</td><td class='n'>26.8k</td><td class='n'>26.2k</td></tr>
+<tr><th>Wave 8, 425 W<br><span class='run'>wave8-425w</span></th><td class='n'>376.8</td><td class='n'>9.00</td><td class='n'>367.2</td><td class='n'>768.9</td><td class='n'>886.2</td><td class='n'>1,238.1</td><td class='n'>1,480.6</td><td class='n'>22.0k</td><td class='n'>28.9k</td><td class='n'>28.3k</td></tr>
+<tr><th>Wave 9, SAM off<br><span class='run'>wave9-nosam</span></th><td class='n'>323.4</td><td class='n'>7.42</td><td class='n'>439.1</td><td class='n'>698.0</td><td class='n'>916.9</td><td class='n'>1,224.2</td><td class='n'>1,471.1</td><td class='n'>18.5k</td><td class='n'>23.0k</td><td class='n'>22.6k</td></tr>
+<tr><th>Wave 9, SAM on<br><span class='run'>wave9-sam</span></th><td class='n'>295.1</td><td class='n'>8.11</td><td class='n'>373.7</td><td class='n'>644.3</td><td class='n'>784.3</td><td class='n'>984.2</td><td class='n'>1,157.3</td><td class='n'>18.7k</td><td class='n'>23.0k</td><td class='n'>22.7k</td></tr>
+<tr><th>Wave 10, SAM off<br><span class='run'>wave10-nosam</span></th><td class='n'>364.7</td><td class='n'>8.71</td><td class='n'>467.4</td><td class='n'>694.5</td><td class='n'>992.5</td><td class='n'>1,197.1</td><td class='n'>1,368.5</td><td class='n'>23.5k</td><td class='n'>30.0k</td><td class='n'>29.6k</td></tr>
+<tr><th>Wave 10, SAM on<br><span class='run'>wave10-sam</span></th><td class='n'>350.8</td><td class='n'>9.31</td><td class='n'>342.5</td><td class='n'>644.7</td><td class='n'>824.1</td><td class='n'>996.7</td><td class='n'>1,156.9</td><td class='n'>22.9k</td><td class='n'>30.0k</td><td class='n'>29.3k</td></tr>
+<tr><th>Wave 10 + Helios 11d, SAM on<br><span class='run'>wave10-helios11d-sam</span></th><td class='n'>380.8</td><td class='n'>8.39</td><td class='n'>446.7</td><td class='n'>644.7</td><td class='n'>842.9</td><td class='n'>1,078.1</td><td class='n'>1,244.2</td><td class='n'>23.2k</td><td class='n'>30.2k</td><td class='n'>29.4k</td></tr>
+<tr><th>Wave 11, SAM off<br><span class='run'>wave11-nosam</span></th><td class='n'>414.1</td><td class='n'>9.01</td><td class='n'>422.1</td><td class='n'>739.8</td><td class='n'>967.4</td><td class='n'>1,210.9</td><td class='n'>1,417.3</td><td class='n'>22.7k</td><td class='n'>29.9k</td><td class='n'>29.1k</td></tr>
+<tr><th>Wave 11, SAM on<br><span class='run'>wave11-sam</span></th><td class='n'>390.5</td><td class='n'>7.61</td><td class='n'>594.8</td><td class='n'>711.3</td><td class='n'>922.3</td><td class='n'>1,069.7</td><td class='n'>1,286.6</td><td class='n'>23.0k</td><td class='n'>29.8k</td><td class='n'>29.0k</td></tr>
+<tr><th>Wave 11 + coalesced HtoD, SAM on<br><span class='run'>wave11-helios12a-sam</span></th><td class='n'>443.9</td><td class='n'>8.35</td><td class='n'>489.5</td><td class='n'>734.7</td><td class='n'>896.9</td><td class='n'>1,135.3</td><td class='n'>1,284.5</td><td class='n'>23.1k</td><td class='n'>29.6k</td><td class='n'>29.1k</td></tr>
+<tr><th>Wave 12, SAM off<br><span class='run'>wave12-nosam</span></th><td class='n'>396.2</td><td class='n'>8.52</td><td class='n'>523.2</td><td class='n'>768.9</td><td class='n'>1,009.7</td><td class='n'>1,308.2</td><td class='n'>1,593.9</td><td class='n'>24.8k</td><td class='n'>31.6k</td><td class='n'>31.2k</td></tr>
+<tr><th>Wave 12, SAM on<br><span class='run'>wave12-sam</span></th><td class='n'>340.9</td><td class='n'>7.96</td><td class='n'>437.9</td><td class='n'>817.0</td><td class='n'>1,001.5</td><td class='n'>1,302.0</td><td class='n'>1,559.8</td><td class='n'>24.0k</td><td class='n'>31.5k</td><td class='n'>31.0k</td></tr>
+<tr><th>Wave 13 Large-KV, SAM off<br><span class='run'>wave13-nosam</span></th><td class='n'>370.3</td><td class='n'>7.60</td><td class='n'>577.8</td><td class='n'>772.8</td><td class='n'>1,061.4</td><td class='n'>1,370.0</td><td class='n'>1,674.4</td><td class='n'>17.6k</td><td class='n'>19.0k</td><td class='n'>16.7k</td></tr>
+<tr><th>Wave 13 Large-KV, SAM on<br><span class='run'>wave13-sam</span></th><td class='n'>409.3</td><td class='n'>7.50</td><td class='n'>488.8</td><td class='n'>791.5</td><td class='n'>957.3</td><td class='n'>1,339.3</td><td class='n'>1,635.3</td><td class='n'>17.7k</td><td class='n'>19.0k</td><td class='n'>16.6k</td></tr>
+<tr><th>Wave 13 CE-DMA KV gather (rejected)<br><span class='run'>wave13-cedmakv-nosam</span></th><td class='n'>375.2</td><td class='n'>7.50</td><td class='n'>472.3</td><td class='n'>763.8</td><td class='n'>1,009.0</td><td class='n'>1,366.2</td><td class='n'>1,717.8</td><td class='n'>24.2k</td><td class='n'>31.3k</td><td class='n'>31.2k</td></tr>
+<tr><th>Wave 13 RSA, SAM off<br><span class='run'>wave13-rsa-nosam</span></th><td class='n'>386.7</td><td class='n'>8.48</td><td class='n'>526.4</td><td class='n'>800.1</td><td class='n'>1,086.4</td><td class='n'>1,328.5</td><td class='n'>1,642.1</td><td class='n'>25.1k</td><td class='n'>31.9k</td><td class='n'>31.5k</td></tr>
+<tr><th>Wave 13 RSA, SAM on<br><span class='run'>wave13-rsa-sam</span></th><td class='n'>420.2</td><td class='n'>7.78</td><td class='n'>594.4</td><td class='n'>752.2</td><td class='n'>1,036.3</td><td class='n'>1,330.3</td><td class='n'>1,542.9</td><td class='n'>25.0k</td><td class='n'>31.9k</td><td class='n'>31.3k</td></tr>
+<tr><th>Wave 13 4-bit codec, SAM off<br><span class='run'>wave13-i4ring-nosam</span></th><td class='n'>394.5</td><td class='n'>8.33</td><td class='n'>596.7</td><td class='n'>788.1</td><td class='n'>1,040.7</td><td class='n'>1,378.2</td><td class='n'>1,670.4</td><td class='n'>26.0k</td><td class='n'>33.9k</td><td class='n'>33.5k</td></tr>
+<tr><th>Wave 13 4-bit codec, SAM on<br><span class='run'>wave13-i4ring-sam</span></th><td class='n'>340.0</td><td class='n'>7.73</td><td class='n'>406.8</td><td class='n'>795.2</td><td class='n'>1,032.1</td><td class='n'>1,317.4</td><td class='n'>1,587.3</td><td class='n'>25.8k</td><td class='n'>33.5k</td><td class='n'>33.4k</td></tr>
+<tr><th>Wave 14 binary on Wave 13 core<br><span class='run'>wave14a-bin-on-w13core</span></th><td class='n'>417.0</td><td class='n'>7.77</td><td class='n'>428.6</td><td class='n'>737.3</td><td class='n'>1,037.1</td><td class='n'>1,384.6</td><td class='n'>1,683.1</td><td class='n'>24.4k</td><td class='n'>31.8k</td><td class='n'>31.6k</td></tr>
+<tr class='hl'><th>Shipped: Wave 14 RSA, SAM off<br><span class='run'>wave14-rsa-nosam</span></th><td class='n'>376.9</td><td class='n'>7.63</td><td class='n'>471.1</td><td class='n'>767.6</td><td class='n'>1,043.8</td><td class='n'>1,334.0</td><td class='n'>1,610.9</td><td class='n'>24.4k</td><td class='n'>31.5k</td><td class='n'>31.5k</td></tr>
+<tr class='hl'><th>Shipped: Wave 14 RSA, SAM on<br><span class='run'>wave14-rsa-sam</span></th><td class='n'>377.0</td><td class='n'>8.07</td><td class='n'>541.8</td><td class='n'>754.2</td><td class='n'>985.8</td><td class='n'>1,332.1</td><td class='n'>1,567.0</td><td class='n'>24.2k</td><td class='n'>31.3k</td><td class='n'>31.0k</td></tr>
+<tr><th>4x RTX PRO 6000 Max-Q, 300 W<br><span class='run'>pro6000-maxq-300w</span></th><td class='n'>404.0</td><td class='n'>8.58</td><td class='n'>559.8</td><td class='n'>756.6</td><td class='n'>1,120.9</td><td class='n'>1,500.2</td><td class='n'>1,834.8</td><td class='n'>30.0k</td><td class='n'>38.8k</td><td class='n'>39.7k</td></tr></tbody></table></div>
+<p class="note">150 W and 300 W runs are early power-capped builds. Shaded rows are the shipped build.</p></details>
+
+<h2>Credits</h2>
+<p>Built on <b>Local Inference Lab</b>'s Flare, hyperflare-recipes and b12x kernels; <b>NVIDIA</b>'s hyperflare-inference (Helios, Ignition), CUDA 13 and CuTe-DSL; <b>DeepSeek</b>'s V4.1-Flash; and the <b>gpu-unlock-ada</b> community unlock.</p>
+<footer>Turquoise Bay AI · 29 November 2026 AEDT · <a href="https://github.com/hughmadden/flare-ds41-sm89">code</a> · <a href="hero.png">summary card (PNG)</a> · <a href="#">top</a></footer>
+</main></body></html>

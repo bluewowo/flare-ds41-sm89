@@ -1,0 +1,87 @@
+{
+  "model": "DeepSeek-V4.1-Flash",
+  "decode": {
+    "C1": {
+      "comp_tokens": 256,
+      "wall_s": 0.962,
+      "mean_ttft_ms": 94.3,
+      "agg_decode_tok_s": 295.1,
+      "wall_tok_s": 266.2,
+      "ms_per_step": 8.112,
+      "tok_per_round_per_stream": 2.56
+    },
+    "C4": {
+      "comp_tokens": 1024,
+      "wall_s": 2.118,
+      "mean_ttft_ms": 528.6,
+      "agg_decode_tok_s": 644.3,
+      "wall_tok_s": 483.5,
+      "ms_per_step": 12.69,
+      "tok_per_round_per_stream": 1.98
+    },
+    "C8": {
+      "comp_tokens": 2048,
+      "wall_s": 3.696,
+      "mean_ttft_ms": 1085.0,
+      "agg_decode_tok_s": 784.3,
+      "wall_tok_s": 554.1,
+      "ms_per_step": 15.433,
+      "tok_per_round_per_stream": 1.43
+    },
+    "C16": {
+      "comp_tokens": 4096,
+      "wall_s": 6.479,
+      "mean_ttft_ms": 2317.2,
+      "agg_decode_tok_s": 984.2,
+      "wall_tok_s": 632.2,
+      "ms_per_step": 18.928,
+      "tok_per_round_per_stream": 1.05
+    },
+    "C32": {
+      "comp_tokens": 8192,
+      "wall_s": 11.501,
+      "mean_ttft_ms": 4422.6,
+      "agg_decode_tok_s": 1157.3,
+      "wall_tok_s": 712.3,
+      "ms_per_step": 21.297,
+      "tok_per_round_per_stream": 0.71
+    }
+  },
+  "coding_c1": {
+    "tok_s": 392.6,
+    "tokens": 512,
+    "ms_per_step": 9.371
+  },
+  "coding_c1_2048": {
+    "tok_s": 373.7,
+    "tokens": 2048,
+    "ms_per_step": 9.709
+  },
+  "prefill": {
+    "P8k": {
+      "prompt_tokens": 7774,
+      "ttft_s": 0.416,
+      "tok_s": 18689.9
+    },
+    "P16k": {
+      "prompt_tokens": 15496,
+      "ttft_s": 0.862,
+      "tok_s": 17970.0
+    },
+    "P32k": {
+      "prompt_tokens": 30942,
+      "ttft_s": 1.47,
+      "tok_s": 21050.9
+    },
+    "P64k": {
+      "prompt_tokens": 61833,
+      "ttft_s": 2.689,
+      "tok_s": 22995.0
+    },
+    "P128k": {
+      "prompt_tokens": 123620,
+      "ttft_s": 5.445,
+      "tok_s": 22704.5
+    }
+  }
+}

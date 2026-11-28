@@ -17,64 +17,64 @@ plus portable multi-GPU Flare & Helios improvements across three forks:
 | [`hughmadden/hyperflare-recipes`](https://github.com/hughmadden/hyperflare-recipes/tree/sm89-4090d-tp8) | `local-inference-lab/hyperflare-recipes` | `6bf50870e` | DeepSeek-V4.1-Flash TP8 Lean VRAM layout, SM89 routing/collective wiring, TP8/TP4 32-row aligned row-sharded prefill & attention (`--row-shard-prefill --row-shard-attention`), scratch-arena `PreparedFusedSwiGLUDown` lifecycle (`#46` C4, `+131k` live KV), pre-slot fused mHC validation (`#47` C3), CSF fixture fix (`#57`), FP8 MLA unlock, DSpark + copy-verify wiring |
 | [`hughmadden/hyperflare-inference`](https://github.com/hughmadden/hyperflare-inference/tree/sm89-4090d-tp8) | `NVIDIA/hyperflare-inference` | `65d2016e2` | SM89 / `ad102` platform gating across Ignition, Helios, Heliopause & Flare CLI, NUMA-pinned rank & Engram threads, `cuDeviceCanAccessPeer` Linux doctor P2P fallback, coalesced async HtoD (`+13.7%` C1), `18.1×` faster CUDA graph capture (`#559`, `687.2 s → 37.9 s`), multi-rank prep deadlock/header fixes (`#546/#558`), Prometheus histograms/KV gauges & `--enable-per-request-metrics` (`#548/#549/#560`), Engram `io_uring` (`#561`), and Selene NVMe prefix-cache coalescing (`#496/#497`) |
 
-See [`report/index.html`](report/index.html) for the full interactive engineering
-report (gain-attribution donuts, hardware economics, architecture diagrams, and
-optional shipped configs) and [`report/hero.png`](report/hero.png) for the
-`3200×1800` summary chart card.
+The engineering report is in [`report/index.html`](report/index.html) (also published at
+https://turquoisebay.ai/share/flare-ds41-sm89/), with a summary card in [`report/hero.png`](report/hero.png). Every benchmark run
+behind the numbers below is in [`benchmarks/`](benchmarks/).
 
 ---
 
-## Performance Snapshot (Shipped Default Build vs Blackwell)
+## Performance Snapshot (shipped build vs Blackwell)
 
-Measured live with the identical benchmark script (`scripts/bench_flare_ds41.py`)
-on official `deepseek-ai/DeepSeek-V4.1-Flash-1017` (MoonViT Vision ON, DSpark
-MTP-7, RAM-resident Engram, `C=32`). Both local rigs ran un-capped at their full
-stock hardware VBIOS TDP (`425 W` on RTX 4090 D, `300 W` on RTX PRO 6000 Max-Q):
+Same model (`deepseek-ai/DeepSeek-V4.1-Flash-1017`, MoonViT vision on, DSpark MTP-7, Engram in host RAM)
+and the same script (`scripts/bench_flare_ds41.py`) on both of our servers, each at its stock power limit
+(425 W per RTX 4090 D, 300 W per RTX PRO 6000 Max-Q). The Workstation column is Local Inference Lab's
+published reference on an older Flare build, not our measurement.
 
-| Workload / Metric | **8× RTX 4090 D 48 GB** *(Shipped Default · 425 W TDP)* | **Our 4× PRO 6000 Max-Q** *(300 W TDP · latest Flare)* | **Ada vs Max-Q** | **LIL 4× PRO 6000 WkStn** *(600 W · published ref)* | **Ada vs LIL Ref** |
-|---|---:|---:|---:|---:|---:|
-| **Single-stream decode (C1)** | **443.9 tok/s** | 404.0 tok/s | **109.9%** (`1.10×`) | 460.1 tok/s | **96.5%** |
-| **Coding C1 (2,048 Tetris)** | **594.8 tok/s** | 559.8 tok/s | **106.3%** (`1.06×`) | 612.4 tok/s | **97.1%** |
-| **Batch decode · C4** | **817.0 tok/s** | 756.6 tok/s | **108.0%** (`1.08×`) | 866.3 tok/s | **94.3%** |
-| **Batch decode · C8** | **1,086.4 tok/s** | 1,120.9 tok/s | **96.9%** | 1,120.5 tok/s | **97.0%** |
-| **Batch decode · C16** | **1,384.6 tok/s** | 1,500.2 tok/s | **92.3%** | 1,384.3 tok/s | **100.0%** |
-| **Batch decode · C32** | **1,683.1 tok/s** | 1,834.8 tok/s | **91.7%** | 1,743.4 tok/s | **96.5%** |
-| **Cold prefill · 8k** | **25.2k tok/s** | 30.0k tok/s | 83.9% | 44.7k tok/s | 56.3% |
-| **Cold prefill · 16k** | **29.5k tok/s** | 32.6k tok/s | **90.6%** | 51.3k tok/s | 57.5% |
-| **Cold prefill · 32k** | **31.4k tok/s** | 36.0k tok/s | 87.2% | 57.0k tok/s | 55.1% |
-| **Cold prefill · 64k** | **31.9k tok/s** | 38.8k tok/s | 82.3% | 59.1k tok/s | 53.9% |
-| **Cold prefill · 128k** | **31.6k tok/s** (`3.91 s` TTFT) | 39.7k tok/s (`3.11 s` TTFT) | 79.6% | 57.9k tok/s | 54.6% |
-| **Stock VBIOS TDP · active avg** | 425 W · `253–264 W` avg (`~2.04 kW` agg) | 300 W · `258.3 W` avg (`~1.03 kW` agg) | `~2×` agg W | 600 W TDP (`2.4 kW`) | — |
-| **Peak temp · avg SM clock** | `71–75 °C` · `2,621–2,737 MHz` | `56 °C` · `2,218 MHz` | — | — | — |
-| **Live GPU KV pool (C=32)** | **2.50M tokens** (`237` slots) | `~18.3M` tokens (`1,731` slots) | `0.14×` | `~20.8M` (96 GB) | — |
-| **Graph capture (137 graphs)** | **37.9 s** (`18.1×` vs `687.2 s`) | — | — | — | — |
-| **MoonViT Vision tower** | **ON** (4 image slots) | ON | parity | ON | parity |
+The shipped build is the final Wave 14 export (row-sharded attention, 6-bit prefill codec, 2.50M KV
+tokens). Its numbers come from two runs of that one build: SAM prompt-history drafting on for C1 and
+coding (`wave14-rsa-sam`), off for C4–C32 and prefill (`wave14-rsa-nosam`). The last column is the best
+result for that workload on **any** build tested during the port. Those builds were not shipped; each
+is named by its run file.
 
-All verified runs passed greedy math (`17 * 23 = 391`) and MoonViT red 64×64 PNG
-vision checks (`PASS`) with zero runtime or thermal errors.
+| Workload | 8× RTX 4090 D 48 GB (shipped build) | 4× PRO 6000 Max-Q, 300 W | vs Max-Q | 4× PRO 6000 WkStn, 600 W (LIL, published) | vs WkStn | Best run on any build |
+|---|---:|---:|---:|---:|---:|---:|
+| C1, single stream | **377.0** | 404.0 | 93% | 460.1 | 82% | 443.9 (`wave11-helios12a-sam`) |
+| Coding C1, 2k tokens | **541.8** | 559.8 | 97% | 612.4 | 88% | 596.7 (`wave13-i4ring-nosam`) |
+| C4 | **767.6** | 756.6 | 101% | 866.3 | 89% | 817.0 (`wave12-sam`) |
+| C8 | **1,043.8** | 1,120.9 | 93% | 1,120.5 | 93% | 1,086.4 (`wave13-rsa-nosam`) |
+| C16 | **1,334.0** | 1,500.2 | 89% | 1,384.3 | 96% | 1,384.6 (`wave14a-bin-on-w13core`) |
+| C32 | **1,610.9** | 1,834.8 | 88% | 1,743.4 | 92% | 1,683.1 (`wave14a-bin-on-w13core`) |
+| Cold prefill, 8k | **24.4k** (0.32 s) | 30.0k (0.26 s) | 81% | 44.7k | 54% | 26.0k (4-bit codec, opt-in) |
+| Cold prefill, 16k | **29.0k** (0.53 s) | 32.6k (0.48 s) | 89% | 51.3k | 57% | 31.1k (4-bit codec, opt-in) |
+| Cold prefill, 32k | **31.0k** (1.00 s) | 36.0k (0.86 s) | 86% | 57.0k | 54% | 33.4k (4-bit codec, opt-in) |
+| Cold prefill, 64k | **31.5k** (1.96 s) | 38.8k (1.59 s) | 81% | 59.1k | 53% | 33.9k (4-bit codec, opt-in) |
+| Cold prefill, 128k | **31.5k** (3.92 s) | 39.7k (3.11 s) | 79% | 57.9k | 54% | 33.5k (4-bit codec, opt-in) |
 
-**Honest tradeoffs vs 4× RTX PRO 6000 Blackwell Max-Q:** roughly `~2×` aggregate
-GPU power draw (`~2.04 kW` across 8 cards vs `~1.03 kW` across 4 Max-Q cards,
-even though each 4090 D naturally averages `~253–264 W` well below its 425 W TDP),
-a smaller live GPU KV pool (`2.50M` vs `~18.3M` tokens in default mode), an
-8-slot dual-socket 4U PCIe Gen4 chassis, and no OEM warranty on 48 GB clamshell
-cards.
+Decode in aggregate tok/s; prefill in tok/s with time to first token. Every run passed a greedy
+arithmetic check (`17 * 23 = 391`) and a MoonViT 64×64 red PNG check before timing.
+
+**Tradeoffs against 4× RTX PRO 6000 Max-Q:** about 2× the GPU power under load (~2.04 kW across 8
+cards vs ~1.03 kW across 4; each 4090 D averages ~255 W, well under its 425 W limit, 72 °C max), a
+smaller live KV cache (2.50M vs ~18.3M tokens; TP8 copies the dense layers to every card), an 8-GPU
+dual-socket PCIe Gen4 chassis, and no OEM warranty on 48 GB boards.
 
 ---
 
-## Optional Shipped Configurations
+## Build Options
 
-Every headline figure above uses our single shipped default build
-(`ROW_SHARD_ATTENTION=1`, `DMA_FP8=i6_ring`, MoonViT Vision ON, full stock
-425 W TDP). Four optional toggles are shipped for workloads with different
-priorities:
+One export, with three documented variants. All keep vision on. C1 and coding with SAM on; C16, C32
+and prefill with SAM off.
 
-| Toggle | Default | What Flipping It Does | Measured Tradeoff | When to Use |
-|---|---|---|---|---|
-| `ROW_SHARD_ATTENTION=0` (omit `--row-shard-attention`) | `1` (ON) | Switches to **Large-KV mode**, freeing `1.90 GiB/GPU` of replicated encoder attention weights for KV cache | **Doubles live KV to `4.79M` tokens** (`4.71 GiB/GPU`), `7.50 ms` C1 step latency, `1,370.0` C16 / `1,674.4` C32; cold 128k prefill drops `31.6k → 16.7k tok/s` | Many long concurrent multi-turn sessions where KV retention outweighs cold TTFT |
-| `DMA_FP8=i4_ring` (`B12X_PCIE_DMA_FP8=i4_ring`) | `i6_ring` | Compresses large prefill ring collectives from near-lossless 6-bit down to 4-bit block-scaled payloads | **`+6.4%` cold prefill** across all lengths (`31.1k` 16k, `33.9k` 64k, `33.5k` 128k / `3.69 s` TTFT = `84.3%` Max-Q; `596.7` Coding 2k), with higher 4-bit wire quantization noise | Latency-critical long-context ingestion where 4-bit collective quantization is acceptable |
-| `HISTORY_DRAFTS=1` vs `0` (`--history-drafts` / `--no-history-drafts`) | Selectable at serve time | Toggles Suffix Automaton (SAM) prompt-history drafting + wide `--copy-verify-shapes` | `1` lifts interactive coding/edit acceptance (`594.4` Coding 2k, `420.2` C1, `817.0` C4); `0` removes host lookup overhead for peak C16/C32 batch (`1,384.6` / `1,683.1`) | `1` for IDE/coding agents; `0` for peak high-concurrency batch serving |
-| `--enable-per-request-metrics` (`FLARE_EXTRA_ARGS`) | OFF (Prometheus `/metrics` always ON) | Includes per-request TTFT, ITL, and TTFR fields in JSON responses | Negligible CPU overhead; `0` errors under mixed concurrency | Client-side SLA logging or per-call telemetry |
+| Profile | KV tokens | C1 | Coding 2k | C16 | C32 | 128k prefill | Use it for |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **Shipped:** row-sharded attention, 6-bit codec | 2.50M | 377.0 | 541.8 | 1,334.0 | 1,610.9 | 31.5k (3.92 s) | Default |
+| **Large-KV:** omit `--row-shard-attention` | 4.79M | 409.3 | 488.8 | 1,370.0 | 1,674.4 | 16.7k (7.41 s) | Many long conversations at once; slow cold prompts |
+| **4-bit prefill codec:** `B12X_PCIE_DMA_FP8=i4_ring` | 2.41M | 340.0 | 406.8 | 1,378.2 | 1,670.4 | 33.5k (3.69 s) | Long-prompt ingestion; more quantisation noise on the wire |
+
+Serve-time toggles: `--history-drafts` / `--no-history-drafts` (SAM; on helps coding agents, shipped
+build 471.1 → 541.8 on coding 2k; off is better for many-user batch serving, C32
+1,567.0 → 1,610.9), and `--enable-per-request-metrics` (per-request TTFT/ITL in responses;
+Prometheus `/metrics` is always on).
 
 ---
 
